@@ -1,0 +1,191 @@
+---
+title: Reading
+description: The Reader, source links, comparing with the original, the Research view, reading progress, and the keys that move you around.
+group: Working in DunneLens
+order: 110
+status: shipped
+kind: guide
+---
+
+## The Reader
+
+Open a book's page and choose **Start reading** or **Continue: chapter N**. The Reader keeps
+its controls in one quiet row above the chapter:
+
+- **Book**, at the left, goes back to the book's page.
+- The **chapter picker**, "Chapter 3 of 12", lists every chapter. Chapters not written yet say
+  "Not compressed yet". Type a chapter's number to move to it, then press **Enter** to open it.
+- **Listen** reads the chapter aloud. See [Read aloud](/docs/dunnelens/read-aloud).
+- **Distilled** shows the chapter's main points as short facts. See
+  [Distilled version](#distilled-version).
+- **Compare** shows the original text beside or below the Lens Reading. See
+  [Compare with the original](#compare-with-the-original).
+- **Notes** lists your highlights and notes.
+- **More** (**···**) holds **Original text**, **Edit this chapter**, **Earlier versions**,
+  **Compress again…**, **Chapter read** and **Full screen**.
+
+At the bottom, **Previous** and **Next** move between chapters; so do the **←** and **→** keys.
+**Focus mode**, in the top band, hides the sidebar while you read. **F11** turns full screen on
+and off.
+
+Above the chapter title, the **Lens Reading** label gives the chapter's word count and reading
+time. Click it for a short explanation, with an **Original text** button.
+
+An abbreviation from the book's Glossary has a dashed underline in the text: choose it to see its
+full name. It is marked once in each paragraph, and not where the sentence already gives the name.
+
+## Key terms and figures
+
+Below the last paragraph of a chapter, **Key terms and figures** says how many the original has and
+how many were not found in the chapter. Open it to read each one in the original's own sentence,
+those not found first. **Show in the original** opens the original at that passage.
+
+They are the terms and figures the book sets in bold, terms it defines in plain words ("a sequence
+of bits called the key"), and a measured figure from passages without a bold one. When DunneLens
+writes a chapter it asks the model once more for any term or bold figure that is missing; the list
+shows what is missing still. A chapter written by an earlier version may miss more: **More** then
+**Compress again…** writes it anew. "Not found" means a search of the chapter for the same words or number found nothing; the
+chapter may say it another way. A chapter whose original has none does not show the line.
+
+## Footnotes
+
+Notes that only name a source, and lists of references, are left out of the chapters. They stay in
+the original, where you can read them in **Research** and **Compare**. A note that explains
+something counts as part of the text, so what it says can appear in the chapter. An author's note
+that only thanks people is left out too.
+
+## Names
+
+When the original says who somebody is, the chapter does too: a title, a position, or how two people
+are related, or what a person found. The same goes for organizations, places, laws and works.
+DunneLens uses only what the original itself says, and does not force in names it mentions in passing.
+
+## Lists
+
+When the original lists things, the chapter does too: every item, in the same order, in fewer
+words. Each item has its own **Source** chip, and read aloud takes the items one by one. A chapter
+written by an earlier version may have turned a list into a sentence with some of its items; **More**
+then **Compress again…** writes it anew.
+
+## Source links
+
+Point at a paragraph (or move to it with Tab) and **Source** chips appear after its sentences;
+**Source (2)** means a sentence draws on two passages. Each sentence links to the passages it comes
+from, so a paragraph that draws on several has a chip after each part. They stay hidden otherwise, so the page
+reads like a book. Choose one to open a card, **From the original text**, that quotes each
+passage with its section, and its page for a PDF. Clicking the sentence itself starts reading
+aloud from there. **Open in original text** opens the original beside or below the Lens
+Reading, at that passage, highlighted.
+
+Very short chapters, such as poems, can share one passage. The card then lists each of them, by
+**Title**, or by **First line** if it has no title, with its own **Open in original text**. The
+source is in one or more of them. A poem without a title is also listed by its first line in the
+original text's chapter list.
+
+Text with no source paragraph is muted with a dotted underline, and its card says so. The other
+marks are listed in
+[Lens Reading and the original text](/docs/dunnelens/concepts#what-is-marked-and-why).
+
+## Distilled version
+
+Choose **Distilled**, between **Listen** and **Compare**, for the main points of a chapter as short
+facts, at most half as long as the Lens Reading. The first time, choose **Distill this chapter**:
+the language model writes the facts from the Lens Reading, which does not change. To do every
+chapter at once, choose **Distill the book** on the book's page.
+
+The facts open to the left of the Lens Reading. In a narrow window they take its place; choose
+**Lens Reading** at the top to go back. Choose a fact to go to the sentences it was made from, which
+are marked. With **Compare** open too, the original goes along. While the facts are being made,
+**Stop** ends it. Choose **Distilled** again or
+**×** to close it.
+
+If the Lens Reading has changed since, the column says so and offers **Distill again**. A very short
+chapter cannot be distilled. Reading the facts does not mark the chapter as read.
+
+To put the facts in a file, see [Sharing and export](/docs/dunnelens/sharing-and-export).
+
+So much shortening can cost a condition or, now and then, get a fact wrong. When a fact matters,
+follow it to its sentence, and from there to the original.
+
+## Compare with the original
+
+Choose **Compare**, between **Distilled** and **Notes**, to see both texts at once. The original opens
+beside the Lens Reading, or below it in a narrow window, at the paragraph you are reading. Choose
+**Compare** again, **Close the original text** (**×**) or press **Escape** to put it away. The Lens
+Reading keeps your place.
+
+The original is one continuous text, from the first page to the last.
+
+At the top of the original:
+
+- The **chapter list** names the chapter you are in, and jumps to another.
+- **Follow** scrolls the two texts together, whichever one you scroll. Turn it off to scroll each
+  text by itself, through the whole book. After **Next unlinked** or the chapter list it says
+  **Follow: paused**; choose it to bring the original back.
+- **Next unlinked** goes to the next passage this chapter does not link to.
+- **Options for the original text** (**···**) sets **Automatic**, **Side by side** or **Above and
+  below**, turns **Mark unlinked passages** on or off, and has **Open on its own page**.
+
+With **Follow** on, the sentence in the middle of the Lens Reading and the sentence of the original
+it is closest to are level, both marked, with an arrow from one to the other. Where the original has
+more to say, the Lens Reading waits while you scroll the original. DunneLens finds the closest
+sentence by meaning, so now and then it is not the best one; the **Source** chip shows the passages
+the sentence was checked against.
+
+The bar at the bottom of the original says what is happening:
+
+| The bar says | Meaning |
+|---|---|
+| **Both texts** | The two scroll together. |
+| **No close match for this sentence** | Nothing in the original is close enough to it, so there is no arrow. |
+| **Source is earlier**, **Source is later** | The closest sentence is out of order. Choose it to go there; scroll to come back. |
+| **No sentence linked here**, **Not linked from this chapter** | The Lens Reading is waiting at this part of the original. |
+| **Matching sentences…** | DunneLens is finding the closest sentences of a chapter for the first time, which can take a minute. Until then the texts follow passage by passage. Older chapters are also matched in the background, if **Match sentences in the background** is on (**Settings**, **Performance**). |
+| **Match sentences again** | That did not work. Choose it to try once more. |
+| **Choose Next to go on**, **Choose Previous to go back** | You have reached the end or the start of the part this Lens chapter was written from, and the original stops there. |
+| **End of the Lens Reading**, **Start of the Lens Reading** | The same, with no chapter beyond it. |
+| **Original only** | **Follow** is off or paused, or the Lens Reading is hidden, so only the original moves. |
+| **Not in this Lens chapter** | This Lens chapter was not written from the chapter on show. |
+
+**Previous** and **Next**, in the same bar, jump to the chapter before or after. The Lens Reading
+goes along, unless the bar says **Original only**.
+
+Drag the line between the texts to resize them. **Hide the Lens Reading**, or a double-click on the
+line, gives the original all the room; choose the **Lens Reading** strip to bring it back.
+
+A passage marked **Not linked from this chapter** is one the Lens chapter was written from, but no
+sentence links to it, so what it says may have been left out. DunneLens links passages, not words,
+so it cannot show words dropped inside a passage that is linked. If the chapter's sources are not
+all checked yet, nothing is marked and the pane says so.
+
+## The Research view
+
+The Research view shows the original text, word for word. Open it:
+
+- from the **Compare** pane, with **···**, then **Open on its own page**;
+- in the Reader, with **More**, then **Original text**, or the **Lens Reading** label;
+- on the book's page, with **Original text**;
+- from **Research** in the sidebar, which lists every source.
+
+Its top bar says **Original text · word for word, never changed**, with **Book details** at its
+right. The whole book is one continuous text, with its front matter, appendices and notes. A side
+panel lists the chapters, marks the one you are in, and jumps to the one you choose. A small grey
+chapter name is DunneLens's label, shown where the text does not start with its own title. For PDFs whose formulas were read, **Show typeset
+formulas** lays them over the page's text, each marked with a dotted underline; **Show the
+page's text** goes back.
+
+Here or in the **Compare** pane, select words within one paragraph and choose **Add to Lens Reading** to quote them into the Lens
+Reading. See [Your Lens Reading](/docs/dunnelens/your-lens-reading#quoting-the-original).
+
+## Reading progress
+
+DunneLens remembers your place in each book and marks a chapter read when you reach its end.
+**More**, then **Chapter read** changes that by hand. The Library's **Continue reading** reopens
+the chapter you were last in, each cover shows how far you are ("4 of 8 chapters read"), and the
+book's page starts its main button at the chapter you left off.
+
+## Maths
+
+Formulas are typeset. A display formula wider than the column scrolls sideways in its own box.
+Some screen readers read typeset formulas poorly or skip them; see
+[Known limitations](/docs/dunnelens/known-limitations).

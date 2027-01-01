@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.epub binary
+*.docx binary
+*.rtf -text
+*.icns binary
+*.wav binary
+*.mp3 binary
+*.7z binary
+*.ps1 text eol=crlf

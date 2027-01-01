@@ -1,0 +1,14 @@
+# macOS on Apple silicon: PyPI torch wheels include the Metal (MPS) backend.
+# Intel Macs use intel-mac.txt (no torch wheels for Intel Macs after 2.2.2).
+torch==2.13.0
+-r base.txt
+# Needs torch, so not in base.txt (intel-mac.txt runs Kokoro on ONNX instead).
+kokoro==0.9.4
+# OCR: PP-OCRv4 det/cls/rec as ONNX. The models ship inside this pinned wheel
+# (no runtime download); ocr/engine.py also checks their SHA-256 before loading.
+rapidocr_onnxruntime==1.4.4
+onnxruntime==1.32.0
+# Default macOS OCR backend (ocr/vision_backend.py); the OS ships the recogniser.
+pyobjc-framework-Vision==13.1
+pyobjc-framework-Quartz==13.1
+pyobjc-core==13.1

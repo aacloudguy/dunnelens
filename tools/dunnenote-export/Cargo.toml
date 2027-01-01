@@ -1,0 +1,26 @@
+[package]
+name = "dunnelens-notebook"
+version = "1.0.0"
+description = "Writes a DunneLens book as a DunneNote notebook (docs/DUNNENOTE_EXPORT.md)"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "dunnelens-notebook"
+path = "src/main.rs"
+
+[dependencies]
+# MIT. Pinned to a release tag: the notebook schema it writes (18) is part of the export's contract.
+dunnenote-format = { git = "https://github.com/aacloudguy/dunnenote-format", tag = "v0.1.2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+# Not part of the src-tauri build.
+[workspace]

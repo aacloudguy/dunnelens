@@ -1,0 +1,109 @@
+/* ── Generated book covers (components/library/BookCoverArt.tsx) ──
+ * A drawing plate over the cover gradient: blueprint grid, an architectural elevation in cover ink,
+ * a technical drawing and construction lines in the brand gold. Colours are the theme-independent
+ * cover tokens in tokens.css. No idle animation (DunneCorp UI standard section 10). */
+
+.book-cover-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.book-cover-grid { stroke: rgb(var(--cover-ink) / 0.07); }
+.book-cover-arch { stroke: rgb(var(--cover-ink) / 0.34); }
+.book-cover-tech { stroke: rgb(var(--cover-accent) / 0.62); }
+
+.book-cover-label {
+  font-family: var(--font-mono);
+  font-size: 3px;
+  letter-spacing: 0.04em;
+  fill: rgb(var(--cover-accent) / 0.75);
+  stroke: none;
+}
+.book-cover-plate { fill: rgb(var(--cover-ink) / 0.45); }
+
+/* Card hover: a small lift; nothing moves under reduced motion. */
+.book-cover-card {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.book-cover-card:hover {
+  transform: translateY(-0.125rem);
+  box-shadow: var(--shadow-md);
+  border-color: rgb(var(--line-strong));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-cover-card:hover { transform: none; }
+}
+:root[data-reduce-motion='true'] .book-cover-card:hover { transform: none; }
+
+@media (forced-colors: active) {
+  .book-cover-art { display: none; }
+}
+
+/* ── Library (page-first redesign, chunk 3) ──
+ * The Continue reading tile, the thin read-progress meter under covers, and the cover title,
+ * which is the card's only visible title (set in the reading face, like Reader titles). */
+
+.library-continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  background: rgb(var(--surface) / var(--surface-alpha, 1));
+  border: var(--bw) solid rgb(var(--line));
+  box-shadow: var(--shadow-sm);
+}
+.library-continue-cover {
+  position: relative;
+  flex: none;
+  width: 4rem;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.library-continue-title {
+  font-family: var(--font-title);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: rgb(var(--ink));
+  overflow-wrap: anywhere;
+}
+/* At phone width the button takes its own line under the text. */
+@media (max-width: 30rem) {
+  .library-continue > .ui-btn { flex-basis: 100%; }
+}
+
+.library-meter {
+  display: block;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--well);
+  border: var(--bw) solid rgb(var(--line-strong));
+  overflow: hidden;
+}
+.library-meter > span { display: block; height: 100%; background: rgb(var(--select-bar)); }
+.library-meter[data-size='thin'] { height: 0.25rem; }
+
+.book-cover-title {
+  font-family: var(--font-title);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .library-meter > span { background: Highlight; }
+}

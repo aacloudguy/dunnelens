@@ -1,0 +1,14 @@
+#!/bin/sh
+# Shown in the terminal after a successful install. apt prints its notice about
+# the user '_apt' after this, as its last line (docs/BUILDING_WINDOWS_LINUX.md).
+set -e
+if [ "$1" = configure ]; then
+  echo ""
+  echo "  DunneLens is installed. Open it from your applications menu."
+  echo ""
+  echo "  If a last line below mentions the user '_apt' and \"Permission denied\","
+  echo "  nothing went wrong. It only means that the package file was in a private"
+  echo "  folder, so apt read it as administrator. You can ignore it."
+  echo ""
+fi
+exit 0

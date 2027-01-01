@@ -1,0 +1,49 @@
+# gitleaks config for DunneLens. Extends the default ruleset.
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+title = "DunneLens"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-v1-[a-f0-9]{64}'''
+keywords = ["sk-or-v1-"]
+
+# Personal data the repo rules forbid (see CLAUDE.md "Repo rules").
+[[rules]]
+id = "home-directory-path"
+description = "Absolute path into a user's home directory"
+regex = '''(?i)(?:/Users/[a-z0-9._-]+/|/home/[a-z0-9._-]+/|C:\\\\?Users\\\\?[a-z0-9._ -]+\\\\?)'''
+keywords = ["/users/", "/home/", "users\\"]
+[rules.allowlist]
+regexTarget = "match"
+regexes = ['''(?i)/(?:Users|home)/(?:runner|user|username|you|me|example|test|name)/''', '''(?i)Users\\\\?(?:runneradmin|user|username|you|example|test|name)''']
+
+# A drive path in a link, such as file:///c:/My%20Folder/…: found in an upstream document in 2026-12.
+[[rules]]
+id = "local-file-link"
+description = "Link to a file on someone's own disk"
+regex = '''(?i)file:///[a-z]:/(?:[a-z0-9._-]|%20)+/'''
+keywords = ["file:///"]
+[rules.allowlist]
+regexTarget = "match"
+regexes = ['''(?i)file:///c:/windows/''']
+
+[[rules]]
+id = "email-address"
+description = "Email address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(?:com|net|org|io|dev|co|uk|de|jp|me|app)\b'''
+keywords = ["@"]
+[rules.allowlist]
+regexTarget = "match"
+regexes = ['''(?i)noreply@|@example\.(?:com|org|net)|@users\.noreply\.github\.com|@anthropic\.com''']
+
+[allowlist]
+description = "Vendored dependencies and third-party fixtures"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)package-lock\.json$''',
+  '''^backend/tests/fixtures/corpus/0[1-7]-''',
+]

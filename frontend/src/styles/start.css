@@ -1,0 +1,113 @@
+/* Start page (components/start/StartPage.tsx; UI standard section 9): a centred column under the
+   navy band. Not the main shell with everything emptied. */
+@layer components {
+  .start { min-height: 100vh; background: rgb(var(--bg)); color: rgb(var(--ink)); }
+
+  .start-band {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    height: 3.25rem;
+    padding-inline: calc(var(--shell-traffic-w, 0px) + 1.25rem) 1.25rem;
+    background: rgb(var(--chrome));
+    color: rgb(var(--chrome-text));
+  }
+
+  .start-band-end { margin-inline-start: auto; }
+  /* Help opened from the start page: as wide as Help is in the app. */
+  .start-help {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  .start-col {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 3rem 1.5rem 4rem;
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+  .start-hero { display: flex; align-items: center; gap: 1.25rem; }
+  .start-icon { width: 5rem; height: 5rem; flex: none; }
+  .start-lead { margin-top: 1.25rem; font-family: var(--font-reading); font-size: 1.125rem; line-height: 1.6; max-width: 66ch; }
+
+  .start-section {
+    margin: 2.5rem 0 0.75rem;
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: rgb(var(--ink-muted));
+  }
+
+  .start-steps { display: flex; flex-direction: column; gap: 0.5rem; }
+  .start-step { border: var(--bw) solid rgb(var(--line)); border-radius: 0.75rem; background: rgb(var(--surface)); overflow: hidden; }
+  .start-step[data-open] { border-color: rgb(var(--line-strong)); }
+  .start-step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.625rem 1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .start-step-head:hover { background: rgb(var(--subtle)); }
+  .start-step[data-open] .start-step-head { background: rgb(var(--tint)); box-shadow: inset 0.1875rem 0 0 rgb(var(--select-bar)); }
+  .start-step-mark {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: var(--bw) solid rgb(var(--line-strong));
+    font-weight: 800;
+    font-size: 0.8125rem;
+    color: rgb(var(--ink-muted));
+  }
+  .start-step[data-done] .start-step-mark { background: rgb(var(--ok)); border-color: rgb(var(--ok)); color: rgb(var(--on-status)); }
+  .start-step-mark svg { width: 0.875rem; height: 0.875rem; }
+  .start-step-title { flex: 1; display: flex; flex-direction: column; gap: 0.125rem; font-family: var(--font-head); font-weight: 700; font-size: 1rem; }
+  .start-step-status { font-family: var(--font-ui); font-weight: 500; font-size: 0.8125rem; color: rgb(var(--ink-muted)); }
+  .start-step-caret { flex: none; width: 1.125rem; height: 1.125rem; color: rgb(var(--ink-muted)); }
+  .start-step-body { padding: 1.25rem 1rem 1.25rem 3.625rem; border-top: var(--bw) solid rgb(var(--line)); }
+
+  .start-finish { margin-top: 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+
+  .start-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.625rem;
+    border: var(--bw) solid currentColor;
+    font-size: 0.875rem;
+  }
+  .start-note > svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.0625rem; }
+  .start-note > div { flex: 1; }
+  .start-note p + p { color: rgb(var(--ink)); }
+  .start-note[data-tone='warn'] { color: rgb(var(--chip-ink)); background: rgb(var(--chip-bg)); border-color: transparent; }
+  .start-note[data-tone='err'] { color: rgb(var(--err)); }
+
+  .start-meter { height: 0.5rem; border-radius: 999px; background: var(--well); box-shadow: inset 0 0.0625rem 0.125rem var(--well-in); border: var(--bw) solid rgb(var(--line-strong)); overflow: hidden; }
+  .start-meter > span { display: block; height: 100%; background: rgb(var(--select-bar)); transition: width 300ms; }
+
+  .start-models { border: var(--bw) solid rgb(var(--line)); border-radius: 0.625rem; }
+  .start-models li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.75rem; padding: 0.625rem 0.75rem; }
+  .start-models li + li { border-top: var(--bw) solid rgb(var(--line)); }
+
+  @media (max-width: 640px) {
+    .start-step-body { padding-inline-start: 1rem; }
+    .start-hero { flex-direction: column; align-items: flex-start; }
+  }
+}

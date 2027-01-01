@@ -1,0 +1,196 @@
+---
+title: Your first book, at both levels
+description: Set DunneLens up, import a free Project Gutenberg book, and make both shorter versions of it, the Lens Reading and the Distilled version.
+group: Tutorials
+order: 300
+status: shipped
+kind: tutorial
+duration: 30 min
+level: Beginner
+---
+
+In this tutorial you'll set DunneLens up and turn a free Project Gutenberg book into two shorter
+versions:
+
+1. the **Lens Reading**, a compressed version in full sentences, each linked to the original;
+2. the **Distilled version**, the main points of each chapter as short facts.
+
+The book is *The Strange Case of Dr. Jekyll and Mr. Hyde* by Robert Louis Stevenson: short, well
+known, and cleanly divided into chapters. Any other Project Gutenberg book works the same way. Much
+of the 30 minutes is waiting for the model download, so a slow connection makes it longer.
+
+This is what our own run made of the first chapter:
+
+| | Words |
+| :--- | :--- |
+| Original text | about 2,400 |
+| Lens Reading | 505 |
+| Distilled version | 123 |
+
+A language model writes both versions, so yours will differ in wording and length.
+
+## You'll need
+
+- DunneLens installed. See [Installing DunneLens](/docs/dunnelens/installing).
+- An internet connection, and about 5 GB of free disk space for the reading models.
+- A language model, either:
+  - an [OpenRouter](https://openrouter.ai/keys) key, the quickest way. OpenRouter charges a little
+    for each use, so set a spending limit on the key; or
+  - a model on your own computer, which is free. Set up Ollama first with
+    [Use a local model](/docs/dunnelens/tutorials/use-a-local-model), then come back.
+
+## Part 1: Set up DunneLens
+
+<Steps>
+
+1. Open DunneLens. The start page shows four numbered steps. Click a step's title to open it.
+2. In **Download the reading models**, choose **Download the models**. The page shows the progress
+   and the time left. To keep the models on another disk, choose **Choose a folder…** first.
+3. While it downloads, open **Choose a look** and pick **System**, **Day**, **Night** or **Sepia**.
+   Then choose **Next step**.
+4. In **Connect a language model**, choose one:
+   - **Cloud (OpenRouter)**: paste your key into **OpenRouter API key** and keep the suggested
+     model.
+   - **Local (Ollama / LM Studio)**: choose **Ollama** or **LM Studio**, and type the model's name
+     into **Model name** exactly as that program lists it.
+5. Choose **Test connection**. When it says it is connected, choose **Save and continue**.
+6. Skip **Add the sample books**; you are about to add a book of your own.
+7. When the models are installed, choose **Open the library**.
+
+</Steps>
+
+<Callout type="note">
+Your OpenRouter key is kept in your system's keychain and sent only to OpenRouter. The original text,
+the search index and both versions of the book stay on your computer.
+</Callout>
+
+## Part 2: Get the book from Project Gutenberg
+
+<Steps>
+
+1. In your web browser, open the book's page:
+   [gutenberg.org/ebooks/43](https://www.gutenberg.org/ebooks/43). For another book, search at
+   [gutenberg.org](https://www.gutenberg.org).
+2. Under **Download for free**, choose **EPUB3**.
+
+</Steps>
+
+The file has a name like `pg43-images-3.epub`. That's fine: DunneLens takes the book's title from
+inside it.
+
+## Part 3: Import it
+
+<Steps>
+
+1. In DunneLens, choose **Import** in the sidebar.
+2. On the **File** tab, choose **Choose files…** and pick the file. You can also drag it onto the
+   page.
+3. The page switches to the **Queue** tab and names the steps as they run: **Reading the source**,
+   **Indexing passages**, **Sorting sections**, **Planning chapters** and **Writing the Lens
+   Reading**. The first import has no time estimate; later ones do.
+4. When the import moves to **Finished**, choose **Open book**.
+
+</Steps>
+
+You don't have to wait on this page. The bottom of the sidebar shows the same progress everywhere.
+
+## Part 4: The first level, the Lens Reading
+
+The import wrote the first three Lens chapters. DunneLens plans its own chapters, so their number and
+names can differ from the book's.
+
+<Steps>
+
+1. Look at the book's page. Under the title, a line says how many Lens chapters are ready. Below the
+   **Synopsis**, **License** names the Project Gutenberg License: DunneLens keeps it out of the text,
+   so it isn't compressed.
+2. To write the rest of the book, choose the arrow beside **Compress next 3**, then **All
+   remaining**. It works in the background, and the menu says about how long it will take. With
+   OpenRouter this is the step that costs the most; leave it for later if you only want a look.
+3. Choose **Start reading**. The label above the chapter title says **Lens Reading**, with its number
+   of words and reading time.
+4. Point at a paragraph. **Source** chips appear after its sentences. Choose one: a card, **From the
+   original text**, quotes the passage the sentence came from.
+5. Choose **Open in original text**. Stevenson's own words open beside or below the Lens Reading, at
+   that passage. Scroll, and the two move together.
+6. Choose **Compare** in the top row to put the original away.
+
+</Steps>
+
+<Callout type="note">
+If paragraphs say **Sources not checked yet.**, DunneLens is still linking them. The links appear by
+themselves a little after the text. Muted text with a dotted underline is different: DunneLens found
+no source for it, so read it with care.
+</Callout>
+
+## Part 5: The second level, the Distilled version
+
+<Steps>
+
+1. With the first chapter open, choose **Distilled** in the top row, between **Listen** and
+   **Compare**.
+2. Choose **Distill this chapter**. After a short wait, the facts open to the left of the Lens
+   Reading, or in its place in a narrow window. The top says how many words they take, "from 505 in
+   the Lens Reading".
+3. Choose a fact. The Lens Reading goes to the sentences it was made from and marks them. In a narrow
+   window, choose **Distilled** to come back to the facts.
+4. Choose **Book** at the left of the top row. On the book's page, find the **Distilled version**
+   card and choose the button that starts with **Distill**. It makes the facts for every chapter
+   written so far that has none.
+
+</Steps>
+
+Here are three facts from our run:
+
+- Enfield told Utterson about a man who trampled a girl and acted like a "damned Juggernaut".
+- The group demanded one hundred pounds for the child's family.
+- Enfield confirmed the cheque was genuine at the bank.
+
+The Lens Reading of the same chapter also tells what the street and the door look like, how the
+man behaved when he was caught, and why Enfield never asked about the house. That is the difference
+between the levels: the Lens Reading keeps the chapter, the Distilled version keeps its main points.
+
+<Callout type="warning">
+A fact can lose a condition or, now and then, be wrong. When one matters, choose it to reach its
+sentence, then use the sentence's **Source** chip to reach the original.
+</Callout>
+
+## Part 6: Take both with you
+
+<Steps>
+
+1. On the book's page, choose **Share and export**, then **Export Lens Reading…**.
+2. Choose **EPUB** for an e-reader, **PDF** to print, or **Markdown** for a notes app.
+3. Leave **Include the original text** on, and turn on **Include the distilled version**. It is off
+   by default.
+4. Choose **Export**. The file is saved to your Downloads folder.
+
+</Steps>
+
+The file opens with a notice that it is derived text. The short facts come before the Lens Reading,
+and the original follows it, so all three levels are in one file.
+
+## Which level to use
+
+| You want to | Use |
+| :--- | :--- |
+| Decide whether a chapter is worth your time, or revise one you have read | The Distilled version |
+| Read the book in less time, with its argument or story intact | The Lens Reading |
+| Quote, or be certain | The original text |
+
+## If something goes wrong
+
+- **A chapter says Failed**: the language model did not answer. See
+  [Troubleshooting](/docs/dunnelens/troubleshooting#the-language-model-does-not-answer).
+- **The import seems to stand still**: a local model can take minutes for each step. See
+  [An import seems stuck](/docs/dunnelens/troubleshooting#an-import-seems-stuck).
+
+## What's next
+
+- [Check a sentence against the original](/docs/dunnelens/tutorials/check-a-sentence) goes deeper
+  into sources.
+- [Edit and annotate a chapter](/docs/dunnelens/tutorials/edit-and-annotate) makes the Lens Reading
+  your own.
+- [Read aloud](/docs/dunnelens/read-aloud) lets you listen to it.
+- [Lens Reading and the original text](/docs/dunnelens/concepts) explains the levels and every mark
+  you may see.

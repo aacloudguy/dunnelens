@@ -1,0 +1,7 @@
+# Build-only tools for freezing the sidecar (scripts/build/build.mjs).
+# Install on top of the platform file:
+#   .venv/bin/pip install -r requirements/macos.txt -r requirements/build.txt
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+altgraph==0.17.5
+macholib==1.16.4; sys_platform == "darwin"

@@ -1,0 +1,67 @@
+---
+title: Known limitations
+description: What DunneLens 1.2 does not do, or does not do yet, in one place.
+group: Your data
+order: 420
+status: shipped
+kind: guide
+---
+
+This page collects the limits of DunneLens 1.2 so you don't meet them by surprise. Some are
+deliberate. Others are known issues.
+
+## Installing
+
+- **The Windows installer is not signed yet.** Windows warns before running it. Check its
+  SHA-256 checksum, then choose **More info**, **Run anyway**.
+- **Tested on Windows 11 and Ubuntu 22.04.** Other versions are untested.
+- **The Intel Mac version is untested on a real Intel Mac.** It was tested on an Apple silicon Mac.
+- **On Linux the models run on the processor**, also with an NVIDIA card.
+- **About 5 GB of disk space** is needed for the reading models. On Linux, DunneLens itself
+  takes another 2 GB.
+
+## The Lens Reading
+
+- **It needs a language model.** Without one you can import and read the original
+  text, but no chapter is written.
+- **Quality depends on the model.** Small local models leave more sentences without a source
+  and need **Compress again…** more often.
+- **Only the first three chapters are written on import.** The rest are written when you ask.
+- **A source added to a dossier later gets chapters of its own.** **Add chapters for it**
+  doesn't weave it into the chapters already written; **Re-make the whole reading…** does,
+  at the cost of writing every chapter again.
+- **A text of fewer than 75 words is too short to compress.** DunneLens says so when you try;
+  you can still read it in Research.
+- **Compress again** rewrites from the same source paragraphs; instructions can change the
+  style, not what the chapter is written from.
+
+## The Distilled version
+
+- **It is a summary.** A fact can lose a condition such as "unless", and now and then one is wrong.
+  In our own trial, 3 or 4 of 267 facts were. Follow a fact to its sentence when it matters.
+- **It is not updated by itself.** After you edit a chapter or compress it again, choose **Distill
+  again**.
+- **Chapters under 80 words have none**, and it leaves out passages you wrote yourself.
+- **DunneNote notebooks don't include it.** Markdown, PDF and EPUB can.
+
+## Importing
+
+- **Figures in PDFs** are shown in the original text only, not in the Lens Reading or in exports.
+- **Tables in PDFs** are found only when drawn with lines or cell borders. One with few lines
+  stays as text when its columns are not clear, and a long statement can be found in part.
+- **Formulas in PDFs** are read only with **Read formulas in PDFs** on, which is slow and often
+  wrong on tables and diagrams.
+- **Scanned pages** take longer, and faint or handwritten pages may not be recognised.
+- **The largest file is 200 MB**, and 50 MB by default.
+
+## Reading and export
+
+- **Exports don't typeset formulas**; they stay as LaTeX.
+- **Some screen readers read typeset formulas poorly** or skip them.
+- **Exports are copies.** Changes made in another app don't come back.
+
+## Your library
+
+- **One computer.** There is no sync between computers. A book can be exported, but your library
+  can't be merged with another.
+- **Books are stored unencrypted** in DunneLens's data folder. Use full-disk encryption.

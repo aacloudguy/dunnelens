@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac App Store build (scripts/build/build.mjs, mas flavour): the main app's App Sandbox.
+  - network.server: Node and the sidecar listen on 127.0.0.1 (children inherit this).
+  - network.client: LLM providers (incl. Ollama on the LAN), Hugging Face model
+    downloads, web-page import and search.
+  - files.user-selected: the import picker and drag-and-drop.
+  - files.downloads: "Send to tablet or phone" and the DunneNote export save to Downloads.
+  - files.bookmarks.app-scope: the model folder the user chose (Settings → Models) opens
+    again at the next launch through a security-scoped bookmark (src-tauri/src/model_folder.rs).
+  The build adds com.apple.application-identifier and com.apple.developer.team-identifier
+  from the environment for the store package; the team ID is never written here.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <key>com.apple.security.files.downloads.read-write</key>
+  <true/>
+  <key>com.apple.security.files.bookmarks.app-scope</key>
+  <true/>
+</dict>
+</plist>

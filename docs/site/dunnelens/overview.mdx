@@ -1,0 +1,75 @@
+---
+title: Overview
+description: What DunneLens is, what a Lens Reading is, what it deliberately is not, and what it runs on.
+group: Start here
+order: 10
+status: shipped
+kind: guide
+---
+
+DunneLens is a reading app for macOS, Windows and Linux from DunneCorp. You import a book,
+paper or article, and DunneLens writes a **Lens Reading** of it: a shorter version
+in which every sentence links back to the paragraph of the original it came from. The original stays
+beside it, word for word, so you can check any sentence at any time.
+
+When you want less still, DunneLens makes a **Distilled version** of a chapter: its main points as
+short facts, each leading back to the Lens Reading and from there to the original.
+
+DunneLens is free and open source, under the GNU Affero General Public License. Your library
+stays on your computer. There is no account to create.
+
+## What it is for
+
+- **Getting through long, dense reading** (textbooks, standards, papers, long novels) in a
+  fraction of the time, without trusting a summary you can't check.
+- **Choosing how much to read.** The Lens Reading keeps what a chapter says; the Distilled version
+  gives you its main points in a minute or two.
+- **Checking what a passage really says.** Every sentence has a **Source** link that opens the
+  original paragraph.
+- **Making the reading your own.** Edit the Lens Reading, quote the original into it, highlight
+  and annotate, and export it as Markdown, PDF or EPUB.
+- **Listening.** Any chapter can be read aloud by a voice that runs on your computer.
+
+## Compression, not summary
+
+A summary answers "what is the gist?" and leaves out whatever it decides is detail. A Lens
+Reading aims to keep the terms and what they mean, the argument, the evidence, the steps and
+the conclusions. It gets shorter by leaving out introductions, scene-setting and repetition,
+and has no word limit: a dense chapter stays long. This is loss-bounded compression, and
+DunneLens is built so that you never have to take it on trust:
+
+- The original text is kept word for word and never changed.
+- Derived text is always labelled as derived. The Reader says **Lens Reading**; the original
+  says **Original text · word for word, never changed**.
+- A sentence that could not be traced to a paragraph of the original is shown muted, with a
+  dotted underline, and says so in words.
+
+The Distilled version is the exception: it is a summary, at most half as long as the Lens Reading,
+and it does leave things out. DunneLens makes one only when you ask, and never in place of the Lens
+Reading.
+
+[Lens Reading and the original text](/docs/dunnelens/concepts) explains how they fit together.
+
+## What it is not
+
+- **Not a chat assistant.** You don't ask DunneLens questions; you read.
+- **Not a cloud service.** Books, Lens Readings and highlights are kept on your computer.
+  If you use a cloud language model, the text it works on is sent to it. See
+  [Privacy and security](/docs/dunnelens/privacy-and-security).
+- **Not an e-book store or a sync service.** There is no library in the cloud to sign in to.
+
+## What it needs
+
+- A Mac with macOS 13 or later, a Windows 11 PC, or Ubuntu 22.04 or a similar Linux. See
+  [Installing DunneLens](/docs/dunnelens/installing).
+- About 5 GB of disk space for the reading models, downloaded once on first launch.
+- **A language model** to write Lens Readings: an OpenRouter key, or a model on your own
+  computer through Ollama or LM Studio. See
+  [The language model and what it costs](/docs/dunnelens/language-model-and-costs). Without
+  one you can still import books and read the original text.
+
+## Where to start
+
+Follow [Your first book, at both levels](/docs/dunnelens/tutorials/your-first-lens-reading). It
+takes you from a new install to a free Project Gutenberg book with a Lens Reading and a Distilled
+version, and shows you how to check both.

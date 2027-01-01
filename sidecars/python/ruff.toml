@@ -1,0 +1,11 @@
+# Default rules; only the vendored third-party package is excluded (kept unmodified).
+extend-exclude = ["pdfmath"]
+
+[lint]
+# BLE001 (blind except) is off by decision, not oversight. The sidecar is a long-running
+# server: route handlers catch broadly to answer with a JSON error instead of a bare 500,
+# the lifecycle daemon must survive any one model's failure, and fallbacks (OCR pages,
+# math pages, voice and config copies) degrade instead of failing a whole book. Each such
+# catch reports what it caught (stderr, a warning list or the response). Catches with one
+# precise cause name it (base64 -> ValueError/TypeError, file copies -> OSError).
+extend-ignore = ["BLE001"]

@@ -1,0 +1,66 @@
+---
+title: Appearance and accessibility
+description: Looks, contrast, text size and motion; what DunneLens guarantees for accessibility, and its known limits.
+group: Setting up
+order: 230
+status: shipped
+kind: guide
+---
+
+## Looks
+
+**Settings**, **Appearance**, **Theme**:
+
+- **System**: Day or Night, following your device.
+- **Day**: cool paper white with deep blue ink.
+- **Night**: deep navy with gold, easy on the eyes after dark.
+- **Sepia**: warm paper and brown ink, for long reading.
+
+The top band has a quick button that moves to the next look, and another for the text size.
+
+Reading text and titles are set in Literata, a typeface designed for long reading on screen.
+
+## Contrast, size and motion
+
+- **Contrast**: **Automatic** follows your device's increase-contrast setting; **More** is a
+  plainer look with stronger text and borders (WCAG AAA): the top band takes the page's own
+  colour, icons are solid shapes, and whatever is selected gets a solid fill; **Standard** meets
+  WCAG AA.
+- **Text size**: Standard, Large or Larger. It scales the whole window, controls included.
+- **Names in the sidebar**: off leaves a narrow strip of icons. Each shows its name when you
+  point at it or reach it with **Tab**. Recent books and folders are then only in the Library.
+- **Names in the sidebar with more contrast**: the same choice for when contrast is on, kept
+  separately.
+- **Reduce motion**: turns off animations and smooth scrolling.
+- **Reduce transparency**: a solid sidebar and toolbar instead of the translucent window
+  material.
+
+These settings are kept on this device only.
+
+## The sidebar and the window
+
+Drag the sidebar's right edge to resize it. Double-click the edge to hide it, and click the strip
+it leaves, **Library and books**, to bring it back.
+
+DunneLens first opens at about 85% of your screen. After that, it opens at the size and place you
+left it, and moves back onto a connected screen if the one it was on is gone.
+
+## What DunneLens guarantees
+
+- **Contrast is checked by a test** for every look, in both contrast settings.
+- **Text size scales the whole window.**
+- **Everything is reachable by keyboard.** See [Keyboard](/docs/dunnelens/keyboard).
+- **Colour is never the only signal.** Every mark also has a word, an icon or a line style.
+- **The Lens Reading and the original text are told apart in words**, not only by style.
+- **Reduce motion** is respected throughout.
+
+**Settings**, **Accessibility** lists the same guarantees in the app.
+
+## Known limits
+
+- **Mathematics**: formulas are typeset with KaTeX, and some screen readers read them poorly
+  or skip them.
+- **Sepia** is a reading look, and the contrast rules allow it documented exceptions. It has
+  none at present: every checked Sepia pair meets the same bars as Day and Night.
+- **Generated book covers** are decorative and hidden from screen readers; the title is always
+  given in text.

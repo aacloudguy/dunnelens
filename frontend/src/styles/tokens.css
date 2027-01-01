@@ -1,0 +1,410 @@
+/*
+ * DunneLens design tokens (Phase 3). Colours follow emir (emir-tokens.json v1):
+ * Day and Night are emir's day/night sets, [data-contrast='more'] applies
+ * emir's dayContrast/nightContrast. Sepia is DunneLens's own reading theme.
+ *
+ * Two kinds of variable:
+ *   - Space-separated RGB triplets ("r g b") for every colour Tailwind maps in
+ *     tailwind.config.js, so `bg-ink/50` style opacity modifiers keep working.
+ *   - Plain CSS colours for the depth recipes (raised buttons, tiles, wells).
+ *
+ * scripts/check-contrast.mjs parses this file and checks every text and UI pair:
+ * Day and Night must reach WCAG AA (AAA with contrast on); Sepia exceptions are
+ * listed in scripts/contrast-allowlist.json and docs/ACCESSIBILITY.md.
+ * Keep one declaration per line: the checker reads them line by line.
+ */
+
+:root,
+[data-theme='day'] {
+  color-scheme: light;
+  /* Highlights on the Lens Reading (chunk 4b); ink and ink-muted are checked on each. */
+  --hl-yellow: 255 236 153;
+  --hl-green: 204 240 209;
+  --hl-blue: 207 226 252;
+  --hl-pink: 252 214 230;
+  --hl-purple: 234 224 251;
+  --bg: 246 249 252;
+  --surface: 255 255 255;
+  --panel: 242 246 251;
+  --subtle: 230 239 249;
+  --line: 214 224 236;
+  --line-strong: 116 133 155;
+  --ink: 18 35 61;
+  --ink-muted: 86 101 121;
+  --ink-light: 86 101 121;
+  --brand: 31 95 168;
+  --on-brand: 255 255 255;
+  --accent: 31 95 168;
+  --on-accent: 255 255 255;
+  --accent-ink: 23 76 135;
+  --accent-wash: 230 239 249;
+  --accent-wash-alpha: 1;
+  --accent-2: 11 107 79;
+  --accent-3: 107 67 0;
+  --accent-4: 31 95 168;
+  --neon-red: 179 38 30;
+  --ok: 11 107 79;
+  --warn: 107 67 0;
+  --err: 179 38 30;
+  --on-status: 255 255 255;
+  --chip-bg: 252 239 210;
+  --chip-ink: 107 67 0;
+  --focus: 10 21 38;
+  /* House style: navy chrome band (toolbar), list selection, focus. */
+  --chrome: 30 58 95;
+  --chrome-hover: 43 74 115;
+  --chrome-text: 234 240 247;
+  --chrome-muted: 178 196 220;
+  --chrome-line: 61 92 133;
+  --chrome-focus: 255 255 255;
+  --chrome-main-top: #F2C766;
+  --chrome-main-bottom: #D39A2C;
+  --chrome-main-edge: #8F6312;
+  --chrome-main-text: #060E1C;
+  --select-wash: 230 239 249;
+  --select-bar: 31 95 168;
+  --select-ink: 18 35 61;
+  --tint: 230 239 249;
+
+  --bw: 1px;
+  --btn-main-top: #2B6BB8;
+  --btn-main-bottom: #1F5FA8;
+  --btn-main-edge: #123E73;
+  --btn-main-text: #FFFFFF;
+  --btn-main-rim: rgba(255, 255, 255, 0.45);
+  --btn-steel-top: #FFFFFF;
+  --btn-steel-bottom: #E9F0F8;
+  --btn-steel-text: #12233D;
+  --btn-steel-rim: #FFFFFF;
+  --btn-steel-line: #C9D6E6;
+  --tile-top: #FFFFFF;
+  --tile-bottom: #F2F6FB;
+  --tile-line: #D6E0EC;
+  --edge: #8FA6C4;
+  --rim: #FFFFFF;
+  --drop: rgba(18, 35, 61, 0.16);
+  --well: #FFFFFF;
+  --well-in: rgba(18, 35, 61, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(18, 35, 61, 0.06);
+  --shadow-md: 0 2px 8px rgba(18, 35, 61, 0.1);
+  --shadow-lg: 0 8px 24px rgba(18, 35, 61, 0.14);
+
+  --font-ui: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-reading: 'Literata Variable', 'Iowan Old Style', Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif;
+  /* Book and chapter titles are set in the reading face (2026-12 page-first redesign). */
+  --font-title: var(--font-reading);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --head-weight: 800;
+}
+
+[data-theme='day'][data-contrast='more'] {
+  --bg: 255 255 255;
+  --panel: 255 255 255;
+  --line: 91 107 130;
+  --line-strong: 44 58 79;
+  --ink: 10 21 38;
+  --ink-muted: 54 69 91;
+  --ink-light: 54 69 91;
+  --brand: 20 63 115;
+  --accent: 20 63 115;
+  --accent-ink: 20 63 115;
+  --accent-2: 6 77 56;
+  --accent-3: 74 46 0;
+  --accent-4: 20 63 115;
+  --neon-red: 140 26 20;
+  --ok: 6 77 56;
+  --warn: 74 46 0;
+  --err: 140 26 20;
+  --chip-ink: 74 46 0;
+  --focus: 10 21 38;
+  /* The high-contrast look (standard section 2): a plain band and a solid selection. */
+  --chrome: 255 255 255;
+  --chrome-hover: 230 239 249;
+  --chrome-text: 10 21 38;
+  --chrome-muted: 54 69 91;
+  --chrome-line: 44 58 79;
+  --chrome-focus: 10 21 38;
+  --chrome-main-top: #143F73;
+  --chrome-main-bottom: #143F73;
+  --chrome-main-edge: #0A1526;
+  --chrome-main-text: #FFFFFF;
+  --select-wash: 20 63 115;
+  --select-bar: 20 63 115;
+  --select-ink: 255 255 255;
+  --tint: 214 228 245;
+
+  --bw: 2px;
+  --btn-main-top: #143F73;
+  --btn-main-bottom: #143F73;
+  --btn-main-edge: #0A1526;
+  --btn-steel-text: #0A1526;
+  --btn-steel-line: #2C3A4F;
+  --tile-line: #2C3A4F;
+  --edge: #2C3A4F;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  /* Highlights on the Lens Reading (chunk 4b); ink and ink-muted are checked on each. */
+  --hl-yellow: 62 50 10;
+  --hl-green: 16 62 40;
+  --hl-blue: 20 46 88;
+  --hl-pink: 78 24 50;
+  --hl-purple: 54 36 88;
+  --bg: 6 14 28;
+  --surface: 12 24 43;
+  --panel: 15 28 49;
+  --subtle: 19 34 58;
+  --line: 30 45 71;
+  --line-strong: 107 124 153;
+  --ink: 242 244 248;
+  --ink-muted: 147 161 184;
+  --ink-light: 147 161 184;
+  --brand: 224 169 59;
+  --on-brand: 6 14 28;
+  --accent: 156 195 245;
+  --on-accent: 6 14 28;
+  --accent-ink: 185 214 250;
+  --accent-wash: 19 34 58;
+  --accent-wash-alpha: 1;
+  --accent-2: 95 208 166;
+  --accent-3: 224 169 59;
+  --accent-4: 156 195 245;
+  --neon-red: 255 138 128;
+  --ok: 95 208 166;
+  --warn: 244 207 133;
+  --err: 255 138 128;
+  --on-status: 6 14 28;
+  --chip-bg: 58 44 13;
+  --chip-ink: 244 207 133;
+  --focus: 242 244 248;
+  /* House style: navy chrome band (toolbar), list selection, focus. */
+  --chrome: 15 28 49;
+  --chrome-hover: 27 44 72;
+  --chrome-text: 242 244 248;
+  --chrome-muted: 160 174 196;
+  --chrome-line: 42 60 90;
+  --chrome-focus: 242 244 248;
+  --chrome-main-top: #F2C766;
+  --chrome-main-bottom: #D39A2C;
+  --chrome-main-edge: #8F6312;
+  --chrome-main-text: #060E1C;
+  --select-wash: 24 42 70;
+  --select-bar: 224 169 59;
+  --select-ink: 242 244 248;
+  --tint: 24 42 70;
+
+  --bw: 1px;
+  --btn-main-top: #F2C766;
+  --btn-main-bottom: #D39A2C;
+  --btn-main-edge: #8F6312;
+  --btn-main-text: #060E1C;
+  --btn-main-rim: rgba(255, 255, 255, 0.6);
+  --btn-steel-top: #2A4270;
+  --btn-steel-bottom: #1D3155;
+  --btn-steel-text: #F2F4F8;
+  --btn-steel-rim: rgba(156, 195, 245, 0.38);
+  --btn-steel-line: transparent;
+  --tile-top: #16263F;
+  --tile-bottom: #12203A;
+  --tile-line: transparent;
+  --edge: #134074;
+  --rim: rgba(156, 195, 245, 0.38);
+  --drop: rgba(0, 0, 0, 0.45);
+  --well: #030812;
+  --well-in: rgba(0, 0, 0, 0.7);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* Night uses the same faces as Day: a look may change colours, never the layout (DunneCorp ui.md). */
+}
+
+[data-theme='night'][data-contrast='more'] {
+  --line: 107 124 153;
+  --line-strong: 170 182 201;
+  --ink: 255 255 255;
+  --ink-muted: 197 206 221;
+  --ink-light: 197 206 221;
+  --brand: 242 199 102;
+  --accent: 185 214 250;
+  --accent-ink: 255 255 255;
+  --accent-2: 127 224 187;
+  --accent-3: 255 226 166;
+  --accent-4: 185 214 250;
+  --neon-red: 255 176 168;
+  --ok: 127 224 187;
+  --warn: 255 226 166;
+  --err: 255 176 168;
+  --chip-ink: 255 226 166;
+  --focus: 255 255 255;
+  /* The high-contrast look (standard section 2): a plain band and a solid selection. */
+  --chrome: 6 14 28;
+  --chrome-hover: 27 44 72;
+  --chrome-text: 255 255 255;
+  --chrome-muted: 214 222 234;
+  --chrome-line: 170 182 201;
+  --chrome-focus: 255 255 255;
+  --chrome-main-top: #F2C766;
+  --chrome-main-bottom: #F2C766;
+  --chrome-main-edge: #8F6312;
+  --chrome-main-text: #060E1C;
+  --select-wash: 242 199 102;
+  --select-bar: 242 199 102;
+  --select-ink: 6 14 28;
+  --tint: 24 42 70;
+
+  --bw: 2px;
+  --btn-steel-text: #FFFFFF;
+  --btn-steel-line: #AAB6C9;
+  --tile-line: #AAB6C9;
+  --edge: #3D6FB0;
+}
+
+/* Sepia: warm paper and brown ink for long reading. Not an emir set; see docs/ACCESSIBILITY.md. */
+[data-theme='sepia'] {
+  color-scheme: light;
+  /* Highlights on the Lens Reading (chunk 4b); ink and ink-muted are checked on each. */
+  --hl-yellow: 246 222 140;
+  --hl-green: 214 232 190;
+  --hl-blue: 210 224 236;
+  --hl-pink: 240 208 208;
+  --hl-purple: 226 212 232;
+  --bg: 244 236 216;
+  --surface: 251 246 234;
+  --panel: 248 241 225;
+  --subtle: 234 223 198;
+  --line: 220 205 174;
+  --line-strong: 138 117 89;
+  --ink: 58 42 26;
+  --ink-muted: 102 82 60;
+  --ink-light: 102 82 60;
+  --brand: 122 74 31;
+  --on-brand: 255 255 255;
+  --accent: 122 74 31;
+  --on-accent: 255 255 255;
+  --accent-ink: 105 62 24;
+  --accent-wash: 234 223 198;
+  --accent-wash-alpha: 1;
+  --accent-2: 58 98 38;
+  --accent-3: 120 78 0;
+  --accent-4: 122 74 31;
+  --neon-red: 150 42 26;
+  --ok: 58 98 38;
+  --warn: 120 78 0;
+  --err: 150 42 26;
+  --on-status: 255 255 255;
+  --chip-bg: 240 224 186;
+  --chip-ink: 105 62 24;
+  --focus: 36 26 15;
+  /* House style: navy chrome band (toolbar), list selection, focus. */
+  --chrome: 30 58 95;
+  --chrome-hover: 43 74 115;
+  --chrome-text: 234 240 247;
+  --chrome-muted: 178 196 220;
+  --chrome-line: 61 92 133;
+  --chrome-focus: 255 255 255;
+  --chrome-main-top: #F2C766;
+  --chrome-main-bottom: #D39A2C;
+  --chrome-main-edge: #8F6312;
+  --chrome-main-text: #060E1C;
+  --select-wash: 240 228 202;
+  --select-bar: 122 74 31;
+  --select-ink: 58 42 26;
+  --tint: 240 228 202;
+
+  --bw: 1px;
+  --btn-main-top: #8C5A2E;
+  --btn-main-bottom: #7A4A1F;
+  --btn-main-edge: #4E2E12;
+  --btn-main-text: #FFFFFF;
+  --btn-main-rim: rgba(255, 255, 255, 0.35);
+  --btn-steel-top: #FFFBF2;
+  --btn-steel-bottom: #F1E7D2;
+  --btn-steel-text: #3A2A1A;
+  --btn-steel-rim: #FFFFFF;
+  --btn-steel-line: #D8C8A8;
+  --tile-top: #FFFBF2;
+  --tile-bottom: #F6EEDC;
+  --tile-line: #DCCDAE;
+  --edge: #B39C78;
+  --rim: #FFFBF2;
+  --drop: rgba(58, 42, 26, 0.16);
+  --well: #FFFBF2;
+  --well-in: rgba(58, 42, 26, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(58, 42, 26, 0.06);
+  --shadow-md: 0 2px 8px rgba(58, 42, 26, 0.1);
+  --shadow-lg: 0 8px 24px rgba(58, 42, 26, 0.14);
+}
+
+[data-theme='sepia'][data-contrast='more'] {
+  --bg: 251 246 234;
+  --panel: 251 246 234;
+  --line: 106 86 64;
+  --line-strong: 74 58 40;
+  --ink: 36 26 15;
+  --ink-muted: 74 58 40;
+  --ink-light: 74 58 40;
+  --brand: 90 52 18;
+  --accent: 90 52 18;
+  --accent-ink: 74 42 14;
+  --accent-2: 44 79 28;
+  --accent-3: 90 60 0;
+  --accent-4: 90 52 18;
+  --neon-red: 126 32 18;
+  --ok: 44 79 28;
+  --warn: 90 60 0;
+  --err: 126 32 18;
+  --chip-ink: 74 42 14;
+  --focus: 36 26 15;
+  /* The high-contrast look (standard section 2): a plain band and a solid selection. */
+  --chrome: 251 246 234;
+  --chrome-hover: 234 223 198;
+  --chrome-text: 36 26 15;
+  --chrome-muted: 74 58 40;
+  --chrome-line: 74 58 40;
+  --chrome-focus: 36 26 15;
+  --chrome-main-top: #5A3412;
+  --chrome-main-bottom: #5A3412;
+  --chrome-main-edge: #241A0F;
+  --chrome-main-text: #FFFFFF;
+  --select-wash: 90 52 18;
+  --select-bar: 90 52 18;
+  --select-ink: 255 255 255;
+  --tint: 240 228 202;
+
+  --bw: 2px;
+  --btn-main-top: #5A3412;
+  --btn-main-bottom: #5A3412;
+  --btn-main-edge: #241A0F;
+  --btn-steel-text: #241A0F;
+  --btn-steel-line: #4A3A28;
+  --tile-line: #4A3A28;
+  --edge: #4A3A28;
+}
+
+/* Generated book covers are artwork on dark gradients in every look: their ink and scrim do not
+   change with the theme. Used only by components/library (BookCard, BookCoverArt). */
+:root {
+  --cover-ink: 255 255 255;
+  --cover-scrim: 0 0 0;
+  /* The brand gold of the technical drawing on covers. */
+  --cover-accent: 224 169 59;
+}
+
+/* One root multiplier (DunneCorp UI standard section 4). Text size steps from emir: x1, x1.15, x1.3.
+   Everything dimensional is in rem, so the whole surface scales together. */
+:root { --scale: 1; font-size: calc(16px * var(--scale)); }
+:root[data-text-size='large'] { --scale: 1.15; }
+:root[data-text-size='larger'] { --scale: 1.3; }
+
+/* Reduced transparency: translucent chrome falls back to solid surfaces. */
+:root[data-reduce-transparency='true'] {
+  --surface-alpha: 1;
+  --panel-alpha: 1;
+  --subtle-alpha: 1;
+}

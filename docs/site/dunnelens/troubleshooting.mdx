@@ -1,0 +1,99 @@
+---
+title: Troubleshooting
+description: Fixes for the model download, slow or stuck imports, a language model that doesn't answer, empty original text, read aloud and start-up.
+group: Your data
+order: 410
+status: shipped
+kind: guide
+---
+
+## The model download fails
+
+The start page says what is wrong:
+
+- **No internet connection**: connect, then choose **Check again**.
+- **Not enough disk space**: the models need about 5 GB. Free some space, or choose **Choose
+  a folder…** to put them on another disk.
+- **The download stopped**: choose **Try the download again**. Models already installed stay
+  installed.
+
+## An import is slow
+
+How long an import takes depends on the book and your computer. The Import page names the step
+running now:
+
+- **Reading the source** is slow for scanned pages, which are recognised page by page, and with
+  **Read formulas in PDFs** on (several seconds a page).
+- **Indexing passages** is slow on long books, and when memory is short. See
+  [Models, memory and speed](/docs/dunnelens/models-and-memory#making-dunnelens-faster).
+- **Writing the Lens Reading** waits on the language model; a local model without a strong
+  graphics card is slow.
+
+## An import seems stuck
+
+Open the **Queue** tab on the Import page and choose **Show log** to see the last thing it did.
+A **No progress** note after 3 minutes of silence is worth a look, but the import may still
+finish. If it is waiting for the language model, see below. You can **Cancel import** and
+**Retry**. Books already in your library are not affected.
+
+## The language model does not answer
+
+Choose **Settings**, **Language model**, **Test connection**. It says what went wrong.
+
+- **Ollama or LM Studio**: make sure the program is running, the model is downloaded in it,
+  and **Model** matches its name exactly.
+- **The language model took too long to answer**: the model works but needed longer than
+  DunneLens waits. Choose a longer **Wait for an answer** on the same page; see
+  [How long DunneLens waits for a local model](/docs/dunnelens/language-model-and-costs#how-long-dunnelens-waits-for-a-local-model).
+- **OpenRouter**: make sure your key has credit, and that your network allows connections to
+  openrouter.ai.
+
+Chapters that failed say **Failed** on the book's page. Once the model answers, choose **···**,
+then **Compress failed chapters again**.
+
+## Many sentences have no source
+
+A few unsourced sentences are normal. Many usually means the model wrote too freely. Try
+**More**, then **Compress again…** on the chapter, or a larger model. If paragraphs say "Sources
+not checked yet.", DunneLens tries the check again by itself the next time it starts. To do it now,
+choose **···**, then **Check sources again** on the book's page.
+
+## The original text is empty
+
+"No text could be extracted here" means DunneLens recovered no text from that part of the file:
+scanned pages too faint to recognise, a protected PDF, or a file of pictures only. Try another
+copy of the book, such as an EPUB or a PDF with a text layer, and delete the empty one with
+**···**, then **Delete…**.
+
+## Part of an e-book is missing
+
+Versions up to 1.1.2 left out text that some e-books place outside ordinary paragraphs, most often
+poems. Import the same file again and choose **Replace**. This deletes the old copy with its Lens
+Reading, highlights, notes and edits. If DunneLens still cannot read some of the text, the book's
+page says how much under **About this book**, **Import**.
+
+## Read aloud does not start
+
+- "The voice model is not installed.": choose **Open Settings**; the voice is one of the reading
+  models.
+- No **Listen** button: **Settings**, **Read aloud**, **Read aloud** is off.
+- A pause before the first sentence is the voice loading. It is a second or two from your Mac's
+  own disk, and can take a minute or more when the models are on a slow external disk; DunneLens
+  waits for it, and the read-aloud bar shows how long it has taken and about how long is left.
+  **Keep the voice model loaded** removes the wait, at the cost of memory.
+- "The voice took longer than 10 minutes to load": the disk with the models is very slow or was
+  disconnected. Check it, then choose **Listen** again.
+- "The speech service stopped answering": the helper that runs the voice did not answer for two
+  minutes. Quit DunneLens and open it again, then choose **Listen**.
+
+## DunneLens does not finish starting
+
+While DunneLens starts, it lists each start-up stage and says which one failed. Quit and open it
+again. If the same stage fails:
+
+- if the models are on an external disk, make sure it is connected;
+- make sure the disk holding your library is not full;
+- restart the computer, in case an earlier copy of DunneLens is still running.
+
+If none of this helps, [report an issue](https://github.com/aacloudguy/dunnelens/issues) with the
+DunneLens version, your system, and the exact message.

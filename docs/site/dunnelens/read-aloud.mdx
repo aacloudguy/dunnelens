@@ -1,0 +1,64 @@
+---
+title: Read aloud
+description: Listen to any chapter in a voice made on your computer; the player, its keys, and the read-aloud settings.
+group: Working in DunneLens
+order: 150
+status: shipped
+kind: guide
+---
+
+DunneLens reads the Lens Reading aloud with Kokoro, a voice model that runs on your computer.
+Nothing is sent anywhere to make the voice.
+
+## Start and stop
+
+- Choose **Listen** in the Reader's top row, or press **Space** (outside a button or text field).
+- Or click any sentence, or the chapter title, to read from there.
+- To hear only part of a chapter, select it and choose **Read aloud** in the card that opens. It
+  reads the sentences you selected, then stops.
+- Leaving the Reader, or opening another chapter yourself, stops reading. **Auto-advance**
+  carries on into the next chapter by itself.
+
+The read-aloud bar appears under the Reader's top row, and the sentence being read is
+highlighted. The first
+sentence takes a second or two while the voice loads, longer when the models are on a slow
+external disk; DunneLens waits for it. While it loads, the bar says **Loading the voice**, how
+long it has taken so far, and about how long is left, worked out from earlier loads on your Mac.
+The first time, it says there is no estimate yet.
+
+The voice reads the words you see, not the formatting behind them: it says a link's words
+without its address and skips the marks for bold and italics. Formulas are read in words,
+however long they are: R² is "R squared", β is "beta", and a fraction is "a over b".
+
+## The player
+
+| Control | What it does |
+| :--- | :--- |
+| Play / pause | **Space** |
+| Previous / next sentence | **[** and **]** |
+| "Sentence 4 of 30" | Where you are, and the time left |
+| **Auto-advance** | Carry on into the next chapter at the end |
+| Speed | 0.75×, 1×, 1.25×, 1.5× or 2× |
+| Voice | Heart and Adam (American), Alice and George (British) |
+| Close | Stops and hides the bar |
+
+The Reader scrolls to keep the spoken sentence in view. If you scroll away it stops following
+and the player shows **Auto-scroll paused. Resume**; choose it to catch up.
+
+## Settings
+
+**Settings**, **Read aloud**:
+
+- **Read aloud**: turns the feature on or off. Off hides **Listen**.
+- **Start reading when I click the text**: on by default. Off, a click only marks the sentence to
+  start from; choose **Play** or **Listen**, or press **Space**, to read from there. With text
+  selected, they read that. Click the marked sentence again to remove the mark.
+- **Voice** and **Speed**: the defaults for books you open from now on.
+- **Follow the spoken sentence**: the scrolling described above.
+- **Keep the voice model loaded**: starts speaking 1.5 to 2 seconds sooner, but keeps about 450
+  MB of memory in use. Off by default; the voice unloads when idle.
+- **Audio cache limit**: disk space for sentences already spoken, so they play again at once.
+  500 MB by default, from 100 to 5,000 MB.
+- **Clear the audio cache**: deletes the saved audio now.
+
+Interface sounds for finished tasks are held back while read aloud is speaking.

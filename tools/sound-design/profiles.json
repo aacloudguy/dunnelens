@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "1.0.0",
+  "sampleRateHz": 48000,
+  "targetPeakDbfs": -3.0,
+  "boundaryFadeMs": 5.0,
+  "canonicalEvents": [
+    "button-primary",
+    "button-secondary",
+    "toggle-on",
+    "toggle-off",
+    "nav-primary",
+    "tab-switch",
+    "nav-back",
+    "panel-open",
+    "panel-close",
+    "book-open",
+    "mode-original",
+    "mode-lens",
+    "citation-jump",
+    "import-start",
+    "operation-success",
+    "operation-error",
+    "operation-cancel",
+    "theme-switch"
+  ],
+  "themes": {
+    "lens": {
+      "id": "lens",
+      "profileVersion": 1,
+      "displayName": "Lens - The Arcane Library",
+      "signatureAsset": "theme-switch",
+      "signatureName": "Sigil Wakes",
+      "rootRangeHz": [392, 523],
+      "bodyWaveform": "sine",
+      "accentWaveform": "triangle",
+      "intervalRatios": [1.0, 1.5, 2.0, 2.25, 3.0],
+      "detuneCents": 2.0,
+      "attackMs": { "click": 5, "signature": 18 },
+      "decayMs": { "click": 120, "medium": 310, "signature": 590 },
+      "noiseTexture": {
+        "enabled": true,
+        "kind": "seeded-filtered-grain",
+        "filterType": "bandpass",
+        "bandHz": [1500, 4000],
+        "maxRelativeGain": 0.035,
+        "durationMs": 160,
+        "seed": 17001
+      },
+      "defaults": {
+        "rootHz": 432.0,
+        "subHz": 108.0,
+        "bodyWaveform": "sine",
+        "accentWaveform": "triangle",
+        "intervalRatios": [1.0, 1.5, 2.0, 2.25, 3.0],
+        "detuneCents": 2.0,
+        "noiseTexture": {
+          "enabled": true,
+          "filterType": "bandpass",
+          "bandHz": [1500, 4000],
+          "gain": 0.032
+        }
+      },
+      "events": {
+        "button-primary": {
+          "durationMs": 85,
+          "tones": [
+            {
+              "waveform": "sine",
+              "freqHz": 432.0,
+              "endFreqHz": 440.0,
+              "gain": 0.85,
+              "adsr": { "attackMs": 5, "decayMs": 45, "sustainLevel": 0.15, "releaseMs": 35, "curvePower": 2.1 }
+            },
+            {
+              "waveform": "triangle",
+              "freqHz": 648.0,
+              "detuneCents": 2.0,
+              "gain": 0.28,
+              "adsr": { "attackMs": 5, "decayMs": 35, "sustainLevel": 0.08, "releaseMs": 30, "curvePower": 2.4 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:button-primary:17001",
+            "bandHz": [1500, 4000],
+            "durationMs": 45,
+            "gain": 0.025,
+            "adsr": { "attackMs": 3, "decayMs": 22, "sustainLevel": 0.0, "releaseMs": 20 }
+          }
+        },
+        "tab-switch": {
+          "durationMs": 140,
+          "tones": [
+            {
+              "waveform": "sine",
+              "startMs": 0,
+              "durationMs": 95,
+              "freqHz": 432.0,
+              "gain": 0.72,
+              "adsr": { "attackMs": 5, "decayMs": 50, "sustainLevel": 0.14, "releaseMs": 40, "curvePower": 2.0 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 32,
+              "durationMs": 105,
+              "freqHz": 648.0,
+              "detuneCents": 2.0,
+              "gain": 0.48,
+              "adsr": { "attackMs": 6, "decayMs": 52, "sustainLevel": 0.12, "releaseMs": 45, "curvePower": 2.1 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:tab-switch:17001",
+            "bandHz": [1500, 4000],
+            "durationMs": 70,
+            "gain": 0.022,
+            "adsr": { "attackMs": 4, "decayMs": 35, "sustainLevel": 0.0, "releaseMs": 30 }
+          }
+        },
+        "book-open": {
+          "durationMs": 460,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "freqHz": 110.0,
+              "endFreqHz": 108.0,
+              "gain": 0.45,
+              "adsr": { "attackMs": 16, "decayMs": 190, "sustainLevel": 0.2, "releaseMs": 210, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "sine",
+              "freqHz": 432.0,
+              "gain": 0.72,
+              "adsr": { "attackMs": 12, "decayMs": 180, "sustainLevel": 0.25, "releaseMs": 240, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 38,
+              "durationMs": 410,
+              "freqHz": 648.0,
+              "detuneCents": 2.0,
+              "gain": 0.42,
+              "adsr": { "attackMs": 14, "decayMs": 170, "sustainLevel": 0.2, "releaseMs": 210, "curvePower": 2.0 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 76,
+              "durationMs": 370,
+              "freqHz": 972.0,
+              "detuneCents": -2.0,
+              "gain": 0.22,
+              "adsr": { "attackMs": 15, "decayMs": 150, "sustainLevel": 0.12, "releaseMs": 195, "curvePower": 2.2 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:book-open:17001",
+            "bandHz": [1500, 4000],
+            "durationMs": 160,
+            "gain": 0.035,
+            "adsr": { "attackMs": 12, "decayMs": 80, "sustainLevel": 0.1, "releaseMs": 68 }
+          }
+        },
+        "citation-jump": {
+          "durationMs": 180,
+          "tones": [
+            {
+              "waveform": "sine",
+              "freqHz": 648.0,
+              "endFreqHz": 640.0,
+              "gain": 0.75,
+              "adsr": { "attackMs": 5, "decayMs": 72, "sustainLevel": 0.18, "releaseMs": 85, "curvePower": 2.0 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 34,
+              "durationMs": 142,
+              "freqHz": 576.0,
+              "gain": 0.48,
+              "adsr": { "attackMs": 5, "decayMs": 55, "sustainLevel": 0.12, "releaseMs": 75, "curvePower": 2.1 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:citation-jump:17001",
+            "bandHz": [1800, 3800],
+            "durationMs": 65,
+            "gain": 0.02,
+            "adsr": { "attackMs": 3, "decayMs": 32, "sustainLevel": 0.0, "releaseMs": 28 }
+          }
+        },
+        "operation-success": {
+          "durationMs": 380,
+          "tones": [
+            {
+              "waveform": "sine",
+              "startMs": 0,
+              "durationMs": 240,
+              "freqHz": 432.0,
+              "gain": 0.68,
+              "adsr": { "attackMs": 7, "decayMs": 100, "sustainLevel": 0.2, "releaseMs": 120, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 65,
+              "durationMs": 250,
+              "freqHz": 648.0,
+              "detuneCents": 2.0,
+              "gain": 0.72,
+              "adsr": { "attackMs": 7, "decayMs": 105, "sustainLevel": 0.22, "releaseMs": 125, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 130,
+              "durationMs": 245,
+              "freqHz": 864.0,
+              "detuneCents": -2.0,
+              "gain": 0.52,
+              "adsr": { "attackMs": 8, "decayMs": 105, "sustainLevel": 0.18, "releaseMs": 125, "curvePower": 2.0 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:operation-success:17001",
+            "bandHz": [1500, 4000],
+            "durationMs": 160,
+            "gain": 0.03,
+            "adsr": { "attackMs": 8, "decayMs": 80, "sustainLevel": 0.08, "releaseMs": 70 }
+          }
+        },
+        "operation-error": {
+          "durationMs": 240,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "startMs": 0,
+              "durationMs": 130,
+              "freqHz": 288.0,
+              "endFreqHz": 276.0,
+              "gain": 0.72,
+              "adsr": { "attackMs": 6, "decayMs": 60, "sustainLevel": 0.16, "releaseMs": 58, "curvePower": 2.1 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 75,
+              "durationMs": 160,
+              "freqHz": 256.0,
+              "endFreqHz": 243.0,
+              "gain": 0.68,
+              "adsr": { "attackMs": 6, "decayMs": 72, "sustainLevel": 0.14, "releaseMs": 75, "curvePower": 2.1 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:operation-error:17001",
+            "bandHz": [1500, 3200],
+            "durationMs": 100,
+            "gain": 0.024,
+            "adsr": { "attackMs": 5, "decayMs": 50, "sustainLevel": 0.05, "releaseMs": 45 }
+          }
+        },
+        "theme-switch": {
+          "durationMs": 510,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "freqHz": 108.0,
+              "endFreqHz": 110.0,
+              "gain": 0.52,
+              "adsr": { "attackMs": 18, "decayMs": 210, "sustainLevel": 0.24, "releaseMs": 250, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 15,
+              "durationMs": 490,
+              "freqHz": 432.0,
+              "gain": 0.78,
+              "adsr": { "attackMs": 18, "decayMs": 200, "sustainLevel": 0.28, "releaseMs": 245, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 65,
+              "durationMs": 440,
+              "freqHz": 648.0,
+              "detuneCents": 2.0,
+              "gain": 0.48,
+              "adsr": { "attackMs": 18, "decayMs": 180, "sustainLevel": 0.22, "releaseMs": 225, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 120,
+              "durationMs": 385,
+              "freqHz": 972.0,
+              "detuneCents": -2.0,
+              "gain": 0.28,
+              "adsr": { "attackMs": 20, "decayMs": 160, "sustainLevel": 0.16, "releaseMs": 195, "curvePower": 2.1 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 165,
+              "durationMs": 340,
+              "freqHz": 1296.0,
+              "detuneCents": 2.5,
+              "gain": 0.16,
+              "adsr": { "attackMs": 22, "decayMs": 135, "sustainLevel": 0.1, "releaseMs": 175, "curvePower": 2.3 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "lens:theme-switch:17001",
+            "bandHz": [1500, 4000],
+            "durationMs": 160,
+            "gain": 0.035,
+            "adsr": { "attackMs": 15, "decayMs": 85, "sustainLevel": 0.08, "releaseMs": 60 }
+          }
+        }
+      }
+    },
+    "spring": {
+      "id": "spring",
+      "profileVersion": 1,
+      "displayName": "Spring - Water and New Leaves",
+      "signatureAsset": "theme-switch",
+      "signatureName": "Ripple Opens",
+      "rootRangeHz": [349, 440],
+      "bodyWaveform": "sine",
+      "accentWaveform": "triangle",
+      "intervalRatios": [1.0, 1.333, 1.5, 2.0],
+      "detuneCents": 3.5,
+      "attackMs": { "click": 9, "signature": 14 },
+      "decayMs": { "click": 110, "medium": 260, "signature": 430 },
+      "noiseTexture": {
+        "enabled": true,
+        "kind": "seeded-water-ripple",
+        "filterType": "bandpass",
+        "bandHz": [900, 2400],
+        "maxRelativeGain": 0.025,
+        "durationMs": 150,
+        "seed": 23017
+      },
+      "defaults": {
+        "rootHz": 392.0,
+        "subHz": 196.0,
+        "bodyWaveform": "sine",
+        "accentWaveform": "triangle",
+        "intervalRatios": [1.0, 1.333, 1.5, 2.0],
+        "detuneCents": 3.5,
+        "noiseTexture": {
+          "enabled": true,
+          "filterType": "bandpass",
+          "bandHz": [900, 2400],
+          "gain": 0.024
+        }
+      },
+      "events": {
+        "button-primary": {
+          "durationMs": 80,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "freqHz": 412.0,
+              "endFreqHz": 392.0,
+              "gain": 0.84,
+              "adsr": { "attackMs": 8, "decayMs": 38, "sustainLevel": 0.12, "releaseMs": 32, "curvePower": 2.0 }
+            },
+            {
+              "waveform": "sine",
+              "freqHz": 588.0,
+              "detuneCents": 3.5,
+              "gain": 0.28,
+              "adsr": { "attackMs": 9, "decayMs": 32, "sustainLevel": 0.08, "releaseMs": 28, "curvePower": 2.2 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "spring:button-primary:23017",
+            "bandHz": [1000, 2200],
+            "durationMs": 50,
+            "gain": 0.02,
+            "adsr": { "attackMs": 5, "decayMs": 24, "sustainLevel": 0.0, "releaseMs": 20 }
+          }
+        },
+        "book-open": {
+          "durationMs": 390,
+          "tones": [
+            {
+              "waveform": "sine",
+              "freqHz": 392.0,
+              "gain": 0.74,
+              "adsr": { "attackMs": 12, "decayMs": 160, "sustainLevel": 0.22, "releaseMs": 195, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "sine",
+              "freqHz": 392.0,
+              "detuneCents": 3.5,
+              "gain": 0.36,
+              "adsr": { "attackMs": 14, "decayMs": 160, "sustainLevel": 0.2, "releaseMs": 195, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 35,
+              "durationMs": 345,
+              "freqHz": 588.0,
+              "gain": 0.44,
+              "adsr": { "attackMs": 14, "decayMs": 145, "sustainLevel": 0.16, "releaseMs": 175, "curvePower": 1.9 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "spring:book-open:23017",
+            "bandHz": [900, 2400],
+            "durationMs": 160,
+            "gain": 0.025,
+            "adsr": { "attackMs": 10, "decayMs": 80, "sustainLevel": 0.08, "releaseMs": 68 }
+          }
+        },
+        "theme-switch": {
+          "durationMs": 430,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "startMs": 0,
+              "durationMs": 390,
+              "freqHz": 392.0,
+              "endFreqHz": 384.0,
+              "gain": 0.75,
+              "adsr": { "attackMs": 12, "decayMs": 170, "sustainLevel": 0.22, "releaseMs": 200, "curvePower": 1.8 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 40,
+              "durationMs": 380,
+              "freqHz": 522.5,
+              "detuneCents": 3.5,
+              "gain": 0.52,
+              "adsr": { "attackMs": 15, "decayMs": 165, "sustainLevel": 0.2, "releaseMs": 190, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 85,
+              "durationMs": 340,
+              "freqHz": 588.0,
+              "detuneCents": -3.0,
+              "gain": 0.42,
+              "adsr": { "attackMs": 16, "decayMs": 150, "sustainLevel": 0.16, "releaseMs": 170, "curvePower": 2.0 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "spring:theme-switch:23017",
+            "filterType": "bandpass",
+            "cutoffHz": 1100,
+            "endCutoffHz": 2100,
+            "q": 1.6,
+            "durationMs": 180,
+            "gain": 0.025,
+            "adsr": { "attackMs": 10, "decayMs": 90, "sustainLevel": 0.06, "releaseMs": 75 }
+          }
+        }
+      }
+    },
+    "coffee": {
+      "id": "coffee",
+      "profileVersion": 1,
+      "displayName": "Coffee - The Warm Reading Room",
+      "signatureAsset": "theme-switch",
+      "signatureName": "Lamp and Leather",
+      "rootRangeHz": [246, 330],
+      "bodyWaveform": "triangle",
+      "accentWaveform": "sine",
+      "intervalRatios": [1.0, 1.5, 2.0],
+      "detuneCents": 1.2,
+      "attackMs": { "click": 6, "signature": 9 },
+      "decayMs": { "click": 110, "medium": 220, "signature": 390 },
+      "noiseTexture": {
+        "enabled": true,
+        "kind": "seeded-warm-tap",
+        "filterType": "lowpass",
+        "bandHz": [600, 1800],
+        "maxRelativeGain": 0.028,
+        "durationMs": 90,
+        "seed": 25031
+      },
+      "defaults": {
+        "rootHz": 293.66,
+        "subHz": 146.83,
+        "bodyWaveform": "triangle",
+        "accentWaveform": "sine",
+        "intervalRatios": [1.0, 1.5, 2.0],
+        "detuneCents": 1.2,
+        "noiseTexture": {
+          "enabled": true,
+          "filterType": "lowpass",
+          "bandHz": [600, 1800],
+          "gain": 0.026
+        }
+      },
+      "events": {
+        "button-primary": {
+          "durationMs": 70,
+          "tones": [
+            {
+              "waveform": "triangle",
+              "freqHz": 293.66,
+              "endFreqHz": 285.0,
+              "gain": 0.85,
+              "adsr": { "attackMs": 5, "decayMs": 35, "sustainLevel": 0.1, "releaseMs": 28, "curvePower": 2.2 }
+            },
+            {
+              "waveform": "sine",
+              "freqHz": 440.49,
+              "gain": 0.25,
+              "adsr": { "attackMs": 5, "decayMs": 28, "sustainLevel": 0.05, "releaseMs": 24, "curvePower": 2.4 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "coffee:button-primary:25031",
+            "filterType": "lowpass",
+            "cutoffHz": 1600,
+            "endCutoffHz": 900,
+            "q": 1.0,
+            "durationMs": 38,
+            "gain": 0.028,
+            "adsr": { "attackMs": 3, "decayMs": 18, "sustainLevel": 0.0, "releaseMs": 16 }
+          }
+        },
+        "book-open": {
+          "durationMs": 380,
+          "tones": [
+            {
+              "waveform": "sine",
+              "freqHz": 146.83,
+              "gain": 0.55,
+              "adsr": { "attackMs": 8, "decayMs": 155, "sustainLevel": 0.2, "releaseMs": 190, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 18,
+              "durationMs": 355,
+              "freqHz": 293.66,
+              "gain": 0.76,
+              "adsr": { "attackMs": 8, "decayMs": 150, "sustainLevel": 0.22, "releaseMs": 185, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 55,
+              "durationMs": 320,
+              "freqHz": 440.49,
+              "detuneCents": 1.2,
+              "gain": 0.36,
+              "adsr": { "attackMs": 10, "decayMs": 135, "sustainLevel": 0.15, "releaseMs": 165, "curvePower": 2.0 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "coffee:book-open:25031",
+            "filterType": "lowpass",
+            "cutoffHz": 1800,
+            "endCutoffHz": 1100,
+            "q": 1.1,
+            "durationMs": 95,
+            "gain": 0.028,
+            "adsr": { "attackMs": 5, "decayMs": 48, "sustainLevel": 0.04, "releaseMs": 40 }
+          }
+        },
+        "theme-switch": {
+          "durationMs": 390,
+          "tones": [
+            {
+              "waveform": "sine",
+              "startMs": 0,
+              "durationMs": 360,
+              "freqHz": 146.83,
+              "gain": 0.58,
+              "adsr": { "attackMs": 8, "decayMs": 155, "sustainLevel": 0.22, "releaseMs": 185, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "triangle",
+              "startMs": 22,
+              "durationMs": 360,
+              "freqHz": 293.66,
+              "gain": 0.78,
+              "adsr": { "attackMs": 9, "decayMs": 155, "sustainLevel": 0.24, "releaseMs": 185, "curvePower": 1.9 }
+            },
+            {
+              "waveform": "sine",
+              "startMs": 68,
+              "durationMs": 315,
+              "freqHz": 440.49,
+              "endFreqHz": 436.0,
+              "detuneCents": 1.2,
+              "gain": 0.38,
+              "adsr": { "attackMs": 10, "decayMs": 135, "sustainLevel": 0.16, "releaseMs": 160, "curvePower": 2.0 }
+            }
+          ],
+          "noise": {
+            "enabled": true,
+            "seed": "coffee:theme-switch:25031",
+            "filterType": "lowpass",
+            "cutoffHz": 1900,
+            "endCutoffHz": 1100,
+            "q": 1.1,
+            "durationMs": 90,
+            "gain": 0.028,
+            "adsr": { "attackMs": 5, "decayMs": 45, "sustainLevel": 0.04, "releaseMs": 38 }
+          }
+        }
+      }
+    }
+  }
+}

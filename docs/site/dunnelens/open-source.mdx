@@ -1,0 +1,53 @@
+---
+title: Open source
+description: DunneLens is open source on GitHub under the GNU AGPL; how to get it, report issues and contribute.
+group: Project
+order: 900
+status: shipped
+kind: guide
+---
+
+DunneLens is open source, on GitHub at
+[github.com/aacloudguy/dunnelens](https://github.com/aacloudguy/dunnelens). Builds for macOS,
+Windows and Linux are on the
+[releases page](https://github.com/aacloudguy/dunnelens/releases/latest), each with its SHA-256
+checksum.
+
+## Licence
+
+DunneLens is released under the **GNU Affero General Public License, version 3** (AGPL-3.0-only).
+The full text is in the repository's `LICENSE` file. In short: you may use, study, change and
+share DunneLens; if you share a changed version, or run one as a service for others, you must
+make its source available under the same licence.
+
+DunneLens is derived from an earlier open-source project. The repository's `NOTICE.md` gives the
+attribution and a summary of what changed. `THIRD_PARTY_NOTICES.md` gives the licences
+of the models it downloads and of the packages in the installers.
+
+## What is in the repository
+
+- The full source: the desktop shell (Rust and Tauri), the library service (Node.js), the model
+  helper (Python), and the interface (React).
+- The design documents and the feature reference these pages are based on.
+- The test suite, including a fixed set of books every release must compress within set bounds.
+- `SECURITY.md`, which says how to report a vulnerability.
+
+## Reporting issues
+
+Report bugs and ask questions through
+[GitHub issues](https://github.com/aacloudguy/dunnelens/issues). A good report includes:
+
+- the DunneLens version and your system;
+- what you did, and the control you used;
+- the exact text of any message;
+- for a poor Lens Reading, the language model you used. A short passage of the original helps,
+  if you can share it.
+
+**Security problems** go to a private
+[security advisory](https://github.com/aacloudguy/dunnelens/security/advisories/new), not a
+public issue.
+
+## Contributing
+
+Contributions are welcome as pull requests. The repository's `CONTRIBUTING.md` describes how
+to set up a development environment and run the tests.

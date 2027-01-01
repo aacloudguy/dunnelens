@@ -1,0 +1,45 @@
+# Platform-independent sidecar dependencies. Do not install this file directly:
+# use the platform file, which adds the model runtime for that platform:
+#   requirements/macos.txt      macOS on Apple silicon, PyPI torch with MPS
+#   requirements/intel-mac.txt  macOS on Intel: ONNX Runtime, no torch (docs/INTEL_MAC.md)
+#   requirements/cuda.txt       Windows / Linux with an NVIDIA GPU (CUDA 12.6)
+#   requirements/cpu.txt        Windows / Linux without a supported GPU
+# The torch files also add kokoro and RapidOCR, which pin a newer onnxruntime than
+# the last release with Intel Mac wheels.
+#
+# Python 3.11 or 3.12: fastapi/starlette need >= 3.11; kokoro and
+# rapidocr_onnxruntime do not support 3.13 yet.
+#
+# Web stack (Phase 1 hardening).
+# starlette >= 0.49.1 fixes CVE-2024-47874, CVE-2025-54121, CVE-2025-62727;
+# h11 >= 0.16.0 fixes CVE-2025-43859; python-multipart >= 0.0.18 fixes CVE-2024-53981.
+fastapi==0.165.0
+starlette==1.10.0
+anyio==4.16.0
+uvicorn==0.54.0
+h11==0.16.0
+python-multipart==0.0.34
+
+platformdirs==4.14.8
+pymupdf==1.28.2
+numpy==1.26.4
+pysbd==0.3.4
+# transformers directly, not sentence-transformers: textmodels.py loads BGE-M3 and
+# the reranker itself. sentence-transformers pulled in scikit-learn and scipy
+# (~150 MB, and ~6 s of import time at every sidecar start) for helpers we never
+# called. kokoro also depends on transformers. Without torch (Intel Macs) only its
+# tokenizers are used, by onnxmodels.py.
+transformers==5.24.1
+python-docx==1.1.2
+striprtf==0.0.26
+# Runtime dependency of the vendored pdfmath (pdfmath/VENDORED.md), used by /v1/math.
+pdfminer.six==20260107
+
+# TTS (kokoro itself is in the torch platform files; misaki, its phonemizer, comes
+# with it there and is pinned in intel-mac.txt)
+soundfile==0.14.0
+# spaCy English model for the misaki phonemizer. Pinned to the official
+# explosion/spacy-models GitHub release wheel; pip verifies the #sha256 fragment.
+# Do not replace with a bare `en-core-web-sm` name (not an official PyPI package)
+# or `python -m spacy download` (unverified).
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85

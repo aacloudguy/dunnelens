@@ -1,0 +1,118 @@
+---
+title: The language model and what it costs
+description: Connect OpenRouter or a local model, choose a model, test the connection, and keep costs down.
+group: Setting up
+order: 200
+status: shipped
+kind: guide
+---
+
+A language model writes each Lens Reading. DunneLens works with two kinds:
+
+- **OpenRouter**, a cloud service that runs many models for a small charge per use. Fast, with
+  no setup beyond a key. The text the model works on is sent to OpenRouter.
+- **A local model**, through Ollama, LM Studio or another program with an OpenAI-compatible
+  API, on your computer or another one on your network. Free to run, and nothing leaves your
+  network, but slower unless the computer has a strong graphics card.
+
+Everything else (search, source checking, text recognition and the voice) always runs on your
+computer, whichever you choose.
+
+## Connect OpenRouter
+
+<Steps>
+
+1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys). Setting a spending limit on
+   it is a good idea.
+2. In DunneLens, choose **Settings**, then **Language model**.
+3. Under **Provider**, choose **OpenRouter (cloud)**.
+4. Paste the key into **OpenRouter API key**.
+5. Under **Model**, keep the suggested model or type another OpenRouter model id.
+6. Choose **Test connection**. It sends one short request and says "Connected in" and a time,
+   or what went wrong. Nothing is saved yet.
+7. Choose **Save connection**.
+
+</Steps>
+
+The key is kept in your system's keychain (Keychain on macOS, Credential Manager on Windows,
+Secret Service on Linux) and sent only to OpenRouter. Settings shows it masked.
+
+## Connect a local model
+
+Choose **Local** under **Provider**, then:
+
+- **Program**: **Ollama** or **LM Studio** fills in the usual **Address**; **Other** for anything
+  else.
+- **Address**: the base address of the program's OpenAI-compatible API. For a program on
+  another computer, use that computer's address.
+- **Model**: the model's name exactly as the program lists it.
+- **API key (optional)**: only if the program sits behind a proxy that asks for one.
+
+Then **Test connection** and **Save connection**. The
+[Use a local model](/docs/dunnelens/tutorials/use-a-local-model) tutorial walks through it.
+
+## How long DunneLens waits for a local model
+
+A local model answers one request at a time, and writing a long chapter can take it a minute or
+more; the first request also waits while the program loads the model. **Wait for an answer**,
+below **Test the connection**, sets how long DunneLens waits for one answer. A chapter
+arrives piece by piece, and the wait is for the next piece, so a long chapter may take longer in
+all. If nothing comes in that time, DunneLens asks once more, then marks the chapter **Failed**.
+The setting is saved as soon as you choose.
+
+DunneLens sends one request at a time, whether it is writing a chapter, checking sources or
+answering a question. Time spent waiting behind another request does not count.
+
+The language model and DunneLens's own reading models often do not fit on one graphics card
+together, so they take turns. DunneLens writes the chapters you asked for, has Ollama take its
+model off the card, then checks the sources of those chapters together. Their source links appear
+a little after the text.
+
+- **3 minutes** (recommended) suits a computer whose graphics card holds the whole model.
+- **1 or 2 minutes** gives up sooner on a model that has stopped responding.
+- **5, 10 or 30 minutes** suits a model that runs partly or wholly on the processor.
+
+If chapters fail with *The language model took too long to answer* while **Test connection**
+works, choose a longer time, then **···**, **Compress failed chapters again** on the book's page.
+
+On Windows with an NVIDIA card, DunneLens's search models (about 1 GB each) share the
+card with the language model. When the language model nearly fills it, both slow down: a smaller
+model, or **Unload search models after**, **2 minutes**, leaves more room. See
+[Models, memory and speed](/docs/dunnelens/models-and-memory).
+
+## Choosing a model
+
+Any capable instruction-following model works. Larger models follow the compression rules
+better: fewer sentences without a source, and fewer chapters to write again. Smaller local models are
+faster and lighter but may need **Compress again…** more often. The suggested OpenRouter model
+is chosen for a good balance of quality, speed and price.
+
+## What it costs
+
+With a local model, nothing. With OpenRouter you pay OpenRouter for the tokens the model reads
+and writes, at the price of the model you chose. Compressing a chapter reads the chapter's
+source text and writes a shorter one, then asks a few short questions to check it. A
+[Distilled version](/docs/dunnelens/reading#distilled-version) is extra: the model reads the Lens
+Reading of the chapter and writes the facts, only when you ask.
+
+A book's page shows what it has cost so far: under **About this book**, the **Compression** row
+gives the tokens the model read and wrote for that book and, with OpenRouter, the price
+OpenRouter reported, for example *$0.42 (310,000 tokens via OpenRouter)*. With a local model it
+says *no cost*. The row counts every request made for the book, and appears after the first
+one. OpenRouter's activity page lists every request too.
+
+To keep costs down:
+
+- write chapters as you read rather than **All remaining** at once;
+- choose an inexpensive model;
+- set a spending limit on your OpenRouter key.
+
+## Without a language model
+
+You can still import books, read the original text in the Research view, search and listen.
+When you ask for a Lens Reading without a model, DunneLens writes nothing in its place: the
+chapter is marked **Failed** with the reason, and no more chapters are started. A book imported
+while the model does not answer is still added to your library; its chapters wait to be
+compressed. Once a model is
+connected, choose **Try compressing again** in the Reader, or on the book's page choose **···**
+then **Compress failed chapters again**.

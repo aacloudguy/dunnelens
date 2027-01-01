@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <!-- The UI is English; book text carries its own language. Stop Chrome/WebView2 offering to translate the app. -->
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DunneLens</title>
+  <!--
+    Startup splash (Phase 4.4, DunneCorp UI standard section 9): the navy brand field, the app icon,
+    the lockup, and the real boot stages with a plain-text status each. The Rust supervisor drives the
+    stages with window.__dlSplash.set(stage, state) (src-tauri/src/lib.rs, splash_stage). Self-contained:
+    system fonts only, no network. Script lives in splashscreen.js because the CSP allows script-src 'self' only.
+  -->
+  <style>
+    :root {
+      --field-top: #1e3a5f;
+      --field-bottom: #12233d;
+      --text: #f2f4f8;
+      --muted: #b2c4dc;
+      --gold: #e0a93b;
+      --ok: #7fe0bb;
+      --err: #ffb0a8;
+      --edge: rgba(255, 255, 255, 0.14);
+      --rule: rgba(255, 255, 255, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --field-top: #0f1c31; --field-bottom: #060e1c; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --muted: #dee6f0; --edge: rgba(255, 255, 255, 0.5); --rule: rgba(255, 255, 255, 0.4); }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 26px 28px 20px;
+      background: linear-gradient(180deg, var(--field-top), var(--field-bottom));
+      color: var(--text);
+      font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Ubuntu, Cantarell, sans-serif;
+      border: 1px solid var(--edge);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand img { width: 72px; height: 72px; flex: none; }
+    .lockup { display: flex; flex-direction: column; gap: 4px; }
+    .name { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
+    .by { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--gold); }
+    .purpose { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    ol { list-style: none; display: flex; flex-direction: column; gap: 7px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    li { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    li .mark { width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; }
+    li .state { font-size: 12px; font-weight: 600; }
+    li[data-state='active'] { color: var(--text); font-weight: 600; }
+    li[data-state='done'] .mark, li[data-state='done'] .state { color: var(--ok); }
+    li[data-state='error'] { color: var(--err); font-weight: 700; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; }
+    .ring { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--gold); border-right-color: transparent; animation: turn 1.6s linear infinite; }
+    svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .foot { margin-top: auto; font-size: 11.5px; color: var(--muted); }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .ring { animation: none; border-right-color: var(--gold); }
+    }
+  </style>
+</head>
+<!-- Drag anywhere to move the splash out of the way (capabilities/splash-window.json). -->
+<body data-tauri-drag-region="deep">
+  <div class="brand">
+    <img src="app-icon.svg" alt="" />
+    <div class="lockup">
+      <span class="name">DunneLens</span>
+      <span class="by" aria-label="by DunneCorp">BY DUNNECORP</span>
+      <span class="purpose">Get the gist fast, then dive deep.</span>
+    </div>
+  </div>
+
+  <ol id="stages" aria-label="Starting DunneLens">
+    <li data-stage="prepare" data-state="active"><span class="mark"></span><span class="label">Preparing files</span><span class="state"></span></li>
+    <li data-stage="engine" data-state="waiting"><span class="mark"></span><span class="label">Starting the reading engine</span><span class="state"></span></li>
+    <li data-stage="library" data-state="waiting"><span class="mark"></span><span class="label">Starting the library service</span><span class="state"></span></li>
+    <li data-stage="open" data-state="waiting"><span class="mark"></span><span class="label">Opening your library</span><span class="state"></span></li>
+  </ol>
+  <p id="announce" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <p class="foot">The first start after an install or update can take a minute or two.</p>
+
+  <script src="splashscreen.js"></script>
+</body>
+</html>

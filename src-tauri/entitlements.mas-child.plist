@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Mac App Store build: every executable the app launches (node, the Python sidecar,
+  dunnelens-notebook, torch_shm_manager). Apple requires exactly these two keys on a
+  helper that inherits the parent's sandbox; it gets the app's network and Downloads
+  access through inheritance.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <key>com.apple.security.inherit</key>
+  <true/>
+</dict>
+</plist>

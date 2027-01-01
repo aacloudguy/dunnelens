@@ -1,0 +1,22 @@
+// UI primitives (Phase 3, hybrid grammar since Phase 4.3). Recipes live in styles/ui.css; see docs/UI_PRIMITIVES.md.
+export { Button, IconButton } from './Button';
+export type { ButtonProps, ButtonVariant, ControlSize, IconButtonProps } from './Button';
+export { Field, Input, Textarea, Select } from './Field';
+export type { FieldProps, InputProps, TextareaProps, SelectProps } from './Field';
+export { Switch } from './Switch';
+export type { SwitchProps } from './Switch';
+export { Segmented } from './Segmented';
+export type { SegmentedOption, SegmentedProps } from './Segmented';
+export { Card, Tile } from './Card';
+export type { CardProps, TileProps } from './Card';
+export { Chip, Tag } from './Chip';
+export type { ChipProps, TagProps } from './Chip';
+export { Badge } from './Badge';
+export { ListRow } from './ListRow';
+export type { ListRowProps } from './ListRow';
+export { Rail } from './Rail';
+export type { RailProps } from './Rail';
+export type { BadgeProps, BadgeTone } from './Badge';
+export { cx } from './cx';
+export { Menu } from './Menu';
+export type { MenuEntry, MenuProps } from './Menu';

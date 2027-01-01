@@ -1,0 +1,171 @@
+---
+title: Importing
+description: Files, web pages and pasted text; the formats DunneLens reads; the import queue and what its progress means.
+group: Working in DunneLens
+order: 100
+status: shipped
+kind: guide
+---
+
+Choose **Import** (tray icon) at the right of the top band, or **Import** in the
+sidebar. The Import page has four tabs: **File**, **Web page**, **Pasted text** and **Queue**.
+
+## Files
+
+On the **File** tab, choose **Choose files…** or drag files onto the page. You can add several
+at once; they wait in the queue and import one at a time.
+
+| Format | Notes |
+| :--- | :--- |
+| EPUB | One chapter per file of the e-book, in reading order, named from its heading; nearly empty pages such as a cover are skipped. Poems keep their lines. |
+| PDF | Digital PDFs are read directly. Scanned pages are recognised on your computer, which takes longer. |
+| DOCX, RTF | Word and rich text documents, with their headings, title and author, and the text inside Word's content controls (title pages, forms). |
+| Markdown, plain text | Any common encoding, including UTF-16, Japanese, Chinese, Cyrillic and older Western encodings. |
+| HTML | A saved web page. |
+
+An EPUB is named by the title inside it. Any other file, and an EPUB without a title, is named after
+the file. The same goes for a source you add to a dossier. To change a title, choose **···**, then
+**Rename…** on the book's page.
+
+The largest file is **50 MB** by default. You can raise it to 200 MB in **Settings**,
+**Imports**, **Largest file**; the new limit applies to the next file you import. Files are
+read in memory, so a lower limit keeps the app responsive.
+
+If you import a file DunneLens already has (it compares contents, not names), a dialog, **Book
+already in your library**, asks whether to **Replace** it or **Cancel**. Replace imports the file
+again. When the new copy is ready, the old book and its Lens Reading are deleted; if the import
+fails or you cancel it, the old book stays. The dialog says what else goes with the old copy,
+such as your highlights, notes and edits, and the new copy goes into the old one's folder.
+
+If the file is one of the sources of a dossier that holds other sources too, the dialog offers
+**Import as its own book** instead of Replace. That makes a separate book from the file; the
+dossier and its Lens Reading stay as they are.
+
+## Licenses
+
+Books from Project Gutenberg come with a header and a long license. DunneLens keeps them out of the
+text, so they are not compressed, and shows **License** under the synopsis on the book's page.
+Choose its name to read the license as it stands in the file. For other e-books, the line shows the
+rights statement or Creative Commons license the file declares, if there is one.
+
+## Web pages
+
+On the **Web page** tab, choose how to find the page:
+
+- **Search** looks through arXiv, Open Library, Wikipedia and IETF RFCs.
+  The source buttons narrow it: Research and arXiv, Books and classics, Tech and RFCs,
+  Reference and wikis. **Preview** shows a result, **Add** imports it. Pick several results and
+  choose **Add N as one dossier** to gather them into a
+  [dossier](/docs/dunnelens/research-and-dossiers#dossiers).
+  If a source does not answer, a line above the results names it: choose **Try again**, or
+  **Search** with its name to search that site in your browser.
+- **Project Gutenberg** is searched in your browser. Type the title, choose **Search Project
+  Gutenberg** above the results, download the book there as an EPUB, and import it on the **File**
+  tab. The EPUB keeps the book's chapters and its license.
+- **Web address**: paste a page's address, choose **Fetch page**, check the preview, and choose
+  **Add to library**.
+
+A page is read in the character encoding it declares, so older pages in Japanese, Chinese or
+Western European encodings come out right. A page that sends nothing for 12 seconds, or has not
+arrived after a minute, is given up with a message saying so.
+
+## Pasted text
+
+The **Pasted text** tab takes notes, transcripts or excerpts in three steps:
+
+1. **Text and details**: a **Title**, an optional **Author or source**, and the **Text**
+   (at least 100 characters, up to 50 MB).
+2. **Dossier**: put it in a **New dossier** or an **Existing dossier**.
+3. **Review and add**, then **Add to library**.
+
+## What an import does
+
+An import runs five steps, which the Import page and the sidebar name as they run:
+
+1. **Reading the source**: the text, headings, tables and pages are recovered from the file.
+2. **Indexing passages**: every passage is indexed on your computer, so it can be searched and
+   traced.
+3. **Sorting sections**: front matter, chapters and back matter are told apart.
+4. **Planning chapters**: the book is divided into Lens chapters. A foreword, preface or
+   introduction of about a page or more is included. Shorter ones, acknowledgments, appendices,
+   the glossary, references and the index are not compressed.
+5. **Writing the Lens Reading**: the first three Lens chapters are written and linked to their
+   sources.
+
+The rest of the chapters are written when you ask; see
+[Library and books](/docs/dunnelens/library-and-books#writing-more-chapters).
+
+## Progress and time estimates
+
+While a book imports, the Import page, the **Queue** tab and the sidebar say three things:
+
+- **What is happening now**, in plain words: "Indexing: batch 3 of 5", or "Waiting for the
+  language model".
+- **That it has not stopped**: "active now", or how long since it last did something.
+- **When it will likely finish**: "About 4 min left, going by 6 earlier imports here".
+
+The estimate comes from earlier imports on **your** computer, scaled to the size of the new
+book, so the first import says "no time estimate yet". If nothing happens for 3 minutes, a **No
+progress** note appears. The import may still finish; the note means it is worth a look.
+
+## Seeing the language model at work
+
+Whenever DunneLens asks the language model for something, the bottom of the sidebar says so, on
+every page. This covers imports, compressing chapters, **Compress again**, questions and source
+checks. It shows:
+
+- **Where the model runs**: "Language model on OpenRouter", on another computer's address, or on
+  this computer.
+- **What it is doing**, and for which book.
+- **How long the request has waited**, and how many more are next in line.
+
+**Source check waiting** means some chapters still need their links to the original checked. It
+says why they wait; DunneLens starts them by itself when nothing else is running and the models
+answer.
+
+When the sidebar is hidden, the same notice is in the top band, left of the text size button.
+Click it to open the book.
+
+## The queue
+
+The **Queue** tab lists imports under **Running now**, **Waiting** and **Finished**:
+
+- **Cancel import** stops the running one and removes the unfinished book; **Retry** runs a failed or cancelled one again. If DunneLens was closed after the book's text was saved, **Retry** goes on from there and keeps the chapters already written. If a source going into a dossier was already added when you cancelled, the dossier keeps it and **Retry** does not add it twice.
+- **Move up in queue** and **Move down in queue** reorder the waiting ones.
+- **Show log** shows what the running import did last.
+- **Open book** opens a finished one; **Clear finished** tidies the list: it removes imports that are done or cancelled, and keeps failed ones so you can still choose **Retry**.
+
+Imports run one at a time. To run two at once, turn on **Make two Lens Readings at once** in
+**Settings**, **Performance**. It uses much more processor time and memory; it is best with 16
+GB of memory or more.
+
+## The text of a PDF
+
+A PDF stores lines on pages, not paragraphs. DunneLens puts the paragraphs back together across
+lines, columns and pages, and finds the headings, lists and chapters. Notes and small print stay.
+Only running heads and page numbers are left out.
+
+Figures are shown in the original text, with their captions. Below a figure, **Show the words in
+the figure** lists the words inside it.
+
+DunneLens then compares the book with the text in the file. If something did not arrive, or a page
+is a picture without text, the **Import** line in the book's details says so.
+A character that the PDF's font does not identify shows as `⟨?⟩`, and the same line gives the pages.
+
+DunneLens keeps the file you imported with the book, on your computer. It is deleted together with
+the book's original text.
+
+## Tables and formulas in PDFs
+
+- **Tables** drawn with lines or cell borders become real tables, marked **Detected table** in
+  the Research view, with **Show as text** to see the page's own lines. A table with lines
+  only at its top and bottom, or only under its headings (a financial statement), is found too,
+  when its columns are clear. Tables laid out with
+  spaces only stay as text. **Settings**, **Imports**, **Find tables in PDFs** (on by default).
+- **Formulas**: a PDF stores formulas as scattered symbols. **Settings**, **Imports**, **Read
+  formulas in PDFs** reads them as LaTeX, so the Lens Reading gets real formulas. It is off by
+  default: it takes several seconds a page and is often wrong on tables and diagrams. The
+  original text is never changed; the Research view's **Show typeset formulas** shows what was
+  read.
+- **LaTeX in text files** (`$…$`, `$$…$$`) always reaches the Lens Reading whole and is
+  typeset there.

@@ -1,0 +1,97 @@
+/*
+ * The high-contrast look (DunneCorp UI standard section 2), on with [data-contrast='more'].
+ * The colours are in tokens.css; this file holds what a token alone cannot do. The normal looks
+ * are untouched: every rule here starts from [data-contrast='more'].
+ */
+
+/*
+ * The selection is a solid fill, so everything on it turns to the selection ink: muted text, badges,
+ * outline buttons and their faces. Remapping the tokens on the selected element does that
+ * for whatever it holds. A new kind of selected element goes in this list and in the icon list below.
+ */
+[data-contrast='more'] :is(
+  .bg-select-wash,
+  .ui-row[aria-current='page'], .ui-row[aria-selected='true'], .ui-row[data-selected='true'],
+  .shell-nav-item[aria-current='page'],
+  .ui-chip[aria-pressed='true'],
+  .ui-seg-option[aria-checked='true'],
+  .ui-tile[data-selected='true'],
+  .book-cover-card[data-selected='true'],
+  .ui-btn:is([data-variant='outline'], [data-variant='quiet']):is([data-pressed='true'], :active:not(:disabled))
+) {
+  --ink: var(--select-ink);
+  --ink-muted: var(--select-ink);
+  --ink-light: var(--select-ink);
+  --brand: var(--select-ink);
+  --accent: var(--select-ink);
+  --accent-ink: var(--select-ink);
+  --ok: var(--select-ink);
+  --warn: var(--select-ink);
+  --err: var(--select-ink);
+  --on-status: var(--select-wash);
+  --line: var(--select-ink);
+  --line-strong: var(--select-ink);
+  --select-bar: var(--select-ink);
+  --surface: var(--select-wash);
+  --subtle: var(--select-wash);
+  --well: rgb(var(--select-wash));
+  color: rgb(var(--select-ink));
+  /* No bar: in the selection ink, at the edge, it would only look like a bite out of the fill. */
+  box-shadow: none;
+}
+
+[data-contrast='more'] .ui-seg-option[aria-checked='true'],
+[data-contrast='more'] .book-cover-card[data-selected='true'] { background: rgb(var(--select-wash)); }
+
+/*
+ * Focus rings drawn on the fill take its ink, and sit 3px inside its edge: at the edge itself they
+ * would merge with the page. Rings outside the fill keep the page's colour.
+ */
+[data-contrast='more'] :is(
+  .bg-select-wash, .ui-tile[data-selected='true'], .book-cover-card[data-selected='true']
+) > * { --focus: var(--select-ink); }
+[data-contrast='more'] :is(
+  .ui-row[aria-current='page'], .ui-row[aria-selected='true'], .ui-row[data-selected='true'],
+  .shell-nav-item[aria-current='page'],
+  .ui-seg-option[aria-checked='true'],
+  .book-cover-card[data-selected='true'] > button
+):focus-visible,
+[data-contrast='more'] .bg-select-wash.ring-focus {
+  outline: 3px solid rgb(var(--select-ink));
+  outline-offset: -6px;
+}
+
+/* Icons on the fill: the solid shape in the label's colour, as on a main button (icons.css). */
+[data-contrast='more'] :is(
+  .bg-select-wash,
+  .ui-row[aria-current='page'], .ui-row[aria-selected='true'], .ui-row[data-selected='true'],
+  .shell-nav-item[aria-current='page'],
+  .ui-chip[aria-pressed='true'],
+  .ui-seg-option[aria-checked='true'],
+  .ui-tile[data-selected='true'],
+  .ui-btn:is([data-variant='outline'], [data-variant='quiet']):is([data-pressed='true'], :active:not(:disabled))
+) .dl-modelled {
+  background: currentColor;
+  -webkit-mask: var(--i-night-hc) center / contain no-repeat;
+  mask: var(--i-night-hc) center / contain no-repeat;
+}
+
+/* Selected text. */
+[data-contrast='more'] ::selection {
+  background: rgb(var(--select-wash));
+  color: rgb(var(--select-ink));
+}
+
+/* The band: the look's plain ground with a hairline below, and real outlines instead of white veils. */
+[data-contrast='more'] .start-band { border-bottom: 1px solid rgb(var(--chrome-line)); }
+[data-contrast='more'] .on-chrome .ui-btn[data-variant='outline'] {
+  background: rgb(var(--chrome));
+  border-color: rgb(var(--chrome-line));
+}
+[data-contrast='more'] .on-chrome .ui-btn[data-variant='outline']:hover:not(:disabled) { background: rgb(var(--chrome-hover)); }
+[data-contrast='more'] .on-chrome .ui-btn:is([data-variant='outline'], [data-variant='quiet']):is([data-pressed='true'], :active):not(:disabled) {
+  background: rgb(var(--select-wash));
+  color: rgb(var(--select-ink));
+  box-shadow: none;
+}
+[data-contrast='more'] .on-chrome .ui-btn[data-variant='main'] { box-shadow: 0 0.125rem 0 var(--chrome-main-edge); }

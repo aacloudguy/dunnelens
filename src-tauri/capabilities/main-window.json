@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Window chrome for the Mac-native shell only: drag the window from the toolbar and sidebar, double-click to zoom, and match the window material to the app theme. No file, shell, process or network access.",
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-set-theme"
+  ]
+}

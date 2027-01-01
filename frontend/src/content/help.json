@@ -1,0 +1,477 @@
+{
+  "quickQuestions": [
+    {
+      "id": "start-quick",
+      "label": "How do I start from scratch?",
+      "categoryId": "start-here",
+      "itemId": "tutorial-1-set-up"
+    },
+    {
+      "id": "citations-quick",
+      "label": "Where does a sentence come from?",
+      "categoryId": "reading",
+      "itemId": "citations-provenance"
+    },
+    {
+      "id": "edit-quick",
+      "label": "Can I edit the Lens Reading?",
+      "categoryId": "your-lens-reading",
+      "itemId": "edit-lens"
+    },
+    {
+      "id": "formats-quick",
+      "label": "What file formats can I import?",
+      "categoryId": "import",
+      "itemId": "supported-formats"
+    },
+    {
+      "id": "privacy-quick",
+      "label": "Is my reading data private?",
+      "categoryId": "getting-started",
+      "itemId": "privacy-architecture"
+    },
+    {
+      "id": "local-ai-quick",
+      "label": "How do I use a local model?",
+      "categoryId": "settings",
+      "itemId": "switch-local-ai"
+    }
+  ],
+  "categories": [
+    {
+      "id": "start-here",
+      "label": "Start here",
+      "icon": "ListOrdered",
+      "description": "From a new install to your first Lens Reading, step by step. About 20 minutes, most of it waiting for downloads and the first import.",
+      "items": [
+        {
+          "id": "tutorial-1-set-up",
+          "question": "Step 1: Set up DunneLens",
+          "answer": "The first time DunneLens opens, it shows the start page with four numbered steps. Click a step's title to open it.\n\n1. **Download the reading models.** Choose **Download the models**. They take about 5 GB and are downloaded once, then checked against fixed fingerprints; after that DunneLens works offline. To keep them on another disk, choose **Choose a folder…** first. This step is required.\n2. **Choose a look.** System, Day, Night or Sepia. You can change it any time.\n3. **Connect a language model.** This is the model that writes Lens Readings. Choose **Cloud (OpenRouter)** and paste an OpenRouter key, or **Local (Ollama / LM Studio)** for a model on your own computer. Choose **Test connection**, then **Save and continue**. You can also choose **Do this later in Settings**: see \"What if I don't connect a language model?\" below.\n4. **Add the sample books** (optional). Choose **Install starter library** to get a few short books to try, or skip it.\n\nWhen the models are installed, choose **Open the library**.\n\n**Help** at the top right of the start page opens this Help before setup is finished; **Back to setup** returns to the steps. A step shows *saved* only after you save it yourself."
+        },
+        {
+          "id": "tutorial-2-import",
+          "question": "Step 2: Import a book",
+          "answer": "1. Choose **Import** (tray icon) at the right of the top band.\n2. On the **File** tab, choose **Choose files…** (or drag files onto the page). Pick a PDF, EPUB, Word, RTF, Markdown, text or HTML file. You can pick several; they import one at a time.\n3. The page switches to the **Queue** tab. Watch the progress there or at the bottom of the sidebar. It names the step running now (Reading the source, Indexing passages, Sorting sections, Planning chapters, Writing the Lens Reading) and, after your first import, how long is left.\n\nYou don't have to wait on the Import page: go anywhere, and the sidebar keeps you posted. When it finishes, the book moves to **Finished** on the Queue tab, marked **Done**, with **Open book** beside it. It is in your Library too.\n\nAn import writes the first **three** chapters of the Lens Reading. The rest are written when you ask (Step 3)."
+        },
+        {
+          "id": "tutorial-3-book-page",
+          "question": "Step 3: Look round the book's page",
+          "answer": "Open the book from the Library. Its page shows:\n\n- the title, author and one line of facts: chapters, how many Lens chapters are ready, how much shorter the Lens Reading is, and how long it takes to read;\n- one main button, **Start reading** (later **Continue: chapter N**);\n- **Compress next N**, while chapters are left to write. The arrow beside it chooses how many: 1, 3, 5, 10 or all remaining. **Stop** finishes the chapters in progress and leaves the rest;\n- **Original text**, which opens the book word for word in Research;\n- **Share and export** and `···`, with everything else;\n- **About this book**, with details such as the language and the Lens Reading's length;\n- the list of **Lens chapters**. Chapters not written yet are folded into one line, \"N more chapters waiting to be compressed\", with **Compress now**.\n\nChoose **Start reading**."
+        },
+        {
+          "id": "tutorial-4-read-and-check",
+          "question": "Step 4: Read, and check a sentence against the original",
+          "answer": "The Reader shows one Lens chapter. Above its title, the **Lens Reading** label says what you are reading; click it for a short explanation.\n\n1. Point at a paragraph (or move to it with Tab). **Source** chips appear after its sentences.\n2. Choose a **Source** chip. A card opens, \"From the original text\", quoting the passage the sentence came from, with its section (and page, for a PDF).\n3. Choose **Open in original text**. The original opens beside or below the Lens Reading, word for word, with the passage highlighted. As you scroll the Lens Reading, the original follows. **Close the original text** (×, at the right of its top row) puts it away.\n4. Look for text that is muted with a dotted underline. That text has no source paragraph; its card says so in words.\n5. For the main points only, choose **Distilled** in the top row, then **Distill this chapter**. The facts open to the left of the Lens Reading; choose one to go to the sentences it was made from.\n\nMove between chapters with **Previous** and **Next** at the bottom, the chapter picker at the top, or the ← and → keys."
+        },
+        {
+          "id": "tutorial-5-listen-highlight-edit",
+          "question": "Step 5: Listen, highlight and edit",
+          "answer": "1. **Listen.** Choose **Listen** in the Reader's top row, or press Space. The read-aloud bar appears under the top row; the sentence being read is highlighted. The first sentence takes a few seconds while the voice loads. Click any sentence to read from there (you can turn that off in Settings → Read aloud).\n2. **Highlight.** Select some words. In the Highlight card, pick a colour, then **Add note** and type a note. **Notes** in the top row lists them.\n3. **Edit.** Choose **More** (`···`) → **Edit this chapter**. Click a passage and change a word, then choose **Save**. The passage now says \"Edited by you\", with **Show changes** and **Undo my edit**.\n\nNothing you do here touches the original text."
+        },
+        {
+          "id": "tutorial-6-share",
+          "question": "Step 6: Keep a copy outside DunneLens",
+          "answer": "On the book's page, choose **Share and export** → **Export Lens Reading…**. Pick **Markdown**, **PDF** or **EPUB**, leave **Include the original text** on, and choose **Export**. The file is saved to your Downloads folder. Each passage's Source link in it opens the paragraph it came from, and a † marks text with no source.\n\nThat's the whole loop: import, read, check, make it yours, take it with you. The rest of Help covers each part in more depth."
+        },
+        {
+          "id": "no-language-model",
+          "question": "What if I don't connect a language model?",
+          "answer": "You can still import books, read their original text in Research, search and listen. Without a model, DunneLens cannot write a Lens Reading, and it never writes stand-in text: when you ask for one, the chapter is marked **Failed** with the reason (\"The language model did not answer…\"), and no more chapters are started until you try again. A book imported while the model does not answer is still added to your library; its chapters wait to be compressed. A chapter you compress again keeps its Lens Reading if the model does not answer.\n\nTo connect one later, open [Settings → Language model](/settings/language-model). Then choose **Try compressing again** on a failed chapter in the Reader, or on the book's page choose `···` → **Compress failed chapters again**."
+        }
+      ]
+    },
+    {
+      "id": "getting-started",
+      "label": "About DunneLens",
+      "icon": "BookOpen",
+      "description": "What DunneLens does, privacy, and keyboard keys.",
+      "items": [
+        {
+          "id": "what-is-dunnelens",
+          "question": "What is DunneLens?",
+          "answer": "DunneLens is a reading app that runs on your computer. It turns a book or document you import into a **Lens Reading**: a compressed version in which every sentence links back to the source paragraph it came from. It is loss-bounded compression, not a summary: the point is to keep what the text says, in less space, and let you check it against the original at any time."
+        },
+        {
+          "id": "dual-representation",
+          "question": "What is the difference between the original text and the Lens Reading?",
+          "answer": "Every document you import is kept in two forms:\n\n1. **Original text**: the text, headings, tables and pages recovered from your file, word for word and never changed. You see it in the Research view.\n2. **Lens Reading**: the compressed version written by the language model. You see it in the Reader. Each sentence links to the source paragraph it came from.\n\nThe two are always labelled, with their own icon and name, so derived text never passes for the original. A sentence with no source paragraph is shown with a dotted underline.\n\nThe Lens Reading covers the chapters, and a foreword, preface or introduction of about a page or more. Shorter ones, acknowledgments, appendices, the glossary, references and the index are not compressed. A book imported with an earlier version keeps the chapters it has."
+        },
+        {
+          "id": "privacy-architecture",
+          "question": "Is my reading data private?",
+          "answer": "Your library stays on your computer:\n\n- **No telemetry**: DunneLens collects and sends no usage data.\n- **Local database**: books, Lens Readings, highlights and reading positions are kept on this computer.\n- **Local models**: search, source checking, text recognition and read-aloud voices run on this computer.\n- **Language model**: with OpenRouter, the passages being compressed are sent to OpenRouter over HTTPS; your files themselves are not uploaded. With a local model, requests go only to the address you enter.\n- **Your key**: an OpenRouter key is kept in your system keychain and sent only to OpenRouter.\n\n[Settings → Privacy](/settings/privacy) says the same in the app."
+        },
+        {
+          "id": "keyboard-shortcuts",
+          "question": "What keyboard keys does DunneLens answer to?",
+          "answer": "Everywhere:\n\n- `⌘ \\` on macOS, `Ctrl+\\` on Windows and Linux: show or hide the sidebar. With the sidebar's edge focused, `←` and `→` resize it and `Enter` hides it.\n- `Escape`: close a dialog, popup, card or menu.\n- `Tab` / `Shift+Tab`: next or previous control. `←` `→` `Home` `End`: choose in a set of options, such as Theme.\n- In a menu: `↑` `↓` `Home` `End` and `Enter` move and choose; typing a letter jumps to an item.\n\nIn the Reader:\n\n- `←` / `→`: previous and next chapter (not while a dialog, popup or menu is open).\n- In the chapter picker, type a chapter's number to move to it, then press `Enter` to open it.\n- `Escape`: close the original text, when **Compare** has opened it. With its divider focused, the arrow keys resize it and `Enter` hides the Lens Reading.\n- `F11`: full screen on or off.\n- `Space`, outside a button, text field, dialog or menu: start reading aloud, or pause. `[` and `]`: previous and next sentence while the player is showing.\n- `Shift` with the arrow keys: select words, which opens the Highlight card. `⌘ Enter` / `Ctrl+Enter` saves a note.\n\nWhile editing a chapter: `Enter` opens a passage, `⌘ Enter` / `Ctrl+Enter` finishes it, `⌘ X` / `Ctrl+X` cuts a passage and `⌘ V` / `Ctrl+V` pastes it below.\n\nThe list, with what DunneLens guarantees for accessibility, is also in [Settings → Accessibility](/settings/accessibility)."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "label": "Reading",
+      "icon": "Compass",
+      "description": "The Reader, links to the source, the original text, read aloud and progress.",
+      "items": [
+        {
+          "id": "lens-reading-explained",
+          "question": "How does Lens Reading work?",
+          "answer": "A Lens Reading keeps what a chapter teaches: its terms and what they mean, its argument, evidence, figures and conclusions. It becomes shorter by leaving out introductions, scene-setting, background the point does not need, and anything said twice. There is no word limit: a dense chapter stays long, a wordy one becomes short. In our trial, chapters came to a little under half of the original. A list in the original stays a list, with all its items in shorter words. People and organizations are named with what the original says of them, such as a title or what they found. Footnotes and reference lists that only name a source stay in the original; a note that explains something counts as text. An author's note that only thanks people stays in the original too. In a novel, what happens and why decides what stays, so small details that nothing depends on are left out. It is not a summary: it aims to lose as little as possible, and every sentence is tied to the source paragraph it came from, so you can check any claim against the original.\n\nAfter an import, the first three chapters are written. The book's page writes more when you ask: **Compress next N**, or **Compress now** on the folded line of waiting chapters."
+        },
+        {
+          "id": "reader-controls",
+          "question": "What is in the Reader?",
+          "answer": "The Reader keeps its controls in one row above the chapter:\n\n- **Book** (left): back to the book's page.\n- The **chapter picker**: \"Chapter 3 of 12\". Chapters not written yet say \"Not compressed yet\".\n- **Listen**: read the chapter aloud.\n- **Distilled**: the main points as short facts. See \"What is the distilled version?\"\n- **Compare**: the original text beside or below the Lens Reading. See \"How do I see the original text and the Lens Reading together?\"\n- **Notes**: your highlights and notes.\n- **More** (`···`): **Original text**, **Edit this chapter**, **Earlier versions**, **Compress again…**, **Chapter read** and **Full screen**.\n\nAt the bottom, **Previous** and **Next** move between chapters. In the top band, **Focus mode** hides the sidebar while you read.\n\nAbove the chapter title, the **Lens Reading** label gives the word count and reading time; click it for what a Lens Reading is, with a button to the original text.\n\nIn the text, an abbreviation from the book's Glossary has a dashed underline: choose it to see its full name. It is marked once in each paragraph, and not where the sentence already gives the full name."
+        },
+        {
+          "id": "key-terms-and-figures",
+          "question": "What is \"Key terms and figures\" under a chapter?",
+          "answer": "It is a list of what the original itself marks as important, so you can see what the shorter text left out. It is below the last paragraph of a Lens chapter, above **Previous** and **Next**. Choose the line to open it.\n\n- Each term or figure is shown in the original's own sentence. **Show in the original** opens the original at that passage.\n- **Not found in this chapter** comes first. It means a search of the chapter for the same words or number found nothing. The chapter may still say it another way, and a number it uses for something else counts as found.\n- The list holds the terms and figures the book sets in bold, terms it defines in plain words (\"a sequence of bits called the key\"), and a measured figure from passages without a bold one.\n- When DunneLens writes a chapter, it looks for these terms and the bold figures, and asks the model once more for any that are missing. What is still missing is listed here. Chapters written before this was added may miss more of them; **More** → **Compress again…** writes a chapter anew. A chapter whose original has none does not show the line.\n\nIt works for chapters you already have. The files you export do not include it. On a tablet or phone, send the book again if the line is missing."
+        },
+        {
+          "id": "citations-provenance",
+          "question": "How do I see where a sentence came from?",
+          "answer": "Point at a paragraph of a Lens Reading (or move to it with Tab), and **Source** chips appear after its sentences (**Source (2)** when a sentence draws on two passages). Each sentence links to the passages it comes from, so a paragraph that draws on several passages has a chip after each part. Choose one: a card opens, \"From the original text\", quoting each passage with its section, and its page for a PDF. **Open in original text** opens the original beside or below the Lens Reading, at that passage, highlighted.\n\nVery short chapters, such as poems, can share one passage. The card then lists each of them, by **Title**, or by **First line** if it has no title, with its own **Open in original text**. A poem without a title is also listed by its first line in the original text's chapter list. The source is in one or more of them.\n\nText with no source paragraph is muted with a dotted underline, and its card says \"No source paragraph\" in words. See \"What do muted or marked passages mean?\""
+        },
+        {
+          "id": "distilled-version",
+          "question": "What is the distilled version?",
+          "answer": "It is the main points of a chapter as short facts, at most half as long as the Lens Reading. In the Reader, choose **Distilled** in the top row, between **Listen** and **Compare**. The first time, choose **Distill this chapter**: the language model writes the facts from the Lens Reading, which does not change. For every chapter at once, choose **Distill the book** in the **Distilled version** card on the book's page; **Stop** keeps the chapters that are done.\n\n- The facts open to the left of the Lens Reading. In a narrow window they take its place; choose **Lens Reading** at the top left to go back.\n- Choose a fact to go to the sentences of the Lens Reading it was made from. They are marked. With **Compare** open too, the original goes along.\n- If you edit the chapter or compress it again, the column says the Lens Reading has changed since, and offers **Distill again**. Nothing is made again by itself.\n- A very short chapter cannot be distilled. Reading the facts does not mark the chapter as read.\n- Choose **Distilled** again or × to close it.\n\nSo much shortening has a price: a fact can lose a condition such as \"unless\", and now and then one is wrong. When a fact matters, follow it to its sentence, and from there to the original.\n\nOn a tablet or phone, the chapters you distilled before sending the book have it too. To put it in a file, turn on **Include the distilled version** when you export (see \"How do I export the Lens Reading as Markdown, PDF or EPUB?\")."
+        },
+        {
+          "id": "compare-original",
+          "question": "How do I see the original text and the Lens Reading together?",
+          "answer": "In the Reader, choose **Compare** in the top row, between **Distilled** and **Notes**. The original text opens beside the Lens Reading, or below it in a narrow window, at the paragraph you are reading. **Open in original text** on a source card opens it at that passage. Choose **Compare** again, **Close the original text** (×) or press Escape to put it away; the Lens Reading keeps your place.\n\nThe original is one continuous text, from the first page to the last.\n\nAt the top of the original:\n\n- **The chapter list** names the chapter you are in, and jumps to another.\n- **Follow** scrolls the two texts together, whichever one you scroll. See \"How Follow works\" below. Turn it off to scroll each text by itself, through the whole book. After **Next unlinked** or the chapter list it says **Follow: paused**; choose it to bring the original back.\n- **Next unlinked** goes to the next passage this chapter does not link to, with how many there are.\n- **Options for the original text** (`···`) has **Automatic**, **Side by side** and **Above and below**, **Mark unlinked passages**, **Show typeset formulas** (when there are any) and **Open on its own page**.\n\n**How Follow works.** The sentence in the middle of the Lens Reading and the sentence of the original it is closest to are level, both marked, with an arrow from one to the other. Where the original has more to say, the Lens Reading waits while you scroll the original. DunneLens finds the closest sentence by meaning, so now and then it is not the best one; the **Source** chip shows the passages the sentence was checked against.\n\nThe bar at the bottom of the original says what is happening:\n\n- **Both texts**: the two scroll together.\n- **No close match for this sentence**: nothing in the original is close enough to it, so there is no arrow.\n- **Source is earlier** or **Source is later**: the closest sentence is out of order. Choose it to go there; scroll to come back.\n- **No sentence linked here** or **Not linked from this chapter**: the Lens Reading is waiting at this part of the original.\n- **Matching sentences…**: DunneLens is finding the closest sentences of a chapter for the first time, which can take a minute. Until then the texts follow passage by passage. Older chapters are also matched in the background, if **Settings → Performance → Match sentences in the background** is on. **Match sentences again** means it did not work; choose it to try once more.\n- **Choose Next to go on** or **Choose Previous to go back**: you have reached the end or the start of the part this Lens chapter was written from, and the original stops there. **End of the Lens Reading** and **Start of the Lens Reading** mean there is no chapter beyond it.\n- **Original only**: Follow is off or paused, or the Lens Reading is hidden, so only the original moves. **Not in this Lens chapter** means this Lens chapter was not written from the chapter on show.\n\n**Previous** and **Next**, in the same bar, jump to the chapter before or after. The Lens Reading goes along, unless the bar says **Original only**.\n\nDrag the line between the two texts to resize them. **Hide the Lens Reading**, or a double-click on that line, gives the original all the room; choose the **Lens Reading** strip to bring it back.\n\n**What \"Not linked from this chapter\" means.** The Lens chapter was written from that passage, but none of its sentences links to it, so what it says may have been left out. DunneLens links passages, not words: it cannot show words dropped inside a passage that is linked. Parts of the original this chapter was not written from are not marked. If the chapter's sources are not all checked yet, nothing is marked and the pane says so."
+        },
+        {
+          "id": "muted-text",
+          "question": "What do muted or marked passages mean?",
+          "answer": "DunneLens marks every passage that is not plainly \"written by DunneLens from a checked source\":\n\n- **Muted, dotted underline, \"No source paragraph\"**: the sentence could not be traced to a paragraph of the original. Read it with care.\n- **\"Sources not checked yet.\"**: the chapter's links have not been checked. With a language model on this computer that is normal for a short while: the chapters you asked for are written first, then their sources are checked together. Otherwise the check failed, for example because the reading models did not answer during the import. DunneLens tries again by itself about two minutes after it next starts, if the language model is available (it leaves chapters you have edited alone, and stops after three failed rounds). To do it now, choose `···` → **Check sources again** on the book's page.\n- **\"Source check incomplete\"**: possible source passages were found, but none was confirmed.\n- **Wavy underline, \"Check the figure in the underlined sentence\"**: when DunneLens writes a chapter it checks each figure against the original, one by one when a sentence has three or more. A sentence that does not agree is written again once; if it still does not agree, it stays as written and is marked, with the original's own words, or the figure in its table, under the paragraph when DunneLens found them. No mark is not a promise: for a figure that matters, open its **Source**. Chapters written before this check was added have no such marks; **More** → **Compress again…** writes and checks them.\n- **\"Fallback text\"** or **\"Structured extract\"** under the Lens Reading label: an earlier version of DunneLens made this chapter when the model failed, so it repeats or extracts the source instead of compressing it. **More** → **Compress again…** writes it properly. (DunneLens now marks such a chapter **Failed** instead.)\n- **\"Shorter than it should be\"** under the Lens Reading label: the model wrote very little, then stopped answering when asked for more, so DunneLens kept its short draft rather than nothing. **More** → **Compress again…** tries again.\n- **\"Longer than usual\"**: only on chapters written by an earlier version, which had a word limit. Nothing is wrong with the text.\n- **Edited by you**, **Quoted from the original**, **Your words**: who wrote a passage; see Your Lens Reading.\n- **Detected table**: a table DunneLens arranged from a PDF's lines; check it against the page with **Show as text**."
+        },
+        {
+          "id": "research-view",
+          "question": "What is the Research view?",
+          "answer": "The Research view shows the original text, word for word, exactly as you imported it. DunneLens never changes it. To open it:\n\n- in the Reader, click the **Lens Reading** label above the chapter title and choose **Original text**, or choose **More** (`···`, at the right of the Reader's top row) → **Original text**;\n- in the Reader's **Compare** pane, with **Options for the original text** (`···`) → **Open on its own page**;\n- on the book's page, with **Original text** beside the main button;\n- from **Research** in the sidebar, which lists every source.\n\nThe bar at the top says \"Original text · word for word, never changed\", with **Book details** at its right. The whole book is one continuous text, with its front matter, appendices and notes. The side panel lists the chapters, marks the one you are in, and jumps to the one you choose. A small grey chapter name is DunneLens's label, shown where the text does not start with its own title.\n\n**Tables found in a PDF** are shown as tables, each marked **Detected table**. Choose **Show as text** beside the badge to see the page's own lines.\n\n**Formulas read from a PDF** (see Importing → \"How are formulas in a PDF read?\") are not part of the original text. When the book has them, **Show typeset formulas** appears in the top bar, next to **Book details**. It typesets them over the page's text, each with a dotted underline; hover to see the page's own text. The bar then says \"with formulas typeset by DunneLens\". **Show the page's text** goes back. The choice is remembered on this device.\n\nTo copy original text into the Lens Reading, see Your Lens Reading → \"How do I copy the original text into the Lens Reading?\""
+        },
+        {
+          "id": "read-aloud",
+          "question": "How do I listen to a chapter?",
+          "answer": "In the Reader, choose **Listen** in the top row or press Space. You can also click any sentence, or the chapter title, to start reading from there. To hear only part of a chapter, select it and choose **Read aloud** in the card that opens: it reads the sentences you selected, then stops. Leaving the Reader, or opening another chapter yourself, stops reading. The voice is made on this computer. It reads the words you see, not the formatting behind them: a link's words without its address, and formulas in words, however long (R² is \"R squared\", a fraction \"a over b\").\n\nThe read-aloud bar, under the Reader's top row, has play and pause (Space), previous and next sentence (`[` and `]`), \"Sentence 4 of 30\" with the time left, **Auto-advance** to carry on into the next chapter, the speed (0.75× to 2×) and the voice (Heart, Adam, Alice or George). The close button hides the bar.\n\nWhile the voice loads before the first sentence, the bar says **Loading the voice**, how long it has taken so far, and about how long is left, worked out from earlier loads on this computer (\"first load on this computer; no estimate yet\" until there is one). If it runs past its usual time, the bar says so.\n\nThe Reader scrolls to keep the spoken sentence in view. Scroll away and it stops following; the player then shows **Auto-scroll paused. Resume**, which brings the spoken sentence back into view.\n\nDefaults for new books, and the audio cache, are in [Settings → Read aloud](/settings/read-aloud): the voice, speed, **Follow the spoken sentence**, **Keep the voice model loaded** (starts speaking 1.5 to 2 seconds sooner, but holds about 450 MB of memory) and **Audio cache limit** (500 MB by default; sentences already spoken play again at once). Turning **Read aloud** off there hides **Listen**.\n\n**If you don't want a click to start the voice,** turn off **Start reading when I click the text** there. A click then only marks the sentence to start from. Choose **Play** or **Listen**, or press Space, to read from the mark, or to read the text you have selected. Click the marked sentence again to remove the mark."
+        },
+        {
+          "id": "reading-progress",
+          "question": "How is reading progress tracked?",
+          "answer": "DunneLens remembers your place in each book as you read, and marks a chapter read when you reach its end. To change that by hand, choose **More** (`···`, at the right of the Reader's top row) → **Chapter read**. The Library shows **Continue reading** for the book you were last in, and each book's cover says how far you are; the book's page starts its main button at the chapter you left off."
+        }
+      ]
+    },
+    {
+      "id": "your-lens-reading",
+      "label": "Your Lens Reading",
+      "icon": "Feather",
+      "description": "Editing the Lens Reading, copying in the original, compressing again, and highlights and notes.",
+      "items": [
+        {
+          "id": "edit-lens",
+          "question": "Can I edit the Lens Reading?",
+          "answer": "Yes. In the Reader, choose **More** (`···`, at the right of the top row) → **Edit this chapter**. Click a passage to change it; under a passage, **Paragraph below** and **Heading below** add new ones. Choose **Save** when you are done, or **Discard changes**. **More** → **Earlier versions** keeps every earlier version of the chapter; choose one and **Restore** to go back.\n\nEach passage says who wrote it: DunneLens, edited by you, your own words, or quoted from the original. Your words are never shown as if they came from the source, and the Lens Reading is never shown as if it were the original.\n\nCompressing an edited chapter again asks first, and your edited version stays in **Earlier versions**. Exports and books sent to a tablet or phone carry your edits."
+        },
+        {
+          "id": "compress-again",
+          "question": "Can I have a chapter written again, or written differently?",
+          "answer": "In the Reader, choose **More** (`···`) → **Compress again…**. You can add **Instructions (optional)** about style or focus, for example \"use bullet points for lists, and keep every formula\". The chapter is written again from the same source paragraphs: instructions change how it is written, not what it is written from, and every passage still links to its source.\n\nIf you edited the chapter, DunneLens asks first (**Replace my edits**); your edited version stays in **Earlier versions**, where you can restore it."
+        },
+        {
+          "id": "copy-original",
+          "question": "How do I copy the original text into the Lens Reading?",
+          "answer": "In the Research view, or in the original text beside the Lens Reading (**Compare** in the Reader), select words in a paragraph and choose **Add to Lens Reading**. They become a quotation in the Lens chapter written from that part of the book, linked to the paragraph they came from. Text you paste into the editor that is found word for word in the original becomes a quotation too.\n\n**Where it goes:** [Settings → Editing](/settings/editing) → **Place copied text near its source**. On, a copy lands just below the Lens paragraph about that passage, or where it falls in the original. Off, it goes at the end of the chapter.\n\n**How it looks:** [Settings → Appearance](/settings/appearance) → **Copied text in the Lens Reading**: **Below** its paragraph, or **Beside** it in the margin, like an annotated edition. Beside needs a wide window; with less room, or with the Notes panel open, it shows below."
+        },
+        {
+          "id": "see-undo-edits",
+          "question": "How do I see or undo my changes?",
+          "answer": "A passage you changed has a dashed line at its left, and the words you added or changed are underlined. Under it: \"Edited by you · **Show changes** · **Undo my edit**\".\n\n1. **Show changes** also shows the words you removed, struck through.\n2. **Undo my edit** puts back what DunneLens wrote, with its links to the source.\n\nUnder the \"Lens Reading\" label at the top of the chapter, a line counts the passages you edited, with **Show all changes**. To go back further, use **More** → **Earlier versions** in the Reader."
+        },
+        {
+          "id": "move-delete-passages",
+          "question": "How do I move or delete a passage?",
+          "answer": "In the Reader, choose **More** (`···`) → **Edit this chapter**. Then either:\n\n1. **Drag** a passage by the dotted grip at its left to a new place, or onto the bin that appears in the editor bar to delete it.\n2. **Cut** it with the scissors in the right-hand column (or Cmd+X on a Mac, Ctrl+X elsewhere), then choose **Paste here** where it should go. A cut passage you never paste is deleted when you save; **Put back** undoes the cut.\n\n**Move up** and **Move down** beside each passage do the same from the keyboard. Highlights move with their paragraph."
+        },
+        {
+          "id": "highlights-notes",
+          "question": "How do I highlight text and add notes?",
+          "answer": "Select words in the Lens Reading, while reading or while editing: drag across them (or use Shift with the arrow keys) and the Highlight card appears. Pick one of five colours and a typeface (reading, italic, sans, display or monospace), choose how far it reaches (**Exact**, **Words**, **Sentence** or **Paragraph**), and add a note if you like.\n\nWhile editing, a click on a passage opens it for typing and a drag across its words highlights them. A passage you changed or added can be highlighted once you save.\n\nClick a highlight to change or delete it. **Change words** widens or narrows it: Shift-click, or Shift with the arrow keys, then **Use these words**. Its colour and note stay.\n\n**Notes** in the Reader's top row lists your highlights and notes for **This chapter** or the **Whole book**; choose one to jump to it.\n\nIf the words of a highlight are edited away or the chapter is compressed again, the highlight is kept and listed under \"Couldn't find in the current text\", with **Copy** and **Delete**; it is never deleted on its own. Highlights travel to the tablet and phone reader (read-only) and into Markdown, PDF and EPUB exports."
+        }
+      ]
+    },
+    {
+      "id": "library-sharing",
+      "label": "Library and books",
+      "icon": "Folder",
+      "description": "The Library, a book's page, writing more chapters, costs, folders, deleting, sending and exporting.",
+      "items": [
+        {
+          "id": "library-overview",
+          "question": "What is in the Library?",
+          "answer": "The Library lists every book on this computer.\n\n- **Continue reading** at the top reopens the chapter you were last in.\n- The row below holds the search box (title, author, description), **Show** (All books, Novels, Web and articles, Documents), the folder filter once you have folders, and **More library options** (`···`): **Select books**, **Covers** or **List**, and **Filter by tag**.\n- Each book's cover has a thin progress line and words such as \"4 of 8 chapters read\" or \"3 of 9 chapters ready\". \"Original only\" means it has no Lens Reading yet.\n\nWhen a search or filter hides books, a line says how many, with **Show all books**. When the Library is empty, it says where your books are instead: items kept in Research only (with their original text) and books listed under **Archived books** at the foot of the Library.\n\n**Select books** puts a check on each book: click to pick, Shift-click for a range. The bar then offers **Send to tablet or phone**, **Export to DunneNote**, **Export…**, **Move to folder…** and **Delete selected**. **Done selecting** ends it."
+        },
+        {
+          "id": "book-page",
+          "question": "What is on a book's page?",
+          "answer": "Open a book from the Library or the sidebar's **Recent books**.\n\n- One main button: **Start reading**, or **Continue: chapter N**.\n- **Compress next N** while chapters are left to write (see \"How do I get the rest of the chapters written?\").\n- **Original text**: the book word for word, in Research.\n- **Share and export** (once there is a Lens Reading): **Send to tablet or phone…**, **Export to DunneNote**, **Export Lens Reading…**.\n- `···` (More for this book): **Rename…** (changes the title only; the synopsis and chapters keep their words), **Move to a folder…**, **Write a synopsis** (or **Write the synopsis again**), **Check sources again** (checks chapters without links; for chapters checked before, it also compares each paragraph with source passages an earlier check left out, and links each sentence to its own source. Good links stay, a weak one can give way to a better one, and the text never changes; chapters you have edited are left as they are), **Compress failed chapters again** (only after a failure), **Attach a source…** (dossiers only) and **Delete…**.\n- **Synopsis**: a short overview of the whole book, written from the original and labelled as derived text. At the foot of this card, **License** names the license the source came with, if the file gives one; click the name to read the license as it stands in the file.\n- **About this book**: details guessed from the text (author, publisher, year, language) and the Lens Reading's length.\n- **Lens chapters**: each chapter with when you last read it. **Filter chapters…** finds one by name.\n- **Search index**: whether the original text is indexed, so its passages can be searched and traced.\n- **Distilled version** (below Search index): **Distill the book** writes the main points of every chapter as short facts. See \"What is the distilled version?\"\n- **Glossary** (below Distilled version, when the book has any): the abbreviations the book spells out and uses more than four times, with their full names. Choose a full name to see where the original gives it. If the book uses one abbreviation for two things, both are listed.\n- **Names** (below Glossary, when the book has any): the people, organizations, places, laws and works the chapters tell about, each with a short description derived from the book. Choose a description to see what the original says. In a longer list you can search, or show one kind only, such as people. Chapters compressed with an earlier version add theirs when you compress them again. **Collect names** in this card adds the names the book only mentions in passing: the language model sorts them out of the book's capitalised phrases, in the background, so a wrong one can appear. **Stop** keeps what was found, and **Collect the rest** goes on from there. Your chapters do not change. Turn off **Only mentioned** to hide these names.\n- **References** (below Names, when the book cites any): the works, laws and court cases the book itself cites. Choose a number after **Cited** to see where the original cites one, or **In the book's list** to see the entry itself; other links open web pages the book gives. In a longer list you can search, or show only works or only laws and court cases. An entry that cannot be split into author and title with certainty is shown as the book prints it. Nothing is looked up online. **Export**, at the top right of this card, saves the references it shows to Downloads: **Markdown** is a list to read or paste, **BibTeX** is for Zotero, JabRef or LaTeX. Search or filter first to save only some of them. In BibTeX, authors that cannot be told apart with certainty stay together as printed."
+        },
+        {
+          "id": "compress-chapters",
+          "question": "How do I get the rest of the chapters written?",
+          "answer": "An import writes the first three chapters. For the rest, on the book's page:\n\n- **Compress next N** writes the next few chapters, in order. The arrow beside it chooses 1, 3, 5, 10 or **All remaining**.\n- In **Lens chapters**, the line \"N more chapters waiting to be compressed\" has **Compress now**, which writes every waiting chapter in the background.\n- In the Reader, a chapter not written yet offers **Compress the next chapter**.\n\n**Stop** finishes the chapters being written now and leaves the rest. It all runs in the background, so you can keep reading; while **All remaining** or **Compress now** runs, the sidebar shows \"Compressing 2 of 5 chapters\" and how long is likely left.\n\nThe menu says how long each choice will likely take (\"about 6 min\"). The times are measured from chapters already compressed with the same language model on this computer, so they fit your model and hardware. Until some have been compressed, and after you change the model, the menu shows no times; the note at the bottom of the menu says what they are based on.\n\nIf a chapter fails (for example the language model timed out), it says **Failed** with **Try again**, and `···` → **Compress failed chapters again** retries them all.\n\nA text of fewer than 75 words is too short to compress, and DunneLens says so when you try. You can still read it in Research."
+        },
+        {
+          "id": "costs",
+          "question": "How much does a Lens Reading cost?",
+          "answer": "With a local model, nothing. With OpenRouter you pay OpenRouter for the tokens the model reads and writes, at the price of the model you chose. Compressing a chapter reads its source text and writes a shorter one, then asks a few short questions to check it.\n\n**What a book has cost so far** is on its page, under **About this book**, in the **Compression** row: the tokens the model read and wrote for that book, and with OpenRouter the price OpenRouter reported for them (for example *$0.42 (310,000 tokens via OpenRouter)*). With a local model the row says *no cost*. It counts every request made for the book: compressing chapters, the outline, the synopsis, sorting sections and checking sources. The row appears after the first request. OpenRouter's activity page lists every request too.\n\nTo keep costs down: compress chapters as you need them rather than all at once, pick an inexpensive model in [Settings → Language model](/settings/language-model), and set a spending limit on your OpenRouter key."
+        },
+        {
+          "id": "folders",
+          "question": "How do I sort books into folders?",
+          "answer": "Each book can sit in one folder. Create, rename and delete folders in the sidebar's **Folders** section (**New folder**, **Manage folders**). To move books, choose **More library options** (`···`, at the right of the Library's search row) → **Select books**, pick the books, then **Move to folder…**. For one book, use **Move to a folder…** in the `···` menu on the book's page. The Library's folder filter is remembered. Deleting a folder keeps its books."
+        },
+        {
+          "id": "delete-book",
+          "question": "How do I delete a book?",
+          "answer": "On the book's page, choose `···` → **Delete…**. DunneLens asks what to delete:\n\n1. **Remove from the Library, keep the original text in Research**.\n2. **Remove from the Library and delete the original text** (the usual choice).\n3. **Delete the original text only, keep the Lens Reading**. Without the original, the Lens Reading can no longer link sentences to their source, and it cannot be made again.\n\nExcept for the first, you confirm by typing the book's title exactly. Deleting cannot be undone.\n\n**Archived books.** After choice 2, the book's text is gone but its history is kept (its title, reading progress and chapter names). Such books are listed at the foot of the Library under **Archived books**; click it to unfold the list. **Delete everything…** beside a book removes that history too (type the title to confirm). The record of what the language model cost is kept, without the book.\n\nTo delete several books, choose **More library options** (`···`) → **Select books** in the Library, pick them, then **Delete selected**."
+        },
+        {
+          "id": "send-to-device",
+          "question": "How do I read a book on a tablet or phone?",
+          "answer": "Books are made on the computer and read on the tablet or phone, in the DunneLens reader. On the book's page, choose **Share and export** → **Send to tablet or phone…**; for several books, choose **More library options** (`···`) → **Select books** in the Library, pick them, then **Send to tablet or phone**. DunneLens saves a .dunnelens file for each book, and on a Mac a share sheet then offers them all, so one AirDrop sends them. Otherwise move the files with a cloud drive or a cable. On the tablet or phone, open the file with DunneLens.\n\nBooks without a Lens Reading yet are skipped. Your edits, folders, highlights and distilled versions go with the book, and are read-only there. **Compare** shows the original text there too. It follows sentence by sentence in chapters whose sentences were matched on the computer before the book was sent, and passage by passage in the others. To match them all, choose `···` → **Check sources again** on the book's page, then send the book again. In a book sent by an earlier version of DunneLens, Compare cannot mark the passages a chapter does not link to; send the book again to see them. The reader only reads: it has no Import or Research list and cannot compress, so a chapter not yet compressed on the computer says to compress it there and send the book again."
+        },
+        {
+          "id": "export-lens",
+          "question": "How do I export the Lens Reading as Markdown, PDF or EPUB?",
+          "answer": "On the book's page, choose **Share and export** → **Export Lens Reading…**; for several books, choose **More library options** (`···`) → **Select books** in the Library, pick them, then **Export…**. Pick the file type and DunneLens saves it to your Downloads folder:\n\n- **Markdown**: plain text with headings, for notes apps and editors.\n- **PDF**: laid out for reading or printing, with a bookmark for each chapter.\n- **EPUB**: an e-book for Apple Books, Kobo and other e-readers.\n\n**Include the original text** (on by default) adds the book's original text after the Lens Reading, and each Source link opens the paragraph a passage came from. Off, each passage names its chapter and paragraph instead. **Include highlights and notes** (on by default) adds yours. **Include the distilled version** (off by default) puts the short facts before the Lens Reading, each with a link to the paragraph it came from; only chapters you have distilled have them.\n\nEvery file opens with a notice that it is derived text, and a † marks each sentence with no source. A passage you edited ends in \"(edited)\", with the words you added or changed underlined. Chapter titles keep their italics and bold, and in the PDF and EPUB a formula in a title is written in ordinary characters, such as L₂ or R²."
+        },
+        {
+          "id": "export-dunnenote",
+          "question": "How do I open a book in DunneNote?",
+          "answer": "On the book's page, choose **Share and export** → **Export to DunneNote**. DunneLens saves a notebook to your Downloads folder, named after the book. In DunneNote, choose Open notebook… and pick it (on a Mac it shows as a folder). It has two sections: Lens Reading, with a page per chapter, and Original text, the book as you imported it. After each passage of the Lens Reading, a Source link opens the chapter it came from, and names the paragraph and its first words so you can find it. Muted text has no source. The notebook is a copy: changes you make in DunneNote stay there, and exporting again makes a new notebook rather than replacing the old one. Open an export in DunneNote soon after making it: DunneNote opens notebooks from its own and the previous one or two versions of its format, so a much later DunneNote may need an older notebook converted first."
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "label": "Importing",
+      "icon": "Upload",
+      "description": "Files, web pages, pasted text, size limits, scanned pages and the import queue.",
+      "items": [
+        {
+          "id": "first-import",
+          "question": "How do I import a book?",
+          "answer": "Choose **Import** (tray icon) at the right of the top band, or **Import** in the sidebar. The Import page has four tabs:\n\n- **File**: **Choose files…**, or drag files onto the page. You can add several at once.\n- **Web page**: search a library of free sources, or fetch a page by its address.\n- **Pasted text**: paste notes, transcripts or excerpts.\n- **Queue**: everything waiting, running and finished.\n\nImports run one after another in the background, so you can keep reading while they finish; the sidebar shows what is running.\n\nIf you import a file DunneLens already has (it compares contents, not names), a dialog, **Book already in your library**, asks whether to **Replace** it or **Cancel**. Replace imports the file again; when the new copy is ready, the old copy and its Lens Reading are deleted, and if the import fails or you cancel it the old copy stays. The dialog says what else goes with the old copy (your highlights, notes and edits), and the new copy goes into the old one's folder.\n\nIf the file is one of the sources of a dossier that holds other sources too, the dialog offers **Import as its own book** instead of Replace: it makes a separate book, and the dossier stays as it is."
+        },
+        {
+          "id": "supported-formats",
+          "question": "What file formats can I import?",
+          "answer": "You can import:\n\n- **EPUB**: e-books, with their chapters, named by the title inside the file. Poems keep their lines. The license Project Gutenberg puts around a book is kept out of the text; read it on the book's page, at the foot of the **Synopsis** card.\n- **PDF**: digital and scanned documents. Paragraphs are put back together across lines, columns and pages; only running heads and page numbers are left out. Figures are shown in the original text; **Show the words in the figure**, below one, lists the words inside it. If pages are pictures without text, or anything else did not arrive, the **Import** line in the book's details says so. A character the PDF does not identify shows as ⟨?⟩; the **Import** row under **About this book** gives the pages.\n- **DOCX and RTF**: Word and rich text documents, including text in Word's content controls (title pages, forms).\n- **Markdown and TXT**: plain text, in any common encoding (including UTF-16, Japanese, Chinese and Cyrillic).\n- **HTML**: a saved web page.\n- **Web pages**: from the **Web page** tab of Import (see \"How do I import from the web?\").\n- **Pasted text**: from the **Pasted text** tab."
+        },
+        {
+          "id": "web-discovery",
+          "question": "How do I import from the web?",
+          "answer": "On the Import page, open the **Web page** tab and choose how to find it:\n\n- **Search** looks through **arXiv**, **Open Library**, **Wikipedia** and **IETF RFCs**. Narrow it with the source buttons (Research and arXiv, Books and classics, Tech and RFCs, Reference and wikis). **Preview** shows a result; **Add** imports it. If a source does not answer, a line above the results names it: choose **Try again**, or search that site in your browser with the button beside it. Pick several and **Add N as one dossier** gathers them into a dossier.\n- **Project Gutenberg** is always searched in your browser: choose **Search Project Gutenberg** above the results, download the book there as an EPUB, and import it on the **File** tab, which keeps its chapters and license.\n- **Web address**: paste a page's address, choose **Fetch page**, check the preview, then **Add to library**.\n\nA page is read in the character encoding it declares. A page that sends nothing for 12 seconds, or has not arrived after a minute, is given up with a message saying so."
+        },
+        {
+          "id": "pasting-raw-text",
+          "question": "How do I paste text into my library?",
+          "answer": "On the Import page, open the **Pasted text** tab. It has three steps:\n\n1. **Text and details**: a **Title**, an optional **Author or source**, and the **Text** itself (at least 100 characters).\n2. **Dossier**: put it in a **New dossier** or an **Existing dossier**.\n3. **Review and add**, then **Add to library**."
+        },
+        {
+          "id": "import-size-limits",
+          "question": "What are the import size limits?",
+          "answer": "The largest file you can import is **50 MB** by default. You can raise it to **200 MB** in [Settings → Imports](/settings/imports) → **Largest file**; the new limit applies to the next file you import. Files are read in memory, so a lower limit keeps the app responsive. Pasted text can be up to 50 MB."
+        },
+        {
+          "id": "native-vs-scanned",
+          "question": "What is the difference between digital and scanned PDFs?",
+          "answer": "Digital PDFs carry their text, so they are read quickly. Scanned or image-only pages have no text layer: DunneLens recognises the text on this computer (Apple Vision on macOS, RapidOCR on Windows and Linux), which takes longer. If no text can be recovered at all, the Research view says \"No text could be extracted here\"."
+        },
+        {
+          "id": "persistent-queue",
+          "question": "How does the import queue work?",
+          "answer": "Imports run one at a time, in order, in the background, and keep running when you go to another page. The **Queue** tab on the Import page lists them under **Running now**, **Waiting** and **Finished**.\n\n- **Cancel import** stops the running one and removes the unfinished book.\n- **Move up in queue** and **Move down in queue** reorder the waiting ones.\n- **Retry** runs a failed or cancelled one again. If DunneLens was closed after the book's text was saved, it goes on from there and keeps the chapters already written. If a source going into a dossier was already added when you cancelled, the dossier keeps it and **Retry** does not add it twice. **Open book** opens a finished one.\n- **Sources incomplete** on a finished import means some chapters have no source links yet. You can read the book; DunneLens checks them again when it next starts, or choose **Check sources again** on the book's page.\n- **Show log** shows what the running import did last.\n- **Clear finished** tidies the list: it removes imports that are done or cancelled, and keeps failed ones so you can still choose **Retry**.\n\nTo run two at once, turn on **Make two Lens Readings at once** in [Settings → Performance](/settings/performance)."
+        },
+        {
+          "id": "duplicate-import",
+          "question": "What happens if I import the same file twice?",
+          "answer": "DunneLens recognises a file it already has by its contents, not its name, and asks whether to replace the old version or cancel. Replacing imports the file again and removes the old book and its Lens Reading only once the new copy is ready, so a failed or cancelled import keeps the old one. The dialog lists the highlights, notes and edits that go with the old copy; the new copy keeps its folder. A file that is one of several sources in a dossier is never replaced: you can import it as its own book, and the dossier stays."
+        },
+        {
+          "id": "maths-in-text",
+          "question": "Are formulas kept intact?",
+          "answer": "Yes. Maths written as LaTeX (`$…$`, `$$…$$`, `\\(…\\)` or `\\[…\\]`) in imported text, such as Markdown or plain text, reaches the Lens Reading whole and is typeset there. It is never cut in half, reworded or turned into plain symbols. A dollar amount like \"$5 and $10\" is read as money, not maths; write `\\$` to make sure."
+        },
+        {
+          "id": "pdf-tables",
+          "question": "Are tables in a PDF kept as tables?",
+          "answer": "Tables drawn with lines or cell borders are. [Settings → Imports](/settings/imports) → **Find tables in PDFs** (on by default) finds them when a PDF is imported. A table with lines only at its top and bottom, or only under its headings (a financial statement), is found too, when its columns are clear; if they are in doubt, it stays as text. A table without ruled lines stays as text, because guessing its columns would too often make false tables.\n\nIn the Research view each found table is marked **Detected table**; **Show as text** beside the badge shows the page's own lines."
+        },
+        {
+          "id": "pdf-formulas",
+          "question": "How are formulas in a PDF read?",
+          "answer": "A PDF stores formulas as scattered symbols, not as maths. [Settings → Imports](/settings/imports) → **Read formulas in PDFs** reads each page's formulas as LaTeX the next time you import a PDF. It is off by default because it is slow (several seconds a page) and often wrong on tables and diagrams.\n\nThe Lens Reading then gets them as typeset formulas. The original text is never changed: in the Research view, **Show typeset formulas** lays them over the page's text, marked with a dotted underline (see Reading → \"What is the Research view?\")."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research and dossiers",
+      "icon": "FileText",
+      "description": "The Research list, dossiers, and working across sources.",
+      "items": [
+        {
+          "id": "research-list",
+          "question": "What is the Research page?",
+          "answer": "**Research** in the sidebar lists every source you have imported, kept as the original text: **Dossiers** first, then single **Sources**. Search by title, author or site, and filter by format (PDF, EPUB, Web, Pasted or text) or type (Dossiers, Single sources). A source without a Lens Reading says \"No Lens Reading yet\"; open it and choose **Make the Lens Reading**.\n\nWhen Research is empty, it says where your books are instead: books in the Library whose original text was deleted, and books listed under **Archived books** at the foot of the Library."
+        },
+        {
+          "id": "what-are-dossiers",
+          "question": "What is a dossier?",
+          "answer": "A dossier gathers several sources on one topic, such as papers, web articles and pasted notes, into one book with one Lens Reading. Each source stays word for word in the Research view, and each Lens sentence links to the source it came from.\n\nTo start one:\n\n- on the Import page, **Pasted text** → choose **New dossier** in step 2; or\n- on the **Web page** tab, pick several search results and choose **Add N as one dossier**.\n\nTo add to it later, open the dossier in Research and choose **Add a source** (a file, a web page or pasted text), or use `···` → **Attach a source…** on its book page. The new source joins the dossier's original text and is indexed in the background.\n\n**Bringing a later source into the Lens Reading.** Once the dossier has a Lens Reading, a new source isn't written into it until you choose. When the source is ready, a notice says which sources aren't in the Lens Reading yet, on the dossier's page in Research and above the chapter list on the Lens Reading's book page. **Add chapters for it** plans chapters from the new source alone, adds them after the last chapter and writes the first three (the rest with **Compress next**); nothing already written changes. If what you added is too short for that (fewer than 75 words in all), the notice says so and offers only **Re-make the whole reading…**. **Re-make the whole reading…** plans and writes every chapter again from all the sources, which takes about as long and costs about as much as the first time; if you have edited chapters, it asks before replacing your edits (they stay in each chapter's **Earlier versions**, in the Reader's **More** menu). **Compress failed chapters again**, in the book page's `···` menu, also plans every chapter again from all the sources, so it brings new sources in too."
+        },
+        {
+          "id": "cross-referencing",
+          "question": "How do I move between the Lens Reading and its sources?",
+          "answer": "From the Lens Reading: point at a paragraph, and a sentence's **Source** chip → **Open in original text** opens the source beside or below the Lens Reading, at that passage, highlighted. **Compare** in the Reader's top row opens it at the paragraph you are reading. In a dossier, this opens whichever source the sentence came from.\n\nFrom the original: select words in a paragraph and choose **Add to Lens Reading** to quote them in the Lens chapter written from that part, linked back to the paragraph. **Open the Lens chapter** then takes you there."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "icon": "Sliders",
+      "description": "The language model, looks, sounds, accessibility, and starting over.",
+      "items": [
+        {
+          "id": "settings-overview",
+          "question": "What is in Settings?",
+          "answer": "Open **Settings** at the bottom of the sidebar. There is one category per page, and changes apply as soon as you make them; the header says \"Saved\". The one exception is the language model, which you save with **Save connection**.\n\n- **Appearance**: look, contrast, text size, motion.\n- **Language model**: the model that writes Lens Readings.\n- **Imports**: largest file, tables and formulas in PDFs.\n- **Editing**: where copied text goes.\n- **Performance**: two imports at once, and how long search models stay loaded.\n- **Sharing computers**: turns with other programs that use the same graphics card.\n- **Models**: where the reading models are kept.\n- **Read aloud**: what a click on the text does, voice, speed and the audio cache.\n- **Sounds**: interface sounds and their volume.\n- **Accessibility**: what DunneLens guarantees, its known limits, and its keys.\n- **Privacy**: what stays on this computer.\n- **Setup and reset**: run setup again, or reset settings."
+        },
+        {
+          "id": "connect-language-model",
+          "question": "How do I connect a language model?",
+          "answer": "Open [Settings → Language model](/settings/language-model) and choose a **Provider**.\n\n**OpenRouter (cloud)** runs many models for a small charge per use:\n\n1. Get a key at [openrouter.ai/keys](https://openrouter.ai/keys). Setting a spending limit on it is a good idea.\n2. Paste it into **OpenRouter API key**. It is kept in your system keychain and sent only to OpenRouter.\n3. Under **Model**, keep the suggested model or type another OpenRouter model id.\n\n**Local** uses a model on this computer or your network: see \"How do I use a local model?\".\n\nThen choose **Test connection**. It sends one short request and says \"Connected in N ms\", or what went wrong. Nothing is saved until you choose **Save connection**."
+        },
+        {
+          "id": "switch-local-ai",
+          "question": "How do I use a local model?",
+          "answer": "To make Lens Readings with a model on your own computer, so nothing leaves it:\n\n1. Install Ollama from [ollama.com](https://ollama.com), or LM Studio from [lmstudio.ai](https://lmstudio.ai).\n2. Download a model in that program. For Ollama, for example, `ollama pull qwen2.5`.\n3. Open [Settings → Language model](/settings/language-model) and choose **Local**.\n4. Under **Program**, choose **Ollama** or **LM Studio**; that fills in the usual **Address**. If the program runs on another computer on your network, put that computer's address instead.\n5. Under **Model**, type the model's name as the program lists it.\n6. Choose **Test connection**, then **Save connection**.\n\nA local model costs nothing to run, but writes more slowly than a cloud model unless your computer has a strong graphics card. Larger models write better Lens Readings. If chapters fail with *The language model took too long to answer*, give it longer: see [How long should DunneLens wait for a local model?](/help?topic=local-model-wait).\n"
+        },
+        {
+          "id": "appearance",
+          "question": "How do I change how DunneLens looks?",
+          "answer": "[Settings → Appearance](/settings/appearance):\n\n- **Theme**: **System** (Day or Night, following your device), **Day** (paper white, deep blue ink), **Night** (deep navy with gold) or **Sepia** (warm paper and brown ink, for long reading).\n- **Contrast**: **Automatic** follows your device; **More** is a plainer look with stronger text and borders: the top band takes the page's own colour, icons are solid shapes, and whatever is selected gets a solid fill.\n- **Text size**: Standard, Large or Larger. It scales the whole window.\n- **Names in the sidebar**: off leaves a narrow strip of icons. Each shows its name when you point at it or reach it with `Tab`. Recent books and folders are then only in the Library. **Names in the sidebar with more contrast** is the same choice for when contrast is on, kept separately.\n- **Reduce motion** turns off animations and smooth scrolling. **Reduce transparency** makes the sidebar and toolbar solid.\n\nThe top band also has quick buttons for the text size and the look; each click moves to the next choice. These settings are kept on this device only.\n\n**The sidebar and the window.** Drag the sidebar's right edge to resize it; double-click the edge to hide it, and click the strip it leaves (**Library and books**) to bring it back. DunneLens first opens at about 85% of your screen; after that, it opens at the size and place you left it."
+        },
+        {
+          "id": "sounds",
+          "question": "Can I turn the sounds off?",
+          "answer": "Yes. [Settings → Sounds](/settings/sounds) → **Interface sounds** turns all of them off. **Volume** sets how loud they are (24% by default), and **Sound on theme change** plays a short motif when you switch looks. Sounds for finished tasks are held back while read aloud is speaking."
+        },
+        {
+          "id": "accessibility",
+          "question": "Does DunneLens work with a screen reader and the keyboard?",
+          "answer": "Everything can be reached with the keyboard, colour is never the only signal, and the Lens Reading and the original text are told apart in words, not only by style. Every look's contrast is checked by a test.\n\n[Settings → Accessibility](/settings/accessibility) lists what DunneLens guarantees, its known limits (for example, how screen readers read typeset maths), and every key it answers to."
+        },
+        {
+          "id": "setup-reset",
+          "question": "How do I run setup again or reset settings?",
+          "answer": "[Settings → Setup and reset](/settings/setup):\n\n- **Run setup again** shows the start page with its setup steps. Your books and settings are kept.\n- **Reset to defaults** puts the language model, imports, performance, read-aloud and sound settings back to their defaults. Your books are kept."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-memory",
+      "label": "Speed and memory",
+      "icon": "Zap",
+      "description": "How DunneLens balances memory against waiting, and the settings that let you choose.",
+      "items": [
+        {
+          "id": "model-activity",
+          "question": "How do I know when the language model is working?",
+          "answer": "Whenever DunneLens asks the language model for something, the bottom of the sidebar says so, above **Settings**, on every page. This covers imports, **Compress next N**, **Compress again**, questions and source checks. It shows:\n\n1. **Where the model runs:** \"Language model on OpenRouter\", on another computer's address, or on this computer.\n2. **What it is doing,** and for which book.\n3. **How long the request has waited,** and how many more are next in line. A busy computer can keep a request waiting for minutes; this shows that it was sent.\n\n**Source check waiting** means some chapters still need their links to the original checked, usually because DunneLens was closed before it finished. It says why they wait. DunneLens starts them by itself, about 2 minutes after it opens, when nothing else is running and the models answer.\n\n**Matching sentences** does not use the language model. DunneLens is finding the closest sentences for chapters made before **Compare** could follow sentence by sentence. It does this once, one chapter at a time, and waits while you import, compress or listen. Your text is not changed. To stop it, turn off **Settings → Performance → Match sentences in the background**.\n\nWhen the sidebar is hidden (also in a narrow window and in **Focus mode**), the same notice is in the top band, left of the text size button. Point at it to read all of it.\n\nClick the notice to open the book, or the language model's settings when it is not about one book."
+        },
+        {
+          "id": "import-progress",
+          "question": "What do the import progress and time estimate mean?",
+          "answer": "While a book imports, the Import page, the import queue and the sidebar say three things:\n\n1. **What is happening now,** in plain words: \"Indexing: batch 3 of 5\", \"Writing the Lens Reading: chapter 2 of 6 done\", \"Waiting for the language model\", or \"Waiting for a turn on\" a computer you share with other programs.\n2. **That it has not stopped:** \"active now\", or how long ago it last did something. While the language model is writing, it shows how long it has been waiting instead, because a slow model can take minutes per answer.\n3. **When it will likely finish:** \"About 4 min left, going by 6 earlier imports here\".\n\n**Where the estimate comes from.** DunneLens times each step of every import on this computer and scales those times by the size of the new book (the file for reading it, the number of words for everything after). So the estimate reflects your computer's disk, memory and language model, not an average from somewhere else. It needs at least one finished import: the first one says \"no time estimate yet\", and until the file has been read it says the estimate will follow. If a step runs longer than it usually does here, the estimate says so rather than guessing a new number.\n\n**When it goes quiet.** If nothing happens for 3 minutes, or for longer than the language model's time limit while waiting for it, a **No progress** note appears with what to check. The import may still finish; the note means it is worth a look. **Show log** on the Import page's **Queue** tab shows the last thing it did. You can cancel it and then **Retry**, which starts the import again.\n\nYou can keep reading while an import runs. One import runs at a time unless you turn on **Make two Lens Readings at once** in Settings → Performance."
+        },
+        {
+          "id": "model-memory",
+          "question": "How long should search models stay loaded?",
+          "answer": "DunneLens uses two models for search and for linking each sentence of a Lens Reading back to its source: the **search model** (BGE-M3), which indexes books and answers searches, and the **reranker**, which checks which source paragraph a sentence came from. While loaded, each takes about 1 GB of memory on Apple silicon or, on Windows, an NVIDIA graphics card, and about 2 GB when it runs on the processor.\n\n**Settings → Performance → Unload search models after** decides how long they stay loaded when nothing is using them. Unloading never changes results; it only changes how much memory DunneLens holds and how often you wait for a model to load again.\n\nThe choices:\n\n1. **Automatic (recommended).** The search model unloads after 15 minutes idle. The reranker unloads after 2 minutes on a Mac with 16 GB of memory or less, and after 10 minutes on other computers. Right for most people.\n2. **2 minutes.** Frees memory soonest. Choose it on an 8 GB computer, or if you keep other large apps open while DunneLens works. The cost: the next import, search or Lens Reading waits while the model loads again.\n3. **10 or 30 minutes.** Keeps the models through a working session, so importing several books in a row or searching often does not wait. Best with 16 GB of memory or more.\n4. **Only when DunneLens quits.** You never wait for a reload while the app is open, but about 2 GB stays in use the whole time, even while you are only reading. Only choose it with plenty of memory to spare (32 GB or more is comfortable).\n\n**How long a reload takes.** The setting shows the time measured on this computer: the typical time of its recent loads. Expect roughly 10 to 30 seconds; it is longer when the models are on an external or slow disk, or the first time after the computer starts.\n\n**When memory runs short,** the system starts compressing and swapping memory, and everything slows down, not only DunneLens. On an 8 GB Mac that once made each indexing step about 40 times slower. If DunneLens or other apps feel sluggish, choose a shorter time.\n\nRead aloud has its own switch, **Keep the voice model loaded**, in Settings → Read aloud."
+        },
+        {
+          "id": "local-model-wait",
+          "question": "How long should DunneLens wait for a local model?",
+          "answer": "A model on your own computer (Ollama, LM Studio) answers one request at a time, and writing a long chapter can take it a minute or more: the first request also waits while the program loads the model, often 10 seconds or longer. **Settings → Language model → Wait for an answer** sets how long DunneLens waits for one answer. A chapter arrives piece by piece, and the wait is for the next piece, so a long chapter may take longer in all. If nothing comes in that time, DunneLens asks once more, then marks the chapter **Failed**. It appears when **Provider** is **Local**, and is saved as soon as you choose.\n\nThe choices:\n\n1. **3 minutes (recommended).** Enough for long chapters on a computer with a graphics card that holds the whole model.\n2. **1 or 2 minutes.** Gives up sooner, so a model that has stopped responding holds up the queue for less time (up to twice this wait for a chapter, because it is asked twice). Choose it only if your model answers quickly.\n3. **5, 10 or 30 minutes.** For a model that runs partly or wholly on the processor, or a large model on a modest graphics card. Chapters fail less often, but the import takes as long as the model needs.\n\n**Signs you need longer:** chapters marked **Failed** with *The language model took too long to answer*, while **Test connection** works. Choose a longer time, then on the book's page choose `···` → **Compress failed chapters again**.\n\n**Things that slow a local model down:**\n\n- **Sharing the graphics card.** On Windows with an NVIDIA card, DunneLens's own search models (about 1 GB each) use the same card. So they take turns: DunneLens writes the chapters you asked for, has Ollama take the language model off the card, checks the sources of those chapters together, and goes on. The source links of a new chapter therefore appear a little after its text. If the language model nearly fills the card, a smaller model, or **Settings → Performance → Unload search models after → 2 minutes**, leaves more room.\n- **Other programs** using the graphics card at the same time, such as games or video tools.\n- **Make two Lens Readings at once** (Settings → Performance): with a local model the second book's requests wait behind the first's.\n\nDunneLens sends a local model one request at a time, whether it is writing a chapter, checking sources or answering a question. The wait you choose is all for that request, not time spent waiting behind another. Cloud models (OpenRouter) are not affected by this setting."
+        },
+        {
+          "id": "sharing-computers",
+          "question": "How does DunneLens share a computer with other programs?",
+          "answer": "Two programs that use one graphics card at the same time slow each other down, and one of them may fail for lack of memory. **DunneTurnstile** is a small free service that lets programs take turns. It is optional: DunneLens never needs it. If it runs on a computer DunneLens uses, DunneLens takes turns there. If not, DunneLens works as usual and you need not install anything. To use it, get it at [github.com/aacloudguy/dunneturnstile](https://github.com/aacloudguy/dunneturnstile/releases/latest).\n\n**Where to look:** **Settings → Sharing computers**. It says whether DunneTurnstile was found on **this computer** (search, source checks, scanned pages, read aloud) and on the **language model's computer**, if that is another one. A cloud model never needs a turn.\n\n**While DunneLens waits,** the bottom of the sidebar says so, above **Settings**: \"Waiting for a turn on studio, 2nd in line\". An import says the same. Waiting never counts as a time-out or in the time estimates. You can cancel an import, or stop **All remaining**, while it waits.\n\n**Length of a turn** is how long DunneLens keeps the computer before it lets the next program in. If nobody waits, it simply goes on.\n\n1. **5 minutes (recommended).** Several chapters per turn, and nobody else waits long.\n2. **2 minutes.** Fairest to others. The models are loaded again more often, so a long job takes longer while others are waiting.\n3. **10 to 30 minutes.** Fewer reloads. Choose it when your models load slowly, for example from an external disk.\n4. **60 minutes.** Only for a long job that should not be interrupted; everyone else waits up to an hour.\n\nSearches and questions ask for 2 minutes at most, so they can go sooner. They still wait if another program has the card.\n\n**If the owner of the computer stops DunneLens,** it pauses and nothing is lost. The sidebar says \"Paused on studio by its owner\". When it may go on, choose **Resume** below that notice, or in **Settings → Sharing computers**.\n\n**Asks for a code** means the other computer lets in only devices it knows. DunneLens stops there, so that it does not get in the way of another program, and the bottom of the sidebar says \"Stopped: 192.168.1.20 asks for a code\", with that computer's address. Nothing is lost. To add this computer:\n\n1. On the other computer, open DunneTurnstile's page (run `dunneturnstile open` there), choose **An app** and click **Add a device**. It shows a code of 12 digits, which works once, for 10 minutes.\n2. In DunneLens, choose **Enter the code** below the notice (or open **Settings → Sharing computers**).\n3. Type the code into **Code** and choose **Add this computer**.\n\nDunneLens then goes on by itself. It checks the code against that computer before it sends anything; if the code does not fit, it says so, and most often a digit is mistyped. For the code, the other computer gives DunneLens a token of its own. It is kept in your system keychain and sent only to that computer, over an encrypted connection. **Remove**, in the same place, forgets it.\n\n**Shows another certificate** means the other computer no longer looks like the one this computer was added to: its DunneTurnstile was set up again, or something on the network answers in its place. DunneLens sends it nothing. Ask the computer's owner, then enter a new code.\n\n**Has an older DunneTurnstile** means the other computer has a version before 0.2. Update it there; it then asks for a code. A token you saved for an earlier version no longer works, and DunneLens has removed it.\n\n**Can't give a turn** means DunneTurnstile is there, but shares less of the computer than DunneLens asks for. Its answer is shown below. DunneLens then works without turns.\n\n**Address on the language model's computer** can stay empty in most cases. Fill it in when DunneTurnstile uses another port than 7790, or when you reach the model through a tunnel.\n\nTo stop taking turns, turn off **Take turns with other programs**. DunneLens then starts at once, even while another program is using the card. Other programs see only that DunneLens is at work, never the title of a book."
+        },
+        {
+          "id": "model-folder",
+          "question": "Where are the reading models kept, and can I move them?",
+          "answer": "DunneLens reads with three models it downloads once: the **search model** (BGE-M3), the **reranker** and the **voice** for read aloud. Together they take about **5 GB**. By default they sit in DunneLens's own folder, on the same disk as your library.\n\n**Settings → Models → Model folder** shows where they are and lets you keep them somewhere else, for example on an external disk when your Mac's own disk is nearly full.\n\n1. Choose **Choose…** and pick a folder. If the folder is empty, or already holds DunneLens models, the models go straight into it; otherwise DunneLens makes a folder called **DunneLens Models** inside it, so they never mix with your own files.\n2. DunneLens **moves** the models already downloaded: it copies them, checks the copy is complete, and only then deletes the old copies. A progress bar shows how far it has got; keep DunneLens open until it finishes. If the copy fails, nothing is deleted and DunneLens keeps the old folder. While a model is downloading, the folder can't be changed: wait for the download to finish, or stop it, first. After a change, new downloads wait until DunneLens restarts.\n3. Choose **Restart now**. DunneLens starts again and reads the models from the new folder. The first time each model loads from there takes a little longer, because DunneLens checks the copy against its pinned fingerprints once.\n\n**Use default** moves the models back to DunneLens's own folder.\n\n**Before the first download** you can choose the folder on the start page too (*Choose a folder…* under the model list), so the models never land on a disk that is nearly full.\n\n**If the disk is not connected** when DunneLens starts, it says so and waits: connect the disk and choose **Try Again**, choose another folder, or choose **Use Default Folder**. It never downloads the models again without asking, so a missing disk cannot quietly fill your Mac's own disk.\n\n**Speed.** Models load from the folder each time they are needed (see *How long should search models stay loaded?*). A fast external SSD is fine; a slow USB stick or network drive makes each load take longer.\n\n**For developers:** when the environment variable `DUNNELENS_MODEL_DIR` is set, it decides the folder and this setting cannot change it."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "label": "Troubleshooting",
+      "icon": "AlertCircle",
+      "description": "Downloads, slow imports, a language model that does not answer, read aloud, and start-up problems.",
+      "items": [
+        {
+          "id": "model-download",
+          "question": "The model download fails or will not start",
+          "answer": "The start page says what is wrong:\n\n- **No internet connection**: the one-time download needs one. Connect, then choose **Check again**.\n- **Not enough disk space**: the models need about 5 GB. Free some space, or choose **Choose a folder…** to put them on another disk.\n- **The download stopped**: choose **Try the download again**. Models already installed stay installed.\n\nEvery file is checked against a fixed fingerprint, and a file that does not match is never used."
+        },
+        {
+          "id": "slow-pdf-parsing",
+          "question": "Why is my PDF taking a long time?",
+          "answer": "How long a PDF takes depends on what is in it:\n\n- Scanned pages and full-page images need text recognition, page by page.\n- **Read formulas in PDFs**, when on, adds several seconds a page.\n- Long, dense documents have many passages to index.\n- Writing the Lens Reading waits on the language model; a local model on a computer without a strong graphics card is slow.\n\nThe Import page names the step running now, so you can see which of these it is."
+        },
+        {
+          "id": "ai-provider-offline",
+          "question": "What if the language model does not answer?",
+          "answer": "Open [Settings → Language model](/settings/language-model) and choose **Test connection**. It says what went wrong. Then:\n\n- **Ollama or LM Studio**: make sure the program is running and the model is downloaded in it, and that **Model** matches its name exactly.\n- **The language model took too long to answer**: the model works but needed longer than DunneLens waits. Choose a longer **Wait for an answer** in the same place; see [How long should DunneLens wait for a local model?](/help?topic=local-model-wait).\n- **OpenRouter**: make sure your key has credit and your network allows connections to openrouter.ai.\n\nChapters that failed say **Failed** on the book's page; once the model answers, choose `···` → **Compress failed chapters again**."
+        },
+        {
+          "id": "stalled-queue",
+          "question": "What if an import seems stuck?",
+          "answer": "Open the **Queue** tab on the Import page and choose **Show log** to see the last thing it did. If it is waiting for the language model, check the model (see \"What if the language model does not answer?\"). You can **Cancel import** and then **Retry**, which starts the import again. Other books already in your library are not affected."
+        },
+        {
+          "id": "ebook-text-missing",
+          "question": "Part of an e-book is missing from the original text",
+          "answer": "Versions up to 1.1.2 left out text that some e-books place outside ordinary paragraphs, most often poems. Import the same file again (**Import** → **File**) and choose **Replace**. This deletes the old copy with its Lens Reading, highlights, notes and edits; the dialog says what goes.\n\nIf DunneLens still cannot read some of the text, the book's page says how much, under **About this book** in the **Import** row."
+        },
+        {
+          "id": "no-text-extracted",
+          "question": "The original text is empty: \"No text could be extracted here\"",
+          "answer": "DunneLens could not recover any text from that part of the file. This happens with scanned pages too faint to recognise, protected PDFs, or files that hold only pictures. Try another copy of the file (an EPUB, or a PDF with a text layer). To remove the empty book, choose `···` → **Delete…** on its page."
+        },
+        {
+          "id": "read-aloud-problems",
+          "question": "Read aloud does not start",
+          "answer": "- **\"The voice model is not installed.\"**: choose **Open Settings**, or see Settings → Models; the voice is one of the reading models.\n- **No Listen button**: [Settings → Read aloud](/settings/read-aloud) → **Read aloud** is off.\n- **A pause before the first sentence**: the voice model loads when first needed, which takes a second or two, or a minute or more when the models are on a slow external disk. DunneLens waits for it; the read-aloud bar shows how long it has taken and about how long is left on this computer. **Keep the voice model loaded** removes the wait, at the cost of memory.\n- **\"The voice took longer than 10 minutes to load\"**: the disk with the models is very slow or was disconnected. Check it, then choose **Listen** again.\n- **\"The speech service stopped answering\"**: the helper that runs the voice did not answer for two minutes. Quit DunneLens and open it again, then choose **Listen**.\n- **\"Read aloud stopped\"** with another message: choose **Listen** again; if it repeats, restart DunneLens."
+        },
+        {
+          "id": "sidecar-health",
+          "question": "DunneLens does not finish starting",
+          "answer": "While DunneLens starts, its splash screen lists each start-up stage (the library service, the helper that runs the models) and says which one failed. Quit DunneLens (close the splash screen, or press ⌘Q on a Mac) and open it again. On Windows the first launch also unpacks DunneLens's helper programs, which takes a few minutes. If the same stage fails again:\n\n- if the models are on an external disk, make sure it is connected;\n- make sure the disk holding your library is not full;\n- restart the computer, in case an earlier copy of DunneLens is still running."
+        }
+      ]
+    }
+  ]
+}

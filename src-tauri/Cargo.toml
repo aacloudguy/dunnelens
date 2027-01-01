@@ -1,0 +1,67 @@
+[package]
+name = "dunnelens"
+version = "1.2.0"
+description = "DunneLens - Local-first neural reading library"
+edition = "2021"
+# 1.89: std::fs::File::lock / try_lock (cross-process extraction lock)
+rust-version = "1.89"
+license = "AGPL-3.0-only"
+
+[lib]
+name = "dunnelens_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+chrono = "0.4"
+sevenz-rust = "0.6"
+sha2 = "0.10"
+getrandom = "0.3"
+tauri-plugin-dialog = "2"
+# .dunnelens bundles (Phase 5.1/5.2): read and verified by bundle_store on every platform.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# The tablet/phone reader only: request bodies cross the Android IPC base64-encoded (mobile/mod.rs).
+[target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
+base64 = "0.22"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# Desktop only: the supervisor, single instance and the keychain bridge do not exist on iOS/Android.
+[target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+tauri-plugin-single-instance = "2"
+# OS secret store for API keys: macOS Keychain, Windows Credential Manager,
+# Secret Service (D-Bus) on Linux.
+keyring = { version = "3.6.3", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+window-vibrancy = "0.8.1"
+
+# The share picker after "Send to tablet or phone", "Show in Finder" through NSWorkspace,
+# which works inside the App Sandbox (spawning
+# `open -R` does not), and the model folder's security-scoped bookmark (model_folder.rs).
+# Same versions window-vibrancy already pulls in.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSData", "NSError", "NSGeometry", "NSString", "NSURL"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSSharingService", "NSView", "NSWindow", "NSWorkspace"] }
+
+[features]
+# Mac App Store build (scripts/build/build.mjs --mas): App Sandbox, no private macOS API,
+# so the window is opaque and the sidebar paints its solid token colour.
+mas = []

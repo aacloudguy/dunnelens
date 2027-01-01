@@ -1,0 +1,81 @@
+---
+title: Lens Reading and the original text
+description: The original text, the Lens Reading and the Distilled version, how they link, and how DunneLens marks anything that is not plainly sourced.
+group: Concepts
+order: 30
+status: shipped
+kind: guide
+---
+
+Every book you import is kept in two forms, and DunneLens never lets one pass for the other.
+
+## The original text
+
+The text, headings, tables and pages recovered from your file, **word for word**. DunneLens
+never changes it. You read it in the **Research view**, whose top bar says
+**Original text · word for word, never changed**.
+
+## The Lens Reading
+
+The compressed version, written by a language model from the original, chapter by chapter.
+It has no word limit: a chapter full of definitions and facts stays long, a wordy one becomes
+short. In a novel, what happens and why decides what stays. You read it in the **Reader**, where the label above each
+chapter title says **Lens Reading**, with its word count and reading time. Click the label
+for a short explanation.
+
+After an import, the first three Lens chapters are written. The rest are written when you
+ask, so you only pay (in money or in waiting) for what you read. See
+[Library and books](/docs/dunnelens/library-and-books#writing-more-chapters).
+
+## The Distilled version
+
+A second, shorter level, for when you want only the main points. The language model writes it from
+the Lens Reading, as short facts grouped by topic, at most half as long. You read it in the
+**Reader**, under **Distilled**.
+
+| | Original text | Lens Reading | Distilled version |
+| :--- | :--- | :--- | :--- |
+| What it is | The book, word for word | A compressed version, in full sentences | The main points, as short facts |
+| Made from | Your file | The original text | The Lens Reading |
+| Length | All of it | No limit; it depends on the chapter | At most half of the Lens Reading |
+| Made when | You import the book | On import (three chapters), then when you ask | Only when you ask |
+| Leads back to | | The original, by **Source** links | The Lens Reading, by choosing a fact |
+
+The Lens Reading aims to lose as little as possible. The Distilled version leaves things out on
+purpose, and can drop a condition such as "unless". Use it to preview or revise a chapter, not in
+place of reading it. See [Distilled version](/docs/dunnelens/reading#distilled-version).
+
+## How they link
+
+Point at a paragraph of a Lens Reading, or move to it with Tab, and **Source** chips appear
+after its sentences. Each opens a card, **From the original text**, quoting the passage the
+sentence came from, with its section (and page, for a PDF).
+**Open in original text** shows it beside or below the Lens Reading, highlighted.
+
+The links are made after each chapter is written: DunneLens finds the passages each sentence
+could have come from, then a second model checks which one really supports it. Both models run
+on your computer.
+
+A fact in the Distilled version leads to the sentences of the Lens Reading it was made from, and
+their **Source** chips lead on to the original.
+
+## What is marked, and why
+
+DunneLens marks every passage that is not plainly "written by DunneLens from a checked source":
+
+| You see | It means |
+| :--- | :--- |
+| Muted text with a dotted underline, **No source paragraph** | The sentence could not be traced to a paragraph of the original. Read it with care. |
+| **Sources not checked yet.** | The chapter's links have not been checked. Just after a chapter is written this is normal; if the check failed, DunneLens tries again when it next starts; to do it now, on the book's page, choose **···** then **Check sources again**. |
+| **Source check incomplete** | Possible sources were found, but none was confirmed. |
+| Wavy underline, **Check the figure in the underlined sentence** | A figure did not agree with the original when the chapter was written, and writing the sentence again did not fix it. A sentence with three or more figures is checked figure by figure. The original's own words, or the figure in its table, are shown under the paragraph when they were found. DunneLens can miss a wrong figure, so open the **Source** of any figure that matters. |
+| **Fallback text** or **Structured extract** under the Lens Reading label | An earlier version made this chapter when the model failed: it repeats or extracts the source. **More** then **Compress again…** writes it properly. |
+| **Shorter than it should be** under the Lens Reading label | The model wrote very little, then stopped answering when asked for more, so its short draft is kept. **More** then **Compress again…** tries again. |
+| **Longer than usual** under the Lens Reading label | An earlier version, which had a word limit, wrote this chapter. Nothing is wrong with the text. |
+| **Failed**, with a reason | The language model did not answer, so nothing was written. Choose **Try compressing again** once the model works. |
+| **Edited by you**, **Your words**, **Quoted from the original** | Who wrote a passage. See [Your Lens Reading](/docs/dunnelens/your-lens-reading). |
+| **Not linked from this chapter**, in the original beside the Lens Reading | The chapter was written from this passage, but no sentence links to it. See [Compare with the original](/docs/dunnelens/reading#compare-with-the-original). |
+| **Detected table** | A table DunneLens arranged from a PDF's lines. **Show as text** shows the page's own lines. |
+
+Exports carry the same rule: every exported file says it is derived text, and a † marks each
+sentence with no source.

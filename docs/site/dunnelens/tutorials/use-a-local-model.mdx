@@ -1,0 +1,84 @@
+---
+title: Use a local model
+description: Install Ollama, download a model, and connect DunneLens to it, so nothing you read leaves your computer.
+group: Tutorials
+order: 320
+status: shipped
+kind: tutorial
+duration: 15 min
+level: Intermediate
+---
+
+DunneLens can write Lens Readings with a language model that runs on your own computer, or on
+another computer on your network. Nothing you import is then sent anywhere, and there is
+nothing to pay. In this tutorial you'll set up Ollama and connect DunneLens to it.
+
+## You'll need
+
+- A computer with at least 16 GB of memory, ideally Apple silicon or an NVIDIA graphics card.
+  Smaller computers work, slowly, with small models.
+- Several GB of disk space for the model.
+
+## Install Ollama and a model
+
+<Steps>
+
+1. Download Ollama from [ollama.com](https://ollama.com) and install it. It runs in the
+   background.
+2. Open a terminal and download a model, for example:
+
+   ```bash
+   ollama pull qwen2.5
+   ```
+
+   Larger models write better Lens Readings but need more memory and time.
+3. Check it runs: `ollama run qwen2.5 "Say hello"` should answer.
+
+</Steps>
+
+<Callout type="tip">
+LM Studio works the same way. Load a model in LM Studio and start its local server, then choose
+**LM Studio** in the steps below.
+</Callout>
+
+## Connect DunneLens
+
+<Steps>
+
+1. In DunneLens, choose **Settings** at the bottom of the sidebar, then **Language model**.
+2. Under **Provider**, choose **Local**.
+3. Under **Program**, choose **Ollama**. This fills in the usual **Address**. If Ollama runs on
+   another computer on your network, put that computer's address instead, keeping the port and
+   `/v1`.
+4. Under **Model**, type the model's name exactly as Ollama lists it, for example `qwen2.5`.
+   `ollama list` shows the names.
+5. Choose **Test connection**. It should say "Connected in" and a time.
+6. Choose **Save connection**.
+
+</Steps>
+
+## Try it
+
+<Steps>
+
+1. Open a book and choose **Compress next N**, or import a new book.
+2. In the Reader, the new chapters say **Lens Reading** above the title, with **Source** chips
+   when you point at a paragraph. If a chapter says **Failed**, the model wasn't
+   reached: see below.
+
+</Steps>
+
+A local model is usually slower than a cloud model. The import progress shows "Waiting for the
+language model" while it writes; that is normal. The bottom of the sidebar shows every request to
+the model, with the address it went to and how long it has waited. Once a few chapters are written, the arrow
+beside **Compress next N** shows how long more chapters will likely take with this model on
+your computer.
+
+## If it doesn't connect
+
+- Make sure Ollama is running: its icon is in the menu bar or system tray.
+- Make sure **Model** matches the name in `ollama list` exactly.
+- On another computer, make sure Ollama accepts connections from your network; see Ollama's own
+  documentation.
+
+See also [Troubleshooting](/docs/dunnelens/troubleshooting#the-language-model-does-not-answer).

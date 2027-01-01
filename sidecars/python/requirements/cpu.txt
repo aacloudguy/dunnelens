@@ -1,0 +1,10 @@
+# Windows / Linux without a supported GPU.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+-r base.txt
+# Needs torch, so not in base.txt (intel-mac.txt runs Kokoro on ONNX instead).
+kokoro==0.9.4
+# OCR: PP-OCRv4 det/cls/rec as ONNX. The models ship inside this pinned wheel
+# (no runtime download); ocr/engine.py also checks their SHA-256 before loading.
+rapidocr_onnxruntime==1.4.4
+onnxruntime==1.32.0

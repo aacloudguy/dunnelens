@@ -1,0 +1,30 @@
+/* Semantic utility aliases mapping to design tokens (fonts come from tailwind.config.js fontFamily). */
+@layer utilities {
+  .bg-app { background-color: rgb(var(--bg)); }
+  .text-muted { color: rgb(var(--ink-muted)); }
+  .text-faint { color: rgb(var(--ink-light)); }
+
+  .bg-accent-2          { background-color: rgb(var(--accent-2, var(--accent))); }
+  .bg-accent-3          { background-color: rgb(var(--accent-3, var(--accent))); }
+  .bg-accent-4          { background-color: rgb(var(--accent-4, var(--accent))); }
+  .bg-accent-2-soft     { background-color: rgb(var(--accent-2, var(--accent)) / 0.15); }
+  .bg-accent-3-soft     { background-color: rgb(var(--accent-3, var(--accent)) / 0.15); }
+  .bg-accent-4-soft     { background-color: rgb(var(--accent-4, var(--accent)) / 0.15); }
+  .text-accent-2        { color: rgb(var(--accent-2, var(--accent))); }
+  .text-accent-3        { color: rgb(var(--accent-3, var(--accent))); }
+  .text-accent-4        { color: rgb(var(--accent-4, var(--accent))); }
+  .border-accent-2      { border-color: rgb(var(--accent-2, var(--accent))); }
+  .border-accent-3      { border-color: rgb(var(--accent-3, var(--accent))); }
+  .border-accent-4      { border-color: rgb(var(--accent-4, var(--accent))); }
+  .border-accent-2-soft { border-color: rgb(var(--accent-2, var(--accent)) / 0.30); }
+  .border-accent-3-soft { border-color: rgb(var(--accent-3, var(--accent)) / 0.30); }
+  .border-accent-4-soft { border-color: rgb(var(--accent-4, var(--accent)) / 0.30); }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

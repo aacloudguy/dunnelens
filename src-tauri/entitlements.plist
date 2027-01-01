@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime exceptions for DunneLens and the runtimes it launches.
+  scripts/build signs the bundled `node` binary and the PyInstaller sidecar
+  with this same file; entitlements on the app do not propagate to them.
+  - allow-jit / allow-unsigned-executable-memory: V8 (Node) and PyTorch JIT.
+  - disable-library-validation: PyInstaller loads its own unsigned-by-Apple dylibs.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+</dict>
+</plist>

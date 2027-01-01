@@ -1,0 +1,15 @@
+/* Bundled fonts, served locally (the CSP allows font-src 'self' only).
+   Manrope (the UI face in every look) and Montserrat (the annotation "display" font only): SIL OFL 1.1,
+   emir's Latin subsets (assets/fonts/OFL-*.txt).
+   Literata (reading text and titles): SIL OFL 1.1, from @fontsource-variable/literata. The opsz files carry
+   both the weight and the optical-size axes, so large titles get the display cut.
+   Scripts outside these subsets (CJK, etc.) fall back to system fonts via the stacks in tokens.css. */
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+
+@font-face { font-family: 'Manrope'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/Manrope-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/fonts/Manrope-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/Manrope-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/Manrope-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/Montserrat-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/Montserrat-ExtraBold.woff2') format('woff2'); }

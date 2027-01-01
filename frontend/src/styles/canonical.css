@@ -1,0 +1,772 @@
+/* Reader prose: map @tailwindcss/typography onto theme tokens.
+   Applied as: <article class="prose prose-reader"> */
+article.prose.prose-reader {
+  --tw-prose-body: rgb(var(--ink));
+  --tw-prose-headings: rgb(var(--ink));
+  --tw-prose-lead: rgb(var(--ink-muted));
+  --tw-prose-links: rgb(var(--accent-ink));
+  --tw-prose-bold: rgb(var(--ink));
+  --tw-prose-counters: rgb(var(--ink-muted));
+  --tw-prose-bullets: rgb(var(--line-strong));
+  --tw-prose-hr: rgb(var(--line));
+  --tw-prose-quotes: rgb(var(--ink-muted));
+  --tw-prose-quote-borders: rgb(var(--line-strong));
+  --tw-prose-captions: rgb(var(--ink-light));
+  --tw-prose-code: rgb(var(--ink));
+  --tw-prose-pre-code: rgb(var(--ink));
+  --tw-prose-pre-bg: rgb(var(--subtle));
+  --tw-prose-th-borders: rgb(var(--line-strong));
+  --tw-prose-td-borders: rgb(var(--line));
+  max-width: 34em;
+  font-size: var(--reading-size, 1.125rem);
+  line-height: 1.75;
+}
+
+/* The Reader (Lens Reading and original text, marked by data-mode): reading face and a ~66
+   character measure (DunneCorp UI standard section 3). The Research view sets its own face. */
+article.prose.prose-reader[data-mode] {
+  font-family: var(--font-reading);
+  max-width: none;
+  max-inline-size: 66ch;
+}
+
+/* What the text is: "Lens Reading" (derived) or "Original text" (source). Icon plus words,
+   never colour alone (product rule). Chrome type, not reading type. Since the 2026-12 page-first
+   Reader it is one small line above the title; the label opens a popover that explains it. */
+.prose-reader .reader-kind {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  margin-block: 1.5rem 0.5rem;
+  font-family: var(--font-ui);
+  line-height: 1.4;
+}
+.prose-reader .reader-kind-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.625rem;
+  border: var(--bw) solid rgb(var(--line));
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: rgb(var(--accent-ink));
+  cursor: pointer;
+}
+.prose-reader .reader-kind-label:hover { background: rgb(var(--subtle)); }
+.prose-reader .reader-kind-label[aria-expanded='true'] { background: rgb(var(--subtle)); border-color: rgb(var(--line-strong)); }
+[data-input='touch'] .prose-reader .reader-kind-label { min-height: 2.75rem; }
+.prose-reader .reader-kind-pop {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  inset-inline-start: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 0.875rem 1rem;
+  border: var(--bw) solid rgb(var(--line-strong));
+  border-radius: 0.75rem;
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow-lg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(var(--ink));
+}
+.prose-reader .reader-edited { margin-block: 0 0.5rem; font-family: var(--font-ui); }
+article.prose.prose-reader h1.reader-title { margin-block: 0.25rem 1.5rem; font-size: 2em; }
+.prose-reader .reader-meta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: rgb(var(--ink-muted));
+}
+
+/* Reader prose stays plain: no glow or text-shadow, whatever an ancestor sets. */
+article.prose.prose-reader,
+article.prose.prose-reader * {
+  text-shadow: none !important;
+}
+
+article.prose.prose-reader :where(h1, h2, h3, h4, h5, h6) {
+  color: rgb(var(--ink));
+}
+
+/* Japanese source text: mincho fallback already in stack; give it air. */
+.prose-reader :lang(ja) { line-height: 1.85; letter-spacing: 0.01em; }
+
+/* Canonical blocks — typed objects from chapters.canonical_content and
+   representation canonicalBlocks. Wrappers carry id="blk-…" anchors. */
+.canonical-block + .canonical-block { margin-top: 1.25em; }
+
+.canonical-callout {
+  border-inline-start: 0.125rem solid rgb(var(--accent));
+  background: rgb(var(--accent-wash) / var(--accent-wash-alpha, 1));
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+  padding: 0.75em 1em;
+}
+
+.canonical-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.canonical-table th,
+.canonical-table td {
+  border: 1px solid rgb(var(--line));
+  padding: 0.5em 0.75em;
+  text-align: start;
+}
+.canonical-table th { background: rgb(var(--subtle)); font-weight: 600; }
+.canonical-table .align-center { text-align: center; }
+.canonical-table .align-right  { text-align: end; }
+
+/* Verse in the original text: one line of the poem, one line on the page. */
+.canonical-verse { white-space: pre-line; text-align: start; hyphens: manual; }
+
+/* A table found in a PDF's ruled lines (roadmap 5b): marked as DunneLens's reading. */
+.original-figure { margin: 1.5em 0; text-align: center; }
+.original-figure .canonical-detected-source { text-align: left; }
+.original-figure-picture { margin: 0 auto 0.5rem; }
+.original-figure-picture img { display: block; width: 100%; height: 100%; margin: 0; border-radius: 0.25rem; }
+.canonical-detected-table { margin: 1.25em 0; }
+.canonical-detected-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+.canonical-detected-table .canonical-table { margin: 0; }
+.canonical-detected-source {
+  white-space: pre-line;
+  border: 1px dashed rgb(var(--line));
+  border-radius: 0.375rem;
+  padding: 0.75em 1em;
+  font-size: 0.85em;
+}
+
+.canonical-code {
+  font-family: var(--font-mono);
+  background: rgb(var(--panel));
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: rgb(var(--ink));
+}
+
+/* Provenance flash — the one animation allowed inside the source pane. */
+.provenance-flash { animation: flash 1600ms cubic-bezier(0.2, 0, 0, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .provenance-flash {
+    animation: none;
+    outline: 0.125rem solid rgb(var(--accent));
+    outline-offset: 0.125rem;
+  }
+}
+
+/* First-paragraph treatment (vanilla .reader-content-body p:first-of-type).
+   Applied only to source text, never to derived text — so the two
+   representations stay distinguishable even in typography. */
+.prose-reader.source-text > p:first-of-type::first-line {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Canonical block typography — explicit so Tailwind Typography's
+   :where() selectors can't be suppressed by intermediate wrappers. */
+.prose-reader .canonical-block p {
+  margin: 1.25em 0;
+}
+.prose-reader .canonical-block h2 {
+  font-family: var(--font-reading);
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.75em 0 0.6em;
+  color: rgb(var(--ink));
+}
+.prose-reader .canonical-block h3 {
+  font-family: var(--font-reading);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.5em 0 0.5em;
+  color: rgb(var(--ink));
+}
+.prose-reader .canonical-block h4 {
+  font-family: var(--font-reading);
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 1.25em 0 0.4em;
+  color: rgb(var(--ink));
+}
+.prose-reader .canonical-block ul,
+.prose-reader .canonical-block ol {
+  margin: 1.25em 0;
+  padding-inline-start: 1.75em;
+}
+.prose-reader .canonical-block ul { list-style-type: disc; }
+.prose-reader .canonical-block ol { list-style-type: decimal; }
+.prose-reader .canonical-block li {
+  margin: 0.5em 0;
+  padding-inline-start: 0.25em;
+}
+.prose-reader .canonical-block li::marker {
+  color: rgb(var(--ink-light));
+}
+.prose-reader .canonical-block blockquote {
+  margin: 1.5em 0;
+  padding-block: 0.25em;
+  padding-inline: 1.1em 0;
+  border-inline-start: 0.1875rem solid rgb(var(--line-strong));
+  font-style: italic;
+  color: rgb(var(--ink-muted));
+}
+.prose-reader .canonical-block blockquote p {
+  margin: 0.5em 0;
+}
+.prose-reader .canonical-block hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid rgb(var(--line));
+}
+.prose-reader .canonical-block pre {
+  margin: 1.5em 0;
+  padding: 0.9em 1em;
+  background: rgb(var(--subtle));
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.375rem;
+  overflow-x: auto;
+  font-size: 0.85em;
+}
+.prose-reader .canonical-block code {
+  font-family: var(--font-mono);
+}
+/* The typography plugin writes a backtick on each side of inline code and quotation marks around
+   a block quote. Neither is in the book, and a quote often has its own: show the text as it is. */
+article.prose.prose-reader code::before,
+article.prose.prose-reader code::after,
+article.prose.prose-reader blockquote p::before,
+article.prose.prose-reader blockquote p::after {
+  content: none;
+}
+/* Inline code, in the Reader and in Research (whose blocks are not .canonical-block). */
+.prose-reader :not(pre) > code {
+  background: rgb(var(--subtle));
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+/* First child of the article: no top margin */
+.prose-reader > .canonical-block:first-of-type > :first-child {
+  margin-top: 0;
+}
+
+/* Phase 5.2 Provenance chunk highlighting */
+.chunk-highlighted {
+  background-color: rgb(var(--accent-wash) / var(--accent-wash-alpha, 0.45));
+  border-inline-start: 0.1875rem solid rgb(var(--accent));
+  padding-inline-start: 0.75rem;
+  border-start-end-radius: 0.25rem;
+  border-end-end-radius: 0.25rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.chunk-neighboring {
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+/* Phase 5.2 TTS active soft highlight */
+.reader-paragraph[data-tts-active="true"] {
+  background-color: rgb(var(--accent-wash) / 0.25);
+  border-radius: 0.25rem;
+}
+
+/* Phase 5.2.3 Paragraph-level hover scoped strictly to Smart mode (Phase 5.5e.3 reflow isolation) */
+.reader-smart .reader-paragraph {
+  contain: layout paint style;
+  transition: background-color 150ms ease;
+  border-radius: 0.25rem;
+}
+
+.reader-smart .reader-paragraph:hover {
+  background-color: rgb(var(--accent) / 0.06);
+}
+
+.reader-original .reader-paragraph:hover {
+  background-color: transparent;
+}
+
+/* Phase 5.2.3 Sentence-level highlight (gradient accent bar + wash, no per-line border duplication) */
+/* Phase 5.5e: transition background shorthand removed — it re-runs gradient every frame → garbled paint.
+   Only transition background-color and box-shadow (GPU-composited, no reflow). */
+.sentence-span {
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+  border-radius: 0.125rem;
+}
+
+/* Phase 5.5e Fix 1: padding-left removed (it caused layout-shift on hover → oscillation).
+   Left accent stripe now uses inset box-shadow: GPU-composited, zero reflow, zero layout impact.
+   background-color replaces the linear-gradient shorthand (no per-frame repaint). */
+.sentence-span.segment-highlighted,
+.sentence-span.tts-active,
+h1.display.tts-active {
+  background-color: rgb(var(--accent) / 0.10);
+  box-shadow: inset 0.1875rem 0 0 rgb(var(--accent) / 0.4);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Where read aloud will start (Settings, Read aloud: a click only marks the place). A bar in the
+   control colour before the first word and a line under it: not the wash of the sentence being
+   read. Shadows, so nothing moves and the dotted underline of a sentence with no source stays. */
+.sentence-span[data-read-start],
+h1.display[data-read-start] {
+  box-shadow: -0.1875rem 0 0 rgb(var(--focus)), 0 0.125rem 0 rgb(var(--focus));
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+}
+
+/* A click there does not act at once, so it is text, not a button. */
+article[data-click-reads='false'] :is(.sentence-span, h1.reader-title) { cursor: text; }
+
+h1.display {
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+/* Chapter and book titles in the reading face (page-first redesign, 2026-12). Literata's optical-size
+   axis gives large titles the display cut; controls around them stay in --font-ui. */
+.reader-title,
+article.prose.prose-reader h1.reader-title {
+  font-family: var(--font-title);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
+}
+
+/* Phone: a chapter title at prose display size wraps to four lines; keep it to about two. */
+@media (max-width: 639px) {
+  article.prose.prose-reader h1.display {
+    font-size: 1.625em;
+    line-height: 1.2;
+  }
+}
+
+h1.display.tts-active {
+  padding-inline: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Phase 5.3b Research Viewer paper prose and block highlight */
+.research-prose {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: inherit;
+}
+
+.research-prose p,
+.research-prose .reader-paragraph {
+  margin-bottom: 1.1em;
+}
+
+.original-piece { display: flow-root; }
+/* The chapters of one continuous text. The title is DunneLens's label, shown only where the text has none. */
+.research-prose .original-chapter-line { margin: 1.5rem 0 2rem; border: 0; border-top: 1px solid rgb(var(--line-strong)); }
+.research-prose .original-chapter-title {
+  margin: 0 0 1rem;
+  color: rgb(var(--ink-muted));
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.research-prose .original-chapter-empty { color: rgb(var(--ink-muted)); font-family: var(--font-ui); font-size: 0.875rem; }
+
+.research-block-highlighted {
+  background-color: rgb(var(--accent) / 0.14);
+  border-radius: 0.25rem;
+  transition: background-color 0.6s ease-out;
+}
+
+/* Compare: the two sentences on the reading line. A wash and a line under, never colour alone. */
+/* Distilled: the sentences the chosen fact was made from look the same. */
+.sentence-span[data-linked],
+.sentence-span[data-from-fact] {
+  background-color: rgb(var(--accent) / 0.14);
+  text-decoration: underline 0.125rem rgb(var(--accent));
+  text-underline-offset: 0.2em;
+}
+.canonical-block[data-from-fact] { outline: 2px solid rgb(var(--accent)); outline-offset: 4px; }
+::highlight(dl-source-sentence) {
+  background-color: rgb(var(--accent) / 0.14);
+  text-decoration: underline 0.125rem rgb(var(--accent));
+}
+
+/* Compare: a passage the Lens chapter does not link to. A bar and words, never colour alone. */
+.research-block-unlinked { position: relative; }
+.research-block-unlinked::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -0.875rem;
+  border-inline-start: 3px solid rgb(var(--ink-muted));
+}
+.research-prose .research-unlinked-label {
+  margin: 0 0 0.25rem;
+  color: rgb(var(--ink-muted));
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The words belong to the passage under them, a heading included. */
+.research-prose .research-unlinked-label + .research-block > :first-child { margin-top: 0; }
+
+/* Phase 5.2.3 Segment Source Chip (Phase 5.5e.3 reflow-isolated, GPU-promoted chip animation) */
+.segment-source-chip {
+  display: inline-block;
+  max-width: 0;
+  margin-inline-start: 0;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: baseline;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: rgb(var(--line));
+  background-color: rgb(var(--surface) / 0.95);
+  color: rgb(var(--ink-muted));
+  cursor: pointer;
+  user-select: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: max-width, opacity, margin-inline-start;
+  transition:
+    opacity 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin-inline-start 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    padding 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-width 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.sentence-span:hover .segment-source-chip,
+.sentence-span:focus-within .segment-source-chip,
+.sentence-span:hover + .segment-source-chip,
+.sentence-span:focus-within + .segment-source-chip,
+.segment-source-chip:hover,
+.segment-source-chip.hovered,
+.segment-source-chip.active,
+.reader-smart .reader-paragraph:hover > .segment-source-chip,
+.reader-smart .reader-paragraph[data-has-active-chip="true"] .segment-source-chip.active {
+  max-width: 6.5rem;
+  margin-inline-start: 0.375rem;
+  padding: 0 0.4375rem;
+  border-width: 1px;
+  opacity: 0.85;
+  pointer-events: auto;
+}
+
+.segment-source-chip:hover,
+.segment-source-chip.hovered {
+  color: rgb(var(--accent-ink));
+  border-color: rgb(var(--accent));
+  background-color: rgb(var(--surface));
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.segment-source-chip.active {
+  background-color: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 0 0.125rem rgb(var(--accent) / 0.3);
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+/* A Markdown image in the text: imports keep its reference, never the file (renderMarkdownInline). */
+.reader-figure-placeholder {
+  color: rgb(var(--ink-muted));
+}
+
+/* One Markdown list split into blocks (markdownParser.parseList): a nested run is indented by
+   depth, and a run that continues the list above sits close to it. */
+.prose-reader .list-depth-1 { margin-left: 1.5em; }
+.prose-reader .list-depth-2 { margin-left: 3em; }
+.prose-reader .list-depth-3 { margin-left: 4.5em; }
+.prose-reader .list-depth-4 { margin-left: 6em; }
+.prose-reader :is(ul, ol).list-continues { margin-top: 0; }
+.prose-reader :is(ul, ol):has(+ .list-continues) { margin-bottom: 0; }
+
+/* Who wrote a Lens passage (chunk 4a, docs/LENS_EDITING_AND_ANNOTATIONS.md). Each has a label in
+   words too (title and a screen-reader prefix), so the meaning is not carried by colour alone. */
+.canonical-block[data-origin='yours'] {
+  border-left: 3px solid rgb(var(--accent-2));
+  padding-left: 0.75em;
+}
+.canonical-block[data-origin='quoted'] {
+  border-left: 3px solid rgb(var(--chip-ink) / 0.6);
+  padding-left: 0.75em;
+  font-style: italic;
+}
+.canonical-block[data-origin='edited'] {
+  border-left: 3px dashed rgb(var(--warn));
+  padding-left: 0.75em;
+}
+/* What the reader changed in DunneLens's words: added words underlined in place (ins), and with
+   "Show changes" the removed ones struck through (del). Ink stays the text colour, so contrast is
+   the body text's; the mark is the underline (and the dashed rule and label), not colour alone. */
+/* A figure DunneLens could not confirm (backend figureCheck.js): the sentence and a line under it. */
+/* A typeset formula is a box of its own, which an underline around it would skip. */
+.prose-reader .figure-doubt,
+.prose-reader .figure-doubt .katex-html .base {
+  text-decoration: underline wavy 1.5px rgb(var(--warn));
+  text-underline-offset: 0.25em;
+  text-decoration-skip-ink: none;
+}
+.prose-reader .glossary-term {
+  text-decoration: none;
+  border-bottom: 1px dashed rgb(var(--ink-muted));
+  cursor: help;
+}
+.prose-reader .glossary-term:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+.glossary-pop {
+  position: fixed;
+  z-index: 60;
+  max-width: 18rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.5rem;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+}
+.prose-reader .figure-note {
+  margin: 0 0 1rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid rgb(var(--warn));
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: rgb(var(--ink));
+}
+
+.prose-reader ins.lens-ins {
+  text-decoration: underline 2px rgb(var(--warn));
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: none;
+  background: none;
+}
+.prose-reader del.lens-del {
+  color: rgb(var(--ink-muted));
+  text-decoration: line-through 1.5px;
+}
+.prose-reader .lens-diff { margin-block: 0.5em; }
+.lens-edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block: 0.125rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-style: normal;
+  color: rgb(var(--ink-muted));
+}
+
+/* Copied text beside its paragraph ("Copied text: Beside", Settings > Appearance). The Reader's
+   canvas is a size container (.reader-canvas); only where it has room for the reading measure
+   plus a margin column does the group become two columns. Elsewhere the quotes stay below. */
+.reader-canvas { container: reader-canvas / inline-size; }
+@container reader-canvas (min-width: 58rem) {
+  .lens-margin-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 2rem;
+    align-items: start;
+    margin-inline-end: -18rem;
+  }
+  .lens-margin-notes {
+    font-size: 0.875em;
+    line-height: 1.6;
+  }
+  .lens-margin-notes > .canonical-block + .canonical-block { margin-block-start: 0.75rem; }
+}
+
+/* ── Highlights and notes on the Lens Reading (chunk 4b) ─────────────────────────────────────
+   Colours are tokens (--hl-*, checked against ink and ink-muted by check:contrast). A typeface
+   is a real change of font on the highlighted words; a note adds an underline. Nested
+   highlights draw inside one another. */
+mark.ann {
+  color: inherit;
+  border-radius: 0.15em;
+  padding: 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+}
+.hl-yellow { background-color: rgb(var(--hl-yellow)); }
+.hl-green { background-color: rgb(var(--hl-green)); }
+.hl-blue { background-color: rgb(var(--hl-blue)); }
+.hl-pink { background-color: rgb(var(--hl-pink)); }
+.hl-purple { background-color: rgb(var(--hl-purple)); }
+mark.ann.ann-has-note { box-shadow: inset 0 -0.14em 0 rgb(var(--ink) / 0.55); }
+mark.ann.ann-flash { outline: 2px solid rgb(var(--focus)); outline-offset: 2px; }
+.ann-font-italic { font-style: italic; }
+.ann-font-sans { font-family: var(--font-ui); }
+.ann-font-display { font-family: 'Montserrat', var(--font-head); font-weight: 700; }
+.ann-font-mono { font-family: var(--font-mono); font-size: 0.92em; }
+/* The highlight card is 22rem wide: its four snap choices share the row with tighter padding. */
+.ann-seg .ui-seg-option { padding: 0 0.5rem; min-width: 0; }
+@media (forced-colors: active) {
+  mark.ann { border: 1px solid Highlight; }
+}
+
+.ann-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--line-strong));
+  cursor: pointer;
+}
+/* Doubled class: the base button reset would otherwise clear the colour. */
+.ann-swatch.hl-yellow { background-color: rgb(var(--hl-yellow)); }
+.ann-swatch.hl-green { background-color: rgb(var(--hl-green)); }
+.ann-swatch.hl-blue { background-color: rgb(var(--hl-blue)); }
+.ann-swatch.hl-pink { background-color: rgb(var(--hl-pink)); }
+.ann-swatch.hl-purple { background-color: rgb(var(--hl-purple)); }
+.ann-swatch[aria-pressed='true'] { outline: 2px solid rgb(var(--ink)); outline-offset: 2px; }
+.ann-swatch:focus-visible { outline: 2px solid rgb(var(--focus)); outline-offset: 2px; }
+.ann-swatch:disabled { opacity: 0.5; cursor: default; }
+
+/* Roadmap 5c: a formula DunneLens read from a PDF, typeset over the page's text in Research
+   ("Show typeset formulas"). Derived, so it wears the derived-text mark: a dotted underline
+   (a border, since KaTeX's boxes do not take text-decoration). */
+.research-formula {
+  border-bottom: 1px dotted rgb(var(--ink-muted) / 0.6);
+  cursor: help;
+}
+.research-formula .katex-display { margin: 0.5em 0; }
+
+/* A displayed formula wider than the column scrolls in its own box, never the page (WCAG 1.4.10).
+   MathRenderer makes it focusable while it overflows, so the keyboard can scroll it too. */
+.math-display {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.125em;
+}
+
+/* The formula's source for the moment KaTeX takes to load (MathRenderer, loadKatex). */
+.math-pending {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  color: rgb(var(--ink-muted));
+}
+.math-display.math-pending { text-align: center; white-space: pre-wrap; }
+
+/* Key terms and figures, under the Lens Reading: quoted from the original (KeyItemsList.tsx). */
+.key-items {
+  margin: 2.5rem 0 1.5rem;
+  border-top: 1px solid rgb(var(--line));
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(var(--ink));
+}
+.key-items > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.key-items > summary::-webkit-details-marker {
+  display: none;
+}
+.key-items > summary:focus-visible {
+  outline: 2px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+.key-items-mark {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+}
+.key-items[open] .key-items-mark {
+  transform: rotate(90deg);
+}
+.key-items-counts,
+.key-items-about {
+  color: rgb(var(--ink-muted));
+}
+.key-items-about {
+  margin: 0 0 1rem;
+}
+.key-items h3 {
+  margin: 1.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.key-items h4 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--ink-muted));
+}
+.key-items ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.key-items li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(var(--line));
+}
+.key-items-name {
+  margin: 0;
+  font-weight: 600;
+}
+.key-items blockquote {
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+/* The quiet button's own padding would set its words in from the quote's edge. */
+.key-items li .ui-btn {
+  margin-inline-start: -0.625rem;
+}

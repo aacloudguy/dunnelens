@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "targets": [
+      "deb"
+    ],
+    "linux": {
+      "deb": {
+        "preInstallScript": "linux/preinst",
+        "postInstallScript": "linux/postinst"
+      }
+    }
+  }
+}

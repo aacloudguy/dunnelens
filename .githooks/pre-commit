@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Blocks commits that contain secrets or personal data. Enable once per clone:
+#   git config core.hooksPath .githooks
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed (brew install gitleaks). Commit blocked." >&2
+  exit 1
+fi
+# Names that must stay private, one per line (gitignored, so it exists only where someone made it).
+if [ -s .private-terms ] && git diff --cached -U0 | grep '^+' | grep -niF -f .private-terms >&2; then
+  echo "pre-commit: the lines above hold a name from .private-terms. Commit blocked." >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml

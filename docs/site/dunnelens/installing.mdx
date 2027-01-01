@@ -1,0 +1,89 @@
+---
+title: Installing DunneLens
+description: Download and install DunneLens on macOS, Windows or Linux, and what happens on first launch.
+group: Start here
+order: 20
+status: shipped
+kind: guide
+---
+
+DunneLens 1.2 runs on macOS, Windows and Linux. Download it from the
+[download page](/download) or the
+[releases page on GitHub](https://github.com/aacloudguy/dunnelens/releases/latest). Each
+download is listed with its SHA-256 checksum.
+
+## What you need
+
+| | macOS | Windows | Linux |
+| :--- | :--- | :--- | :--- |
+| System | macOS 13 or later, Apple silicon or Intel | Windows 11, x64 | Ubuntu 22.04 or similar, x64 |
+| Memory | 8 GB works; 16 GB is comfortable | 8 GB works; 16 GB is comfortable | 8 GB works; 16 GB is comfortable |
+| Disk | About 5 GB for the models, plus your books | The same | About 7 GB: 2 GB for DunneLens, 5 GB for the models, plus your books |
+| Faster with | Apple silicon | An NVIDIA graphics card | A fast processor |
+
+Linux, Intel Macs, and Windows without an NVIDIA card run the models on the processor: slower,
+but everything works. The Linux download does not use a graphics card. To use an NVIDIA card there,
+[build DunneLens yourself](https://github.com/aacloudguy/dunnelens/blob/main/docs/BUILDING_WINDOWS_LINUX.md).
+
+## macOS
+
+1. Download the `.dmg` for your Mac: **Apple silicon** for M-series Macs, **Intel** for
+   older ones.
+2. Open it and drag **DunneLens** to **Applications**.
+3. Open DunneLens from Applications. The app is signed and notarized by Apple.
+
+The Intel version has been tested on an Apple silicon Mac, not yet on a real Intel Mac. If something
+fails on yours, please [report it](https://github.com/aacloudguy/dunnelens/issues).
+
+## Windows
+
+1. Download `DunneLens_1.2.0_x64-setup.exe`.
+2. Run it. Windows may say "Windows protected your PC". It says this about installers that are
+   not signed yet, as DunneLens's is not; it does not mean that something was found in the file.
+   To be sure that you have the real file, check its SHA-256 checksum against the download page.
+   Then choose **More info**, **Run anyway**.
+3. The first launch unpacks DunneLens's helper programs, which takes a few minutes. Closing
+   the splash screen meanwhile quits DunneLens; the next launch starts the unpacking again.
+
+## Linux
+
+1. Download `DunneLens_1.2.0_amd64.deb`.
+2. Install it with your package manager, or `sudo apt install ./DunneLens_1.2.0_amd64.deb`.
+   Unpacking can take a minute or more, and nothing moves on the screen meanwhile.
+3. The last line may say that the download was "performed unsandboxed" and end in "Permission
+   denied". Nothing went wrong: the file was in your private home folder, so apt read it as
+   administrator. DunneLens is installed.
+4. Open **DunneLens** from your applications menu.
+
+## First launch
+
+DunneLens opens on a start page with four steps:
+
+1. **Download the reading models** (required, about 5 GB, once).
+2. **Choose a look.**
+3. **Connect a language model** (you can do this later).
+4. **Add the sample books** (optional).
+
+[Your first book, at both levels](/docs/dunnelens/tutorials/your-first-lens-reading) walks through
+each one. **Help**, at the top right of the start page, opens DunneLens's Help before setup is
+finished; **Back to setup** returns to the steps.
+
+## Where DunneLens keeps things
+
+Your library, settings and the downloaded models are kept in DunneLens's data folder:
+
+- macOS: `~/Library/Application Support/com.dunnecorp.dunnelens`
+- Windows: `%LOCALAPPDATA%\com.dunnecorp.dunnelens`
+- Linux: `~/.local/share/com.dunnecorp.dunnelens`
+
+The models can live on another disk: see
+[Models, memory and speed](/docs/dunnelens/models-and-memory#where-the-models-are-kept).
+API keys are kept in your system's keychain, not in this folder.
+
+## Upgrading and removing
+
+To upgrade, install the new version over the old one. Your library and settings are kept.
+
+To remove DunneLens, delete the app (macOS), uninstall it from **Settings → Apps** (Windows)
+or with your package manager (Linux). Your library stays in the data folder above until you
+delete that folder too.

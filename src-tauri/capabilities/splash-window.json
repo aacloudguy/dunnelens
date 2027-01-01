@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "splash-window",
+  "description": "The start-up splash may be dragged out of the way from anywhere on it (data-tauri-drag-region=\"deep\" on its body). Nothing else: no zoom, no file, shell, process or network access.",
+  "windows": ["splashscreen"],
+  "permissions": [
+    "core:window:allow-start-dragging"
+  ]
+}

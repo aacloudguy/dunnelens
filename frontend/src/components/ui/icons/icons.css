@@ -1,0 +1,36 @@
+/*
+ * Which look a modelled icon shows. modelled.generated.css gives each icon its four files; the rules
+ * here choose one by theme, contrast and the ground behind the icon. :where() keeps them all at the
+ * same weight, so the last match wins. A browser loads only the files it shows.
+ */
+@import './modelled.generated.css';
+
+.dl-modelled { background: var(--i-day) center / contain no-repeat; }
+
+/* Dark grounds: the Night theme, the navy band and book covers (.on-cover). With contrast on the band
+   takes the look's own plain ground, so there it needs no rule. */
+:where([data-theme='night']) .dl-modelled,
+:where(.on-chrome, .on-cover) .dl-modelled { background-image: var(--i-night); }
+:where([data-contrast='more']) .dl-modelled { background-image: var(--i-day-hc); }
+:where([data-contrast='more'][data-theme='night']) .dl-modelled,
+:where([data-contrast='more'] .on-cover) .dl-modelled { background-image: var(--i-night-hc); }
+
+/*
+ * Filled buttons. Blue, brown, gold and red are mid tones, where a modelled icon falls to about 2:1,
+ * so the solid shape is cut out of the label's colour instead. The solid selection of the
+ * high-contrast look does the same (styles/high-contrast.css).
+ */
+:where(.ui-btn[data-variant='main'], .ui-btn[data-variant='danger']:hover:not(:disabled)) .dl-modelled {
+  background: currentColor;
+  -webkit-mask: var(--i-night-hc) center / contain no-repeat;
+  mask: var(--i-night-hc) center / contain no-repeat;
+}
+
+/* Modelled icons need more room than outlines did: 1.25rem in chrome, 1.5rem with touch (standard section 7). */
+.ui-btn .dl-modelled,
+.shell-nav-item > .dl-modelled { width: 1.25rem; height: 1.25rem; }
+.ui-btn[data-size='sm'] .dl-modelled,
+.ui-seg-option .dl-modelled,
+.ui-menu-mark .dl-modelled { width: 1.125rem; height: 1.125rem; }
+[data-input='touch'] .ui-btn .dl-modelled,
+[data-input='touch'] .shell-nav-item > .dl-modelled { width: 1.5rem; height: 1.5rem; }

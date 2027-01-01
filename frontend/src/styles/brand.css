@@ -1,0 +1,17 @@
+/* The DunneCorp lockup (components/brand/Lockup.tsx; UI standard section 1). */
+@layer components {
+  .lockup { display: inline-flex; flex-direction: column; gap: 0.125rem; line-height: 1; }
+  .lockup-name { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.01em; }
+  .lockup-by { font-family: var(--font-ui); font-weight: 700; letter-spacing: 0.18em; }
+  .lockup-purpose { margin-top: 0.5rem; font-family: var(--font-ui); font-weight: 500; color: rgb(var(--ink-muted)); }
+
+  .lockup[data-size='sm'] .lockup-name { font-size: 0.9375rem; }
+  .lockup[data-size='sm'] .lockup-by { font-size: 0.5625rem; }
+  .lockup[data-size='lg'] .lockup-name { font-size: 2.25rem; }
+  .lockup[data-size='lg'] .lockup-by { font-size: 0.75rem; color: rgb(var(--accent-ink)); }
+  .lockup[data-size='lg'] .lockup-purpose { font-size: 1.0625rem; }
+
+  /* On the navy band: chrome colours; the byline in the muted chrome tone. */
+  .on-chrome .lockup-name { color: rgb(var(--chrome-text)); }
+  .on-chrome .lockup-by { color: rgb(var(--chrome-muted)); }
+}

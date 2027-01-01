@@ -1,0 +1,873 @@
+/*
+ * App window shell (Phase 3 step 3; DunneCorp house style since Phase 4.5).
+ * Markup: components/layout/{Layout,Sidebar,Toolbar,Nav,SidebarQueue}.tsx.
+ *
+ *   ┌──────────────── navy band (.shell-band, full width, drag region) ────────────────┐
+ *   │ sidebar (fixed) or rail  │ main pane (document scrolls; Reader uses window.scrollY) │
+ *
+ * <html> classes come from lib/shell.ts:
+ *   .is-tauri.platform-macos  overlay title bar: the band starts after the traffic lights
+ *   .has-vibrancy             the window is transparent over a native material (macOS
+ *                             Sidebar vibrancy, Windows Mica): the sidebar is tinted, the
+ *                             band and main pane are solid
+ *
+ * .shell[data-sidebar]: shown | strip (names off: icons only) | rail (collapsed, labelled rail) | overlay (below 1024px) | hidden (Reader focus).
+ * Sizes are rem, except the traffic-light inset: those buttons are native and do not scale.
+ */
+
+:root {
+  /* Band height includes the iOS/iPadOS safe area, so sticky page headers can keep using it. */
+  --shell-safe-top: env(safe-area-inset-top, 0px);
+  --shell-toolbar-h: calc(3.25rem + var(--shell-safe-top));
+  --shell-traffic-w: 0px;
+  --shell-rail-w: 2.375rem;
+  --shell-strip-w: 3.5rem;
+  --shell-sidebar-tint: 0.72;
+}
+
+.is-tauri.platform-macos {
+  /* Traffic lights: x 18, three 12px buttons with 8px gaps, end at about 70px. */
+  --shell-traffic-w: 64px;
+}
+
+.has-vibrancy,
+.has-vibrancy body {
+  background: transparent;
+}
+
+.has-vibrancy {
+  /* Rubber-band scrolling would expose the clear body under the main pane. */
+  overscroll-behavior: none;
+}
+
+.shell {
+  --shell-main-left: 0px;
+  min-height: 100vh;
+  color: rgb(var(--ink));
+  font-family: var(--font-ui);
+}
+
+.shell[data-sidebar='shown'] { --shell-main-left: var(--shell-sidebar-w); }
+.shell[data-sidebar='strip'] { --shell-main-left: var(--shell-strip-w); }
+.shell[data-sidebar='rail'],
+.shell[data-sidebar='overlay'] { --shell-main-left: var(--shell-rail-w); }
+
+/* ── Skip link ─────────────────────────────────────────────── */
+.shell-skip {
+  position: fixed;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 70;
+  padding: 0.5rem 1rem;
+  border-radius: 0.625rem;
+  background: rgb(var(--brand));
+  color: rgb(var(--on-brand));
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.shell-skip:focus {
+  transform: none;
+}
+
+/* ── Navy band ─────────────────────────────────────────────── */
+.shell-band {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: var(--shell-toolbar-h);
+  padding: var(--shell-safe-top) 0.75rem 0;
+  padding-inline-end: max(0.75rem, env(safe-area-inset-right, 0px));
+  background: rgb(var(--chrome));
+  color: rgb(var(--chrome-text));
+  border-bottom: 1px solid rgb(var(--chrome-line));
+  user-select: none;
+}
+
+.shell-traffic-spacer {
+  flex: none;
+  width: var(--shell-traffic-w);
+  align-self: stretch;
+}
+
+.shell-band-lockup {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.25rem 0.75rem;
+  margin-inline-end: 0.25rem;
+  border-inline-end: 1px solid rgb(var(--chrome-line));
+  align-self: stretch;
+}
+
+.shell-band-title {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-inline-start: 0.25rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.shell-band-section {
+  flex: none;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: var(--head-weight, 800);
+  color: rgb(var(--chrome-text));
+}
+
+.shell-band-sep {
+  flex: none;
+  color: rgb(var(--chrome-muted));
+}
+
+.shell-band-book {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  color: rgb(var(--chrome-muted));
+}
+
+.shell-band-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.shell-band-main {
+  margin-inline-start: 0.5rem;
+}
+
+/* The language model at work, while the sidebar that shows it is hidden (ModelActivity.tsx). */
+.shell-band-activity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  max-width: 18rem;
+  padding-inline: 0.5rem;
+  border: 1px solid rgb(var(--chrome-line));
+  border-radius: 0.5rem;
+  color: rgb(var(--chrome-text));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.shell-band-activity > svg { flex: none; width: 0.875rem; height: 0.875rem; }
+.shell-band-activity > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+@media (max-width: 1199px) {
+  .shell-band-hint { display: none; }
+  .shell-band-activity { max-width: 14rem; }
+}
+
+@media (max-width: 767px) {
+  .shell-band-lockup { display: none; }
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.shell-sidebar {
+  position: fixed;
+  top: var(--shell-toolbar-h);
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--shell-sidebar-w);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgb(var(--panel));
+  border-inline-end: 1px solid rgb(var(--line));
+  user-select: none;
+}
+
+.has-vibrancy .shell-sidebar {
+  background: rgb(var(--panel) / var(--shell-sidebar-tint));
+}
+
+:root[data-reduce-transparency='true'] .shell-sidebar,
+:root[data-contrast='more'] .shell-sidebar,
+.shell[data-sidebar='overlay'] .shell-sidebar {
+  background: rgb(var(--panel));
+}
+
+.shell[data-sidebar='overlay'] .shell-sidebar {
+  z-index: 45;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .shell-sidebar {
+    background: rgb(var(--panel)) !important;
+  }
+}
+
+.shell-scrim {
+  position: fixed;
+  inset: var(--shell-toolbar-h) 0 0 0;
+  z-index: 44;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.shell-rail {
+  position: fixed;
+  top: var(--shell-toolbar-h);
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  width: var(--shell-rail-w);
+  display: flex;
+  justify-content: center;
+  background: rgb(var(--panel));
+  border-inline-end: 1px solid rgb(var(--line));
+}
+
+.shell-rail .ui-rail { width: 100%; }
+
+.shell-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 0;
+}
+
+.shell-sidebar-footer {
+  flex: none;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgb(var(--line));
+}
+
+.shell-section {
+  margin-top: 1.25rem;
+}
+
+/* Sentence case, small and bold: no CSS text-transform (UI standard section 1). */
+.shell-section-heading {
+  margin: 0;
+  padding: 0 1.125rem 0.375rem;
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgb(var(--ink-muted));
+}
+
+/* ── Nav list ──────────────────────────────────────────────── */
+.shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  list-style: none;
+}
+
+.shell-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  color: rgb(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 120ms;
+}
+
+[data-input='touch'] .shell-nav-item { min-height: 2.75rem; }
+
+.shell-nav-item > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: rgb(var(--ink-muted));
+}
+
+.shell-nav-item[data-recent] {
+  font-weight: 500;
+}
+
+.shell-nav-item:hover {
+  background: rgb(var(--ink) / 0.06);
+}
+
+.shell-nav-item:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Current page: the selection pair plus the inline-start bar (never colour alone). */
+.shell-nav-item[aria-current='page'] {
+  background: rgb(var(--select-wash));
+  color: rgb(var(--select-ink));
+  font-weight: 700;
+  box-shadow: inset 0.1875rem 0 0 rgb(var(--select-bar));
+}
+
+[dir='rtl'] .shell-nav-item[aria-current='page'] {
+  box-shadow: inset -0.1875rem 0 0 rgb(var(--select-bar));
+}
+
+.shell-nav-item[aria-current='page'] > svg {
+  color: inherit;
+}
+
+.shell-nav-badge {
+  margin-inline-start: auto;
+  min-width: 1.25rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 999px;
+  background: rgb(var(--chip-bg));
+  color: rgb(var(--chip-ink));
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ── Folders section ───────────────────────────────────────── */
+.shell-section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding-inline-end: 0.625rem;
+}
+.shell-section-heading-row > .shell-section-heading { padding-bottom: 0; }
+.shell-section-actions { display: inline-flex; gap: 0.125rem; }
+.shell-section-empty {
+  margin: 0.25rem 0 0;
+  padding: 0 1.125rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgb(var(--ink-muted));
+}
+/* A nav row that sets the Library filter rather than going to a page. */
+.shell-nav-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.shell-nav-count {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--ink-muted));
+  font-variant-numeric: tabular-nums;
+}
+.shell-nav-item[aria-current='page'] > .shell-nav-count { color: inherit; }
+
+/* ── Import queue mini-widget ──────────────────────────────── */
+.shell-queue {
+  display: grid;
+  gap: 0.3125rem;
+  margin: 0 0.5rem 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.625rem;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.shell-queue:hover {
+  border-color: rgb(var(--line-strong));
+}
+
+.shell-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.shell-queue-icon {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: rgb(var(--accent-ink));
+}
+
+.shell-queue-row[data-tone='err'] .shell-queue-icon { color: rgb(var(--err)); }
+.shell-queue-row[data-tone='ok'] .shell-queue-icon { color: rgb(var(--ok)); }
+/* Import gone quiet (UI standard §13): said in words, set apart by weight, not colour. */
+.shell-queue-meta[data-tone='warn'] { color: rgb(var(--ink)); font-weight: 600; }
+
+.shell-queue-title {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.shell-queue-bar {
+  display: block;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--subtle));
+}
+
+.shell-queue-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--select-bar));
+  transition: width 300ms;
+}
+
+.shell-queue-meta {
+  color: rgb(var(--ink-muted));
+  font-size: 0.75rem;
+}
+
+/* A wrapper only the icon strip gives a box. */
+.shell-queue-body { display: contents; }
+
+/* ModelActivity: a long title or address breaks rather than overflowing. */
+.shell-queue-meta[data-wrap] { overflow-wrap: anywhere; }
+/* "Waiting for a turn on studio, 2nd in line": the end is what matters. */
+.shell-queue-title[data-wrap] { white-space: normal; overflow-wrap: anywhere; }
+
+/* ── Icon strip (names off in Settings, Appearance) ────────────
+   Places to go only. The name stays in the link, so it is always its accessible name; here it is
+   drawn beside the icon on hover and keyboard focus. It touches the link, so the pointer can move
+   onto it, and nothing in the strip may clip it (no scrolling: the few items always fit). */
+.shell[data-sidebar='strip'] .shell-sidebar { width: var(--shell-strip-w); }
+.shell[data-sidebar='strip'] .shell-sidebar-scroll { overflow: visible; }
+
+.shell[data-sidebar='strip'] .shell-nav-item {
+  position: relative;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-inline: 0;
+}
+.shell[data-sidebar='strip'] .shell-nav-item > svg,
+.shell[data-sidebar='strip'] .shell-nav-item > .dl-modelled { width: 1.5rem; height: 1.5rem; }
+
+.shell[data-sidebar='strip'] .shell-nav-badge {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  margin: 0;
+}
+
+.shell[data-sidebar='strip'] .shell-queue {
+  position: relative;
+  justify-items: center;
+  padding: 0.5rem 0;
+}
+.shell[data-sidebar='strip'] .shell-queue-icon { width: 1.25rem; height: 1.25rem; }
+.shell[data-sidebar='strip'] .shell-queue-body .shell-queue-icon { width: 0.875rem; height: 0.875rem; }
+
+.shell[data-sidebar='strip'] :is(.shell-nav-label, .shell-queue-body) {
+  position: absolute;
+  inset-inline-start: 100%;
+  z-index: 1;
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 0.5rem;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 100ms ease-out;
+}
+.shell[data-sidebar='strip'] .shell-nav-label {
+  top: 50%;
+  padding: 0.3125rem 0.625rem;
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+.shell[data-sidebar='strip'] .shell-queue-body {
+  bottom: 0;
+  display: grid;
+  gap: 0.3125rem;
+  width: 15rem;
+  padding: 0.5rem 0.625rem;
+}
+/* The delay keeps names from flashing as the pointer crosses the strip; in full view within 200 ms. */
+.shell[data-sidebar='strip'] .shell-sidebar:not([data-names-dismissed]) :is(.shell-nav-item, .shell-queue):hover > :is(.shell-nav-label, .shell-queue-body) {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 80ms;
+}
+.shell[data-sidebar='strip'] .shell-sidebar:not([data-names-dismissed]) :is(.shell-nav-item, .shell-queue):focus-visible > :is(.shell-nav-label, .shell-queue-body) {
+  opacity: 1;
+}
+
+/* ── Resize handle ─────────────────────────────────────────── */
+.shell-resize {
+  position: absolute;
+  top: 0;
+  inset-inline-end: -0.25rem;
+  bottom: 0;
+  z-index: 1;
+  width: 0.5rem;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.shell-resize::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0.1875rem;
+  width: 2px;
+  background: transparent;
+  transition: background-color 120ms;
+}
+
+.shell-resize:hover::after,
+.shell-resize:focus-visible::after {
+  background: rgb(var(--focus));
+}
+
+.shell-resize:focus-visible {
+  outline: none;
+}
+
+.shell[data-sidebar='overlay'] .shell-resize { display: none; }
+
+.is-resizing-sidebar,
+.is-resizing-sidebar * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ── Main pane ─────────────────────────────────────────────── */
+.shell-main {
+  min-height: calc(100vh - var(--shell-toolbar-h));
+  margin-inline-start: var(--shell-main-left);
+  background: rgb(var(--bg));
+  transition: margin-inline-start 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.is-resizing-sidebar .shell-main {
+  transition: none;
+}
+
+.shell-content {
+  display: block;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .shell-content {
+    padding-inline: 1.5rem;
+  }
+}
+
+.shell-content[data-reader] {
+  max-width: none;
+  padding: 0;
+}
+
+/* ── Compact (phone) width, below 640px ───────────────────────
+   Same components as the tablet layout (ui.md §12), tightened for a phone:
+   no rail (the band's sidebar button opens the overlay), icon-only band
+   actions, the section name without the book title, slimmer page padding. */
+@media (max-width: 639px) {
+  .shell[data-sidebar='rail'],
+  .shell[data-sidebar='overlay'] { --shell-main-left: 0px; }
+  .shell-rail { display: none; }
+  .shell[data-sidebar='overlay'] .shell-sidebar { width: min(20rem, calc(100vw - 3rem)); }
+
+  .shell-band-book,
+  .shell-band-sep { display: none; }
+  .shell-band-section {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .shell-band-main .shell-band-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .shell-band-main { padding-inline: 0.625rem; }
+  .shell-band-activity > span { display: none; }
+
+  .shell-content {
+    padding-inline: 0.75rem;
+    padding-top: 1rem;
+  }
+}
+
+/* ── Motion and forced colours ─────────────────────────────── */
+:root[data-reduce-motion='true'] .shell-main,
+:root[data-reduce-motion='true'] .shell-nav-label,
+:root[data-reduce-motion='true'] .shell-queue-body,
+:root[data-reduce-motion='true'] .shell-queue-bar > span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-main,
+  .shell[data-sidebar='strip'] :is(.shell-nav-label, .shell-queue-body),
+  .shell-queue-bar > span {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .shell-band { border-bottom: 1px solid CanvasText; }
+  .shell-sidebar,
+  .shell-rail { border-inline-end-color: CanvasText; }
+  .shell-nav-item[aria-current='page'] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .shell-queue-bar > span { background: Highlight; }
+}
+
+/* ── Compare: the original text with the Lens Reading ──────────
+   The Reader's root carries --compare-inline / --compare-block, the room the pane takes; the pane
+   is fixed over it (components/reader/ComparePane.tsx, lib/compareLayout.ts). With the Lens
+   Reading hidden the pane covers the whole reading area and the page underneath does not move. */
+.reader-root {
+  padding-inline-start: var(--distilled-inline, 0px);
+  padding-inline-end: var(--compare-inline, 0px);
+  padding-bottom: var(--compare-block, 0px);
+}
+.reader-chapter-bar {
+  position: sticky;
+  bottom: var(--compare-block, 0px);
+  z-index: 20;
+  width: 100%;
+}
+.compare-pane {
+  position: fixed;
+  z-index: 25;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: flex;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: var(--font-ui);
+  outline: none;
+}
+.compare-pane[data-arrangement='beside'] {
+  top: var(--shell-toolbar-h);
+  width: var(--compare-inline);
+  border-inline-start: 1px solid rgb(var(--line-strong));
+}
+.compare-pane[data-arrangement='stacked'] {
+  inset-inline-start: calc(var(--shell-main-left) + var(--distilled-inline, 0px));
+  height: var(--compare-block);
+  flex-direction: column;
+  border-top: 1px solid rgb(var(--line-strong));
+}
+.compare-pane[data-lens-collapsed] {
+  top: var(--shell-toolbar-h);
+  inset-inline-start: calc(var(--shell-main-left) + var(--distilled-inline, 0px));
+  width: auto;
+  height: auto;
+  border: 0;
+}
+.compare-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.375rem 0.5rem 0.375rem 1rem;
+  border-bottom: 1px solid rgb(var(--line));
+}
+.compare-title {
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.compare-title > :first-child { flex: none; }
+.compare-title-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  color: rgb(var(--ink-muted));
+}
+.compare-tools { display: flex; align-items: center; gap: 0.125rem; }
+.compare-nav { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.compare-chapter { flex: 1 1 10rem; min-width: 0; }
+.compare-count { font-weight: 400; color: rgb(var(--ink-muted)); font-variant-numeric: tabular-nums; }
+.compare-note { flex: 1 1 100%; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: rgb(var(--ink-muted)); }
+.compare-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* No bounce at the ends: with Follow it looked as if the text were pulled back. */
+  overscroll-behavior: none;
+  /* OriginalBook keeps the words in place itself. */
+  overflow-anchor: none;
+  padding: 1rem 1.25rem 2rem;
+}
+.compare-scroll:focus-visible { outline-offset: -3px; }
+.compare-scroll > * { margin-inline: auto; }
+.compare-steps {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgb(var(--line));
+}
+[data-arrangement='stacked'] .compare-steps { padding-block: 0.125rem calc(0.125rem + env(safe-area-inset-bottom, 0px)); }
+.compare-steps-note { font-size: 0.8125rem; color: rgb(var(--ink-muted)); }
+/* From a sentence of the Lens Reading to the sentence of the original it is closest to. */
+.compare-arrow {
+  position: fixed;
+  z-index: 26;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.compare-arrow path {
+  fill: none;
+  stroke: rgb(var(--accent));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.compare-divider {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+.compare-divider::after {
+  content: '';
+  position: absolute;
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color 120ms;
+}
+.compare-divider:is(:hover, :focus-visible)::after { background: rgb(var(--focus)); }
+.compare-divider:focus-visible { outline: none; }
+[data-arrangement='beside'] > .compare-divider { top: 0; bottom: 0; inset-inline-start: -0.3125rem; width: 0.625rem; cursor: col-resize; }
+[data-arrangement='beside'] > .compare-divider::after { top: 0; bottom: 0; inset-inline-start: 0.25rem; width: 3px; }
+[data-arrangement='stacked'] > .compare-divider { left: 0; right: 0; top: -0.3125rem; height: 0.625rem; cursor: row-resize; }
+[data-arrangement='stacked'] > .compare-divider::after { left: 0; right: 0; top: 0.25rem; height: 3px; }
+[data-input='touch'] [data-arrangement='beside'] > .compare-divider { inset-inline-start: -0.75rem; width: 1.5rem; }
+[data-input='touch'] [data-arrangement='beside'] > .compare-divider::after { inset-inline-start: 0.6875rem; }
+[data-input='touch'] [data-arrangement='stacked'] > .compare-divider { top: -0.75rem; height: 1.5rem; }
+[data-input='touch'] [data-arrangement='stacked'] > .compare-divider::after { top: 0.6875rem; }
+.compare-strip { flex: none; background: rgb(var(--panel)); }
+div.compare-strip { display: flex; border-inline-end: 1px solid rgb(var(--line)); }
+button.compare-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--line));
+  color: rgb(var(--ink-muted));
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.compare-strip:hover { color: rgb(var(--ink)); background: rgb(var(--subtle)); }
+button.compare-strip:focus-visible { outline-offset: -3px; }
+[data-input='touch'] button.compare-strip { min-height: 2.75rem; }
+/* The distilled version: left of the Lens Reading, over the room --distilled-inline leaves; or in the
+   Lens Reading's place, up to the original where that is open (lib/compareLayout.ts, pickColumns). */
+.distilled-pane {
+  position: fixed;
+  z-index: 24;
+  top: var(--shell-toolbar-h);
+  bottom: 0;
+  inset-inline-start: var(--shell-main-left);
+  width: var(--distilled-inline);
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid rgb(var(--line-strong));
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: var(--font-ui);
+  outline: none;
+}
+.distilled-pane[data-instead] {
+  inset-inline-end: var(--compare-inline, 0px);
+  bottom: var(--compare-block, 0px);
+  width: auto;
+  border: 0;
+}
+.distilled-pane[data-instead] .compare-scroll > * { max-width: 42rem; }
+.distilled-topic {
+  margin: 1.25rem 0 0.375rem;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+section:first-child > .distilled-topic { margin-top: 0; }
+.distilled-facts { margin: 0; padding: 0; list-style: none; }
+.distilled-fact {
+  display: block;
+  margin-inline: -0.5rem;
+  padding: 0.375rem 0.5rem;
+  padding-inline-start: calc(0.5rem - 3px);
+  border-inline-start: 3px solid transparent;
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.distilled-fact:hover { background: rgb(var(--subtle)); }
+.distilled-fact[aria-current] { border-inline-start-color: rgb(var(--accent)); background: rgb(var(--accent) / 0.14); }
+.distilled-fact:focus-visible { outline-offset: -2px; }
+.distilled-say {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+@media (forced-colors: active) {
+  .distilled-pane { border-color: CanvasText; }
+  .distilled-fact[aria-current] { border-inline-start-color: Highlight; }
+  .compare-pane { border-color: CanvasText; }
+  .compare-arrow path { stroke: Highlight; }
+  .compare-divider:is(:hover, :focus-visible)::after { background: Highlight; }
+}

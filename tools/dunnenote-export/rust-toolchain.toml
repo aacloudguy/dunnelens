@@ -1,0 +1,5 @@
+# The same toolchain as dunnenote-format v0.1.2 (and DunneNote): fold v1, which the notebook uses
+# for tag names and metadata values, takes its Unicode tables from the Rust version.
+[toolchain]
+channel = "1.95.0"
+profile = "minimal"

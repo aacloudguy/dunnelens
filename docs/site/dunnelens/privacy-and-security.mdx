@@ -1,0 +1,47 @@
+---
+title: Privacy and security
+description: What stays on your computer, what leaves it and when, where your key is kept, and how DunneLens protects itself.
+group: Your data
+order: 400
+status: shipped
+kind: guide
+---
+
+## What stays on your computer
+
+- **Your library**: books, original text, Lens Readings, Distilled versions, edits, highlights, notes and reading
+  positions, in one database in DunneLens's data folder.
+- **Search, source checking, text recognition and the voice** all run on your computer.
+- **No telemetry.** DunneLens sends no analytics, usage data or crash reports.
+
+## What leaves it, and when
+
+- **The one-time model download**, from Hugging Face, at pinned versions.
+- **With OpenRouter**: the text the model works on is sent to OpenRouter over HTTPS, with the
+  instructions for it. That is the passages being compressed, the sentences being checked against
+  them, the Lens Reading of a chapter you distill, and parts of the book for sorting its
+  sections, its details, its synopsis and its names. Your files themselves are not uploaded.
+  OpenRouter's own privacy policy, and that of the model provider it routes to, then apply.
+- **With a local model**: requests go only to the address you entered under **Language
+  model**. Nothing leaves your network.
+- **Web imports**: searching or fetching a web page contacts that site, as a browser would.
+
+## Your API key
+
+An OpenRouter key is kept in your system's keychain (Keychain on macOS, Credential Manager on
+Windows, Secret Service on Linux), not in a file. Settings shows it masked, and DunneLens sends
+it only to the address it was saved for. If the keychain isn't available, it is kept in a
+settings file only your user account can read.
+
+## How DunneLens protects itself
+
+- DunneLens's parts talk to each other only on your computer, and every request needs a secret
+  token made fresh at each launch, so other programs and web pages can't reach your library.
+- Every model file is checked against a fixed fingerprint before it is used.
+- Logs hide keys, tokens, email addresses and your home folder.
+
+## Reporting a security problem
+
+Report it privately through a
+[security advisory](https://github.com/aacloudguy/dunnelens/security/advisories/new) on the
+DunneLens repository, not a public issue. The repository's `SECURITY.md` says what to include.

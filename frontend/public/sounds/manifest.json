@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "1.0.0",
+  "format": {
+    "container": "wav",
+    "codec": "pcm_s16le",
+    "sampleRateHz": 48000,
+    "channels": 1,
+    "bitsPerSample": 16
+  },
+  "themes": [
+    "lens",
+    "spring",
+    "coffee"
+  ],
+  "assets": {
+    "lens.button-primary": {
+      "path": "themes/lens/button-primary.wav",
+      "durationMs": 85,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.75,
+      "sha256": "c72e98cad86baaaede8a1897291a0db355fd10a8157d87a14f6bb311497dbf89"
+    },
+    "lens.button-secondary": {
+      "path": "themes/lens/button-secondary.wav",
+      "durationMs": 68,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.93,
+      "sha256": "ad08987fff3911284ae6a1bd8d2422f2101d2c186e9dca762540d5e189242dfd"
+    },
+    "lens.toggle-on": {
+      "path": "themes/lens/toggle-on.wav",
+      "durationMs": 115,
+      "peakDbfs": -3,
+      "rmsDbfs": -13.87,
+      "sha256": "5b7252e22922da838c0d3ed6da92daafd39acd920d33abc9480be60e3fc467f0"
+    },
+    "lens.toggle-off": {
+      "path": "themes/lens/toggle-off.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.71,
+      "sha256": "a584fc485b72c08e7949cd85c37b88fc81d42bad3fc9629bd7948af50fc0c5c3"
+    },
+    "lens.nav-primary": {
+      "path": "themes/lens/nav-primary.wav",
+      "durationMs": 135,
+      "peakDbfs": -3,
+      "rmsDbfs": -13.6,
+      "sha256": "4e2ad4ea8fd361935b809961449fbdc46f4f60fde203854461c5fa01b5ae0205"
+    },
+    "lens.tab-switch": {
+      "path": "themes/lens/tab-switch.wav",
+      "durationMs": 140,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.9,
+      "sha256": "7c5faaa40dd8b22a4cb2233e63939c19faf05602e1581e52779c7970589f2094"
+    },
+    "lens.nav-back": {
+      "path": "themes/lens/nav-back.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.95,
+      "sha256": "497c7fd0079290406f5b5ed4e30f878731bb8c55ce5007036ee849884bc71a3f"
+    },
+    "lens.panel-open": {
+      "path": "themes/lens/panel-open.wav",
+      "durationMs": 92,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.55,
+      "sha256": "710eda8dfce7943b2954de2f02e61f055483bf16873120df34153af8059d33d8"
+    },
+    "lens.panel-close": {
+      "path": "themes/lens/panel-close.wav",
+      "durationMs": 82,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.25,
+      "sha256": "8d34c452443d03b3d4442baa15bfc8bb3a196298d411363493ad9129e584a93e"
+    },
+    "lens.book-open": {
+      "path": "themes/lens/book-open.wav",
+      "durationMs": 460,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.03,
+      "sha256": "1b43ffba3fd84955bddbf6b824f3fa29368f363f66bc0ab42049c9f07353d247"
+    },
+    "lens.mode-original": {
+      "path": "themes/lens/mode-original.wav",
+      "durationMs": 150,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.43,
+      "sha256": "d758ece1a21917d01852ad83470baf3e7871a8020af177857af80e7552facfcf"
+    },
+    "lens.mode-lens": {
+      "path": "themes/lens/mode-lens.wav",
+      "durationMs": 175,
+      "peakDbfs": -3,
+      "rmsDbfs": -13.84,
+      "sha256": "a97fd137fff462843f408ca4c50f08fb899c4ed55b1ff3b714f8307fc264dfb6"
+    },
+    "lens.citation-jump": {
+      "path": "themes/lens/citation-jump.wav",
+      "durationMs": 180,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.6,
+      "sha256": "b21cb631f16c3bf5a252e4dda40ead2eb6916dfa66f18f7695bbd2f31f0b0b46"
+    },
+    "lens.import-start": {
+      "path": "themes/lens/import-start.wav",
+      "durationMs": 125,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.65,
+      "sha256": "d38d0001056426041f6835f5fa04348ce45fb8f337ca86d144c1b7b2f3d534ab"
+    },
+    "lens.operation-success": {
+      "path": "themes/lens/operation-success.wav",
+      "durationMs": 380,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.83,
+      "sha256": "ec26da24adc8af59e011d1c5f2566c2ac97e48f68d9e891098b740262df23172"
+    },
+    "lens.operation-error": {
+      "path": "themes/lens/operation-error.wav",
+      "durationMs": 240,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.2,
+      "sha256": "3c08113a51c9ffc6893ff80d568d0f24b4909a381b293a0f298f5bc141f2d4e5"
+    },
+    "lens.operation-cancel": {
+      "path": "themes/lens/operation-cancel.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.47,
+      "sha256": "02ec64bbc5537dbedd3cfbc0c75ce308966e1d0ef4cfa4b9d1fe975de513105b"
+    },
+    "lens.theme-switch": {
+      "path": "themes/lens/theme-switch.wav",
+      "durationMs": 510,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.97,
+      "sha256": "fcc7be5c45ec6ec9fd4a442e0d6737510ef9c6912bce77ad2ba0de0de1ec6d9f"
+    },
+    "spring.button-primary": {
+      "path": "themes/spring/button-primary.wav",
+      "durationMs": 80,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.29,
+      "sha256": "a7ab918b10836fc201435c52d64083ffc45bb7bb00389539bb10f2ab690d6525"
+    },
+    "spring.button-secondary": {
+      "path": "themes/spring/button-secondary.wav",
+      "durationMs": 68,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.12,
+      "sha256": "d9ba5245f8e19eac547b827eb41e579fafa876971a53580d5681d7dec24e1120"
+    },
+    "spring.toggle-on": {
+      "path": "themes/spring/toggle-on.wav",
+      "durationMs": 115,
+      "peakDbfs": -3,
+      "rmsDbfs": -13.75,
+      "sha256": "319284e5b28019ce0f6b559114c6319412f4c05bd9917e1cfb23c70e6c9e7657"
+    },
+    "spring.toggle-off": {
+      "path": "themes/spring/toggle-off.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.52,
+      "sha256": "e85e2830dfef73458cfe8cc3f677da2fb5099f072232f0bcf9051ee4719766ec"
+    },
+    "spring.nav-primary": {
+      "path": "themes/spring/nav-primary.wav",
+      "durationMs": 135,
+      "peakDbfs": -3,
+      "rmsDbfs": -13.44,
+      "sha256": "c9c738c80f7e7b9d31a7ee7136fbdb1ebfdee626504ac4404bad64a363b170d9"
+    },
+    "spring.tab-switch": {
+      "path": "themes/spring/tab-switch.wav",
+      "durationMs": 115,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.03,
+      "sha256": "c2b79cacfc20c7b3d59f6f165fe833cd64857494b019e96485da8c81d02fd3d2"
+    },
+    "spring.nav-back": {
+      "path": "themes/spring/nav-back.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.77,
+      "sha256": "bc71588fb6a5b0374ef6a19f020d6954cedb4431d97350a577449b64cf74b2ea"
+    },
+    "spring.panel-open": {
+      "path": "themes/spring/panel-open.wav",
+      "durationMs": 92,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.43,
+      "sha256": "a5cbabc33a9303d674e44dbb2f665d5b8ea6058b5ca79781e3bddf43d2129144"
+    },
+    "spring.panel-close": {
+      "path": "themes/spring/panel-close.wav",
+      "durationMs": 82,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.17,
+      "sha256": "5cede62c07f56bb23b5d231d2afb9648a53b2d0fa0c49965df4efe3f81d256fa"
+    },
+    "spring.book-open": {
+      "path": "themes/spring/book-open.wav",
+      "durationMs": 390,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.88,
+      "sha256": "cb0a27a3e5bb252eb2b19f8d3148902d446d58cacb24176c6a535d2736a5b858"
+    },
+    "spring.mode-original": {
+      "path": "themes/spring/mode-original.wav",
+      "durationMs": 150,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.73,
+      "sha256": "f81e851cc8c2745cbe9dc0bf50d87fd18f75311da20c4607e2bc38eb7f09d76f"
+    },
+    "spring.mode-lens": {
+      "path": "themes/spring/mode-lens.wav",
+      "durationMs": 175,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.17,
+      "sha256": "4157f82458b1e4229811e619df8c2b4a14315a1551e76046d2db18adb11e0236"
+    },
+    "spring.citation-jump": {
+      "path": "themes/spring/citation-jump.wav",
+      "durationMs": 145,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.36,
+      "sha256": "3632576d9220854101dd861c767bd6c1de7dc90c1dec72b58d51cfc3f215d71f"
+    },
+    "spring.import-start": {
+      "path": "themes/spring/import-start.wav",
+      "durationMs": 125,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.81,
+      "sha256": "03875b106f733b1f7b2a8dac5ffb50dfebc6d037ae74f4e5a3fd2eafc9d461b7"
+    },
+    "spring.operation-success": {
+      "path": "themes/spring/operation-success.wav",
+      "durationMs": 295,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.09,
+      "sha256": "66a0c39308bc04276c2130d85529c05711058672da88105722f4b58e5916074c"
+    },
+    "spring.operation-error": {
+      "path": "themes/spring/operation-error.wav",
+      "durationMs": 215,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.34,
+      "sha256": "d24ecf86187c8e3d710e2f02aa8202b87a98db0a48cf61c417bcef61c5239412"
+    },
+    "spring.operation-cancel": {
+      "path": "themes/spring/operation-cancel.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.28,
+      "sha256": "e214d32041eeabc9b85d6454549ca203cebd4ff9d75ce9f956a3c6861ec22ec1"
+    },
+    "spring.theme-switch": {
+      "path": "themes/spring/theme-switch.wav",
+      "durationMs": 430,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.64,
+      "sha256": "edb673a492c2f0b9905ba37afa32b0e6b7b1a9d365e4fe864560b48c9c5ba9ba"
+    },
+    "coffee.button-primary": {
+      "path": "themes/coffee/button-primary.wav",
+      "durationMs": 70,
+      "peakDbfs": -3,
+      "rmsDbfs": -17.33,
+      "sha256": "d6874ff868d38f3b30b544f8660107ec68b76ec5fa64b4d31f917f9a53898186"
+    },
+    "coffee.button-secondary": {
+      "path": "themes/coffee/button-secondary.wav",
+      "durationMs": 68,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.9,
+      "sha256": "4a25792a12ba7e78766fc03ed219ba3b9b5c97cfed9d13b0ca534b6b3805ba96"
+    },
+    "coffee.toggle-on": {
+      "path": "themes/coffee/toggle-on.wav",
+      "durationMs": 115,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.65,
+      "sha256": "4bfe10c572c4b01a75be9aba865c379917bb15db2fd8357ef4350a7dec4ee48d"
+    },
+    "coffee.toggle-off": {
+      "path": "themes/coffee/toggle-off.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.59,
+      "sha256": "bc47702b159af9fad3714b765051db5116c18747ef3d55224aa4379025925696"
+    },
+    "coffee.nav-primary": {
+      "path": "themes/coffee/nav-primary.wav",
+      "durationMs": 135,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.42,
+      "sha256": "c188e950557ad6e41b5758b2b14565c7855a2a70363f6a9bdafe36194712cbff"
+    },
+    "coffee.tab-switch": {
+      "path": "themes/coffee/tab-switch.wav",
+      "durationMs": 115,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.76,
+      "sha256": "a32d5473b1d2e03ec4c071abe8cfa07af079e6b7cc9ebbd0c3f9e7fa6b40019d"
+    },
+    "coffee.nav-back": {
+      "path": "themes/coffee/nav-back.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.57,
+      "sha256": "84768938f18c05cd605afb9a0743b485558046a19fe92de19513dc83c71abfe4"
+    },
+    "coffee.panel-open": {
+      "path": "themes/coffee/panel-open.wav",
+      "durationMs": 92,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.84,
+      "sha256": "e81e0fa9322c78197919250bbec959bfa69cc9ab1a9b3c91e9a38952caf4c439"
+    },
+    "coffee.panel-close": {
+      "path": "themes/coffee/panel-close.wav",
+      "durationMs": 82,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.89,
+      "sha256": "509ed43e49fccccc239e6ae0308e36623ffe1e786c6b1502641f7837749dcf10"
+    },
+    "coffee.book-open": {
+      "path": "themes/coffee/book-open.wav",
+      "durationMs": 380,
+      "peakDbfs": -3,
+      "rmsDbfs": -17.19,
+      "sha256": "c5292ff08409dbc69a19c2f6d84c986b0969f9d59c6ef519957fb28ecb1fecdf"
+    },
+    "coffee.mode-original": {
+      "path": "themes/coffee/mode-original.wav",
+      "durationMs": 150,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.82,
+      "sha256": "160ef5e72709bca9c984b171fec6d6f473c5feaaa51bf533049ba9d254dc5796"
+    },
+    "coffee.mode-lens": {
+      "path": "themes/coffee/mode-lens.wav",
+      "durationMs": 175,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.37,
+      "sha256": "7e718baa91bf5b583c17218b4a54776d5f6cdde9c718513e61d3d2a400d38ee9"
+    },
+    "coffee.citation-jump": {
+      "path": "themes/coffee/citation-jump.wav",
+      "durationMs": 145,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.25,
+      "sha256": "f3df6f5705cb4ff12990b587d66d70870b3fb7457efe0bfed581c8516c86e181"
+    },
+    "coffee.import-start": {
+      "path": "themes/coffee/import-start.wav",
+      "durationMs": 125,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.3,
+      "sha256": "9be1539a958df8cee11dd52884fd15e7c06e7216fb628e4232a27e661635e251"
+    },
+    "coffee.operation-success": {
+      "path": "themes/coffee/operation-success.wav",
+      "durationMs": 295,
+      "peakDbfs": -3,
+      "rmsDbfs": -15.19,
+      "sha256": "baa8ef13aa9fa41362d179289afea5f9da15e8ad7c9d8d8534f573ef0d6e4227"
+    },
+    "coffee.operation-error": {
+      "path": "themes/coffee/operation-error.wav",
+      "durationMs": 215,
+      "peakDbfs": -3,
+      "rmsDbfs": -14.89,
+      "sha256": "baf678934622f02e71e9d6a8a92993760b5d2afb4bdda935c1797667ad0c927f"
+    },
+    "coffee.operation-cancel": {
+      "path": "themes/coffee/operation-cancel.wav",
+      "durationMs": 110,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.87,
+      "sha256": "b3612eae866f4916c922a4e10551ec50ebc1a0c422987d6afa3c94b31ab7b36e"
+    },
+    "coffee.theme-switch": {
+      "path": "themes/coffee/theme-switch.wav",
+      "durationMs": 390,
+      "peakDbfs": -3,
+      "rmsDbfs": -16.37,
+      "sha256": "9102d6b67bf9e8c3c073e6f90e95223dacf954c6ea068c887c0ab89d057518fe"
+    }
+  }
+}

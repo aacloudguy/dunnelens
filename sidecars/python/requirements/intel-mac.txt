@@ -1,0 +1,31 @@
+# macOS on Intel. PyTorch publishes no Intel Mac wheels after 2.2.2, so the models
+# run on ONNX Runtime on the CPU in fp32 (common.engine() picks it when torch is not
+# installed): onnxmodels.py for BGE-M3 and the reranker, tts/kokoro_onnx.py for
+# Kokoro. The ONNX model files are pinned in backend/config/models.json (engine
+# "onnx"). See docs/INTEL_MAC.md.
+-r base.txt
+
+# 1.23.2 is the last onnxruntime release with macOS x86_64 wheels.
+onnxruntime==1.23.2
+
+# Kokoro's phonemizer, without kokoro (which needs torch). Not misaki[en]: that
+# extra adds spacy-curated-transformers and with it torch, which misaki only uses
+# for the en_core_web_trf model; tts/kokoro_onnx.py uses en_core_web_sm (base.txt).
+misaki==0.9.4
+addict==2.4.0
+regex==2026.11.25
+num2words==0.5.14
+spacy==3.8.18
+# eSpeak NG fallback for words misaki does not know (misaki/espeak.py).
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2
+
+# Needed by pdfminer.six (base.txt, for the vendored pdfmath; it decrypts encrypted
+# PDFs). 49.0.0 dropped macOS x86_64 wheels; 48.0.1 is the last universal2 release.
+cryptography==48.0.1
+
+# Default macOS OCR backend (ocr/vision_backend.py); the OS ships the recogniser.
+# RapidOCR (DUNNELENS_OCR_BACKEND=rapidocr) is not installed on Intel Macs.
+pyobjc-framework-Vision==13.1
+pyobjc-framework-Quartz==13.1
+pyobjc-core==13.1

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Shown in the terminal before the files are unpacked (docs/BUILDING_WINDOWS_LINUX.md).
+set -e
+case "$1" in
+  install|upgrade)
+    echo ""
+    echo "  DunneLens takes about 2 GB, so unpacking it can take a minute or more."
+    echo "  Nothing moves on the screen meanwhile. Please let it finish."
+    echo ""
+    ;;
+esac
+exit 0

@@ -1,0 +1,149 @@
+---
+title: Library and books
+description: The Library, folders, a book's page, writing more chapters, synopses and deleting.
+group: Working in DunneLens
+order: 140
+status: shipped
+kind: guide
+---
+
+## The Library
+
+The Library lists every book on this computer.
+
+- **Continue reading** at the top reopens the chapter you were last in.
+- One row holds the search box (title, author, description), **Show** (All books, Novels, Web
+  and articles, Documents), the folder filter once you have folders, and **More library
+  options** (**···**): **Select books**, **Covers** or **List**, and **Filter by tag**.
+- Each book's cover has a thin progress line and a status: "4 of 8 chapters read", "3 of 9
+  chapters ready", "Original only" (no Lens Reading yet) or "Finished".
+
+When a search or filter hides books, a line says how many, with **Show all books**.
+
+When the Library is empty, it says where your books are instead: items kept in Research only,
+with their original text, and books listed under [Archived books](#archived-books).
+
+### Selecting several books
+
+**More library options**, then **Select books** puts a check on each book. Click to pick;
+Shift-click picks a range. The selection bar offers **Export to DunneNote**, **Export…**,
+**Move to folder…** and **Delete selected**. **Done selecting** ends it.
+
+## Folders
+
+A book sits in one folder at a time. In the sidebar's **Folders** section, **New folder**
+creates one and **Manage folders** renames or deletes them; deleting a folder keeps its books.
+To move books, select them and choose **Move to folder…**, or use **···**, then **Move to a
+folder…** on a book's page. The Library remembers its folder filter.
+
+## A book's page
+
+Open a book from the Library or from **Recent books** in the sidebar.
+
+- A line of facts: chapters, Lens chapters ready, how much shorter the Lens Reading is, and the
+  reading time.
+- One main button: **Start reading** or **Continue: chapter N**.
+- **Compress next N**, while chapters are left to write.
+- **Original text**: the book word for word, in the Research view.
+- **Share and export**: **Export to DunneNote** and **Export Lens Reading…** (see
+  [Sharing and export](/docs/dunnelens/sharing-and-export)).
+- **···**: **Rename…**, **Move to a folder…**, **Write a synopsis** (or **Write the synopsis again**),
+  **Check sources again**, **Compress failed chapters again** (only after a failure),
+  **Attach a source…** (dossiers only) and **Delete…**.
+- **Synopsis**: a short overview of the whole book, labelled as derived text. Below it, **License**
+  names the license the source came with; choose the name to read it.
+- **About this book**: details guessed from the text (author, publisher, year, language, and
+  so on, and it says they are guessed) and the Lens Reading's length.
+- **Lens chapters**: each chapter, when you last read or opened it, and **Filter chapters…**.
+- **Search index**: whether the original is indexed, so its passages can be searched and
+  traced.
+- **Distilled version**, below **Search index**: **Distill the book** makes a
+  [distilled version](/docs/dunnelens/reading#distilled-version) of every chapter that has none.
+  It works in the background, and **Stop** keeps the chapters that are done.
+- **Glossary**, below **Distilled version** when the book has any: the abbreviations the book spells
+  out and uses more than four times, with their full names. Choose a full name to see where the
+  original gives it. If the book uses one abbreviation for two things, both are listed.
+- **Names**, below **Glossary** when the book has any: the people, organizations, places, laws
+  and works the chapters tell about, each with a short description derived from the book. Choose a
+  description to see what the original says. A longer list has a search box, and you can show one
+  kind only.
+  **Collect names** in the same card adds the names the book only mentions in passing. The language
+  model sorts them out of the book's capitalised phrases, so a wrong one can appear. It works in the
+  background: you can **Stop** it and choose **Collect the rest** later, and your chapters do not
+  change. These names have no description; choose one to see it in the original, or turn off
+  **Only mentioned** to hide them.
+- **References**, below **Names** when the book cites any: the works, laws and court cases the book
+  itself cites, with links where the book gives them. Choose a number after **Cited** to see where
+  the original cites one, or **In the book's list** to see the entry itself. A longer list has a
+  search box, and you can show only works, or only laws and court cases. An entry DunneLens cannot
+  split into author and title with certainty is shown as the book prints it. Nothing is looked up
+  online. **Export**, at the top right of the card, saves the references it shows to Downloads as
+  Markdown or BibTeX.
+
+## Writing more chapters
+
+An import writes the first three Lens chapters. On the book's page:
+
+- **Compress next N** writes the next chapters in order. The arrow beside it chooses **Next 1**,
+  **3**, **5**, **10** or **All remaining**.
+- In **Lens chapters**, chapters not written yet are folded into one line, "N more chapters
+  waiting to be compressed", with **Compress now** (all of them, in the background) and **Show
+  them**.
+- In the Reader, a chapter not written yet offers **Compress the next chapter**.
+
+**Stop** finishes the chapters being written and leaves the rest. It all runs in the
+background, so you can keep reading. While **All remaining** or **Compress now** runs, the
+sidebar shows "Compressing 2 of 5 chapters" and how long is likely left.
+
+The menu says how long each choice will likely take ("about 6 min"). DunneLens measures this
+from chapters it has already compressed with the same language model on this computer, so the
+times fit your model and hardware. Until it has compressed some, and after you change the model,
+the menu shows no times; the note at the bottom of the menu says what the times are based on.
+
+A chapter that fails (for example, the language model timed out) says **Failed**, with **Try
+again**. **···**, then **Compress failed chapters again** retries them all.
+
+## Checking sources again
+
+With a language model on your own computer, new chapters say "Sources not checked yet." for a short
+while: DunneLens writes the chapters you asked for, then checks their sources together.
+
+If paragraphs still say so later, the check that links each passage to the original did not
+finish. DunneLens tries a failed check again during the import, and once more a couple of
+minutes after it next starts, if the language model is available. It leaves chapters you have
+edited alone, and stops trying a book after three failed rounds. With OpenRouter, a check can use
+a few paid requests.
+
+To run it yourself, choose **···**, then **Check sources again**; the **Lens chapters** card shows
+its progress. For chapters checked before, it also compares each paragraph with source passages an
+earlier check left out, and links each sentence to its own source. Good links stay, a weak one can
+give way to a better one, and the text never changes. Chapters you have edited are left as they
+are. On the Import page, the **Queue** tab marks such an import **Sources incomplete**
+until every chapter has been checked.
+
+## What a book costs
+
+On a book's page, under **About this book**, the **Compression** row shows what the book has
+cost so far: the tokens the language model used for it and, with OpenRouter, their price. With a
+local model it says *no cost*. See
+[The language model and what it costs](/docs/dunnelens/language-model-and-costs#what-it-costs).
+
+## Deleting a book
+
+On the book's page, choose **···**, then **Delete…**. DunneLens asks what to delete:
+
+- **Remove from the Library, keep the original text in Research.**
+- **Remove from the Library and delete the original text** (the usual choice).
+- **Delete the original text only, keep the Lens Reading.** Without the original, the Lens
+  Reading can no longer link sentences to their source, and cannot be made again.
+
+Except for the first, you confirm by typing the book's title. Deleting cannot be undone. To
+delete several books, select them in the Library and choose **Delete selected**.
+
+### Archived books
+
+After **Remove from the Library and delete the original text**, the book's text is gone but its
+history is kept: its title, reading progress and chapter names. These books are listed at the
+foot of the Library under **Archived books**; click it to unfold the list. **Delete
+everything…** beside a book removes that history too, after you type its title. The record of
+what the language model cost is kept, without the book.

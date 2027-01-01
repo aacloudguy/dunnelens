@@ -1,0 +1,41 @@
+/* Lens Reading exports (EPUB and PDF; docs/LENS_EXPORT.md). Kept to CSS that both e-readers and
+   MuPDF's layout engine understand. Colours are mid-greys that hold up in print and on e-ink. */
+body { font-family: serif; line-height: 1.45; }
+h1, h2, h3, h4, h5, h6 { font-family: sans-serif; line-height: 1.2; page-break-after: avoid; }
+h1 { font-size: 1.6em; margin: 0 0 0.6em 0; }
+h2 { font-size: 1.3em; margin: 1.2em 0 0.5em 0; }
+h3 { font-size: 1.1em; margin: 1em 0 0.4em 0; }
+h4, h5, h6 { font-size: 1em; margin: 0.8em 0 0.3em 0; }
+p { margin: 0 0 0.6em 0; }
+.byline { font-style: italic; margin-bottom: 1.2em; }
+.notice { font-size: 0.9em; font-style: italic; color: #555555; border-left: 3px solid #999999; padding-left: 0.6em; margin: 0 0 1em 0; }
+.part { font-size: 1.8em; text-align: center; margin-top: 2em; }
+.unsourced { color: #666666; text-decoration: underline dotted; }
+.dagger { color: #666666; }
+.src { font-family: sans-serif; font-size: 0.75em; color: #555555; }
+a.src { text-decoration: none; }
+code { font-family: monospace; font-size: 0.9em; }
+pre { font-family: monospace; font-size: 0.85em; white-space: pre-wrap; margin: 0 0 0.8em 0; }
+.sep { text-align: center; }
+nav ol { list-style-type: none; }
+.yours { border-left: 3px solid #777777; padding-left: 0.6em; }
+ins { text-decoration: underline; }
+.yours-mark, .edited { font-family: sans-serif; font-size: 0.75em; color: #555555; }
+blockquote.quoted { margin: 0 0 0.6em 1.2em; font-style: italic; }
+/* The reader's highlights and notes (chunk 4b). Light tints that print and read on e-ink; the
+   typeface is a generic family, so no font is embedded for it. */
+.hl-yellow { background-color: #fff1a6; }
+.hl-green { background-color: #d4f2d8; }
+.hl-blue { background-color: #d6e6fb; }
+.hl-pink { background-color: #fadbe7; }
+.hl-purple { background-color: #e9e0fa; }
+.f-italic { font-style: italic; }
+.f-sans { font-family: sans-serif; }
+.f-display { font-family: sans-serif; font-weight: bold; }
+.f-mono { font-family: monospace; font-size: 0.9em; }
+.noteref { font-family: sans-serif; font-size: 0.7em; line-height: 0; }
+.noteref a { text-decoration: none; }
+.notes { margin-top: 1.4em; border-top: 1px solid #999999; padding-top: 0.4em; font-size: 0.9em; }
+.notes h3 { font-size: 1em; }
+.note a { font-family: sans-serif; text-decoration: none; }
+blockquote.unplaced { margin: 0 0 0.4em 1.2em; font-style: italic; }

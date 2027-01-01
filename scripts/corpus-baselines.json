@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "generated_at": "2026-12-11T13:48:25.898Z"
+  },
+  "01-narrative/moby_dick.epub": {
+    "format": "epub",
+    "chapters": 27,
+    "words": 212855
+  },
+  "01-narrative/pride_and_prejudice.epub": {
+    "format": "epub",
+    "chapters": 16,
+    "words": 127454
+  },
+  "02-poetry/leaves_of_grass.epub": {
+    "format": "epub",
+    "chapters": 378,
+    "words": 123943
+  },
+  "03-nonenglish/les_miserables_tome_1.epub": {
+    "format": "epub",
+    "chapters": 13,
+    "words": 110097
+  },
+  "06-docx-rtf/sample.docx": {
+    "format": "docx",
+    "chapters": 4,
+    "words": 1343
+  },
+  "06-docx-rtf/sample.rtf": {
+    "format": "rtf",
+    "chapters": 1,
+    "words": 1343
+  },
+  "07-epub/common_sense.epub": {
+    "format": "epub",
+    "chapters": 3,
+    "words": 22122
+  },
+  "08-edge-cases/chat_11-slice.md": {
+    "format": "md",
+    "chapters": 4,
+    "words": 38034
+  },
+  "08-edge-cases/chijinno_ai.txt": {
+    "format": "txt",
+    "chapters": 15,
+    "words": 76765
+  },
+  "08-edge-cases/maths-sample.md": {
+    "format": "md",
+    "chapters": 3,
+    "words": 750
+  },
+  "08-edge-cases/prologue-sample.md": {
+    "format": "md",
+    "chapters": 3,
+    "words": 317
+  }
+}
